@@ -79,7 +79,10 @@ def _login_attempt(username, password, via, seed):
 def _run(tech_id: str) -> dict:
     t = next((x for x in TECHNIQUES if x["id"] == tech_id), None)
     if not t:
-        raise HTTPException(404, "unknown technique")
+        # The Red agent probed a technique this plant has no exposure for. A real target simply
+        # refuses it — no weakness, no event. This is what keeps most of Red's attempts futile.
+        return {"technique": tech_id, "title": tech_id, "flaw": None, "target": "—",
+                "tactic": "—", "result": "failed", "detail": "no such service or exposure on this target"}
     res, detail = "failed", ""
 
     if tech_id == "recon_portal":
