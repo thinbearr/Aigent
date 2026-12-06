@@ -37,6 +37,7 @@ class Site:
     process_assets: set[str]
     raw: dict = field(default_factory=dict)
     _ip: dict[str, str] = field(default_factory=dict)
+    base_dir: Path | None = None                  # folder of the YAML file (relative key paths resolve from here)
 
     # ------------------------------------------------------------------ lookups
     def host_of_ip(self, ip: str | None) -> str:
@@ -107,4 +108,5 @@ def load(path: str | Path | dict) -> Site:
         process_assets=set(d.get("process_assets", ["process"])),
         raw=d,
         _ip=ipmap,
+        base_dir=None if isinstance(path, dict) else Path(path).resolve().parent,
     )

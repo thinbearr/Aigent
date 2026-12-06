@@ -4,6 +4,7 @@
     cyberarena range  generate --seed 1 --out cases/        (needs the 'range' extra)
     cyberarena bench  --out results/                        (needs the 'bench' and 'range' extras)
     cyberarena audit  verify|head|explain|check-report --dir AUDIT_DIR   (the tamper-evident investigation log)
+    cyberarena tickets keygen|sign|verify                    (signed change tickets)
     cyberarena version
 """
 from __future__ import annotations
@@ -122,6 +123,69 @@ def cmd_audit(a):
     return 1
 
 
+def cmd_tickets(a):
+    from . import adapters
+    from .adapters.tickets import _rows
+    from .core import site as sitemod
+    from .integrity import keys
+    from .integrity import tickets as tsig
+
+    if not keys.available():
+        print("signing tickets needs the 'verify' extra: pip install cyberarena[verify]", file=sys.stderr)
+        return 1
+    try:
+        if a.action == "keygen":
+            signer = keys.load_or_create(a.key_dir, tsig.ISSUER_KEY)
+            print(f"ticket issuer key {signer.key_id} in {a.key_dir}")
+            print(f"put {Path(a.key_dir) / (tsig.ISSUER_KEY + '.pub')} under ticket_signatures.trusted_keys in the site YAML; "
+                  f"keep {tsig.ISSUER_KEY}.key with the ticket issuer only")
+            return 0
+        if not a.tickets:
+            print("--tickets is required", file=sys.stderr)
+            return 1
+        if a.action == "sign":
+            if not a.out or Path(a.out).suffix.lower() != ".csv":
+                print("--out must be a .csv file", file=sys.stderr)
+                return 1
+            signer = keys.load_or_create(a.key_dir, tsig.ISSUER_KEY)
+            rows, store = _rows(Path(a.tickets)), adapters.load_tickets(a.tickets)
+            head = [h for h in (rows[0].keys() if rows else []) if str(h).lower() not in
+                    ("signature", "sig", "signed_by", "signer", "key_id")]
+            import csv
+            with open(a.out, "w", newline="", encoding="utf8") as f:
+                w = csv.writer(f)
+                w.writerow(head + ["signature", "signed_by"])
+                for row, t in zip(rows, store.tickets):
+                    tsig.sign_ticket(t, signer)
+                    w.writerow([("" if row[h] is None else row[h]) for h in head] + [t.signature, t.signed_by])
+            print(f"signed {len(store.tickets)} ticket(s) with key {signer.key_id} -> {a.out}")
+            return 0
+        if a.action == "verify":
+            store = adapters.load_tickets(a.tickets)
+            if a.pubkey:
+                pk = keys.load_public_key(a.pubkey, tsig.ISSUER_KEY)
+                pol = tsig.TicketPolicy("warn", {keys.key_id(pk): pk})
+            elif a.site:
+                pol = tsig.TicketPolicy.from_site(sitemod.load(a.site))
+                if not pol.trusted:
+                    print("the site config has no ticket_signatures.trusted_keys; give --pubkey", file=sys.stderr)
+                    return 1
+            else:
+                print("give --site (with ticket_signatures) or --pubkey", file=sys.stderr)
+                return 1
+            bad = 0
+            for t in store.tickets:
+                st = tsig.check(t, pol)
+                bad += st in tsig.TAMPER
+                print(f"{t.id:<14} {t.asset:<12} {st}")
+            print(("FAILED: " if bad else "OK: ") + f"{len(store.tickets)} ticket(s), {bad} with a broken or untrusted signature")
+            return 1 if bad else 0
+    except (ValueError, OSError) as exc:
+        print(f"FAILED: {exc}", file=sys.stderr)
+        return 1
+    return 1
+
+
 def cmd_range(a):
     from .range import cli as rcli
     return rcli.main(a)
@@ -182,6 +246,17 @@ def main(argv=None):
     au.add_argument("--key-dir", help="head: signing key directory (default: ~/.cyberarena/keys)")
     au.add_argument("--out", help="head: where to save the pin")
     au.set_defaults(fn=cmd_audit)
+
+    tk = sub.add_parser("tickets", help="sign change tickets as their issuer, or check their signatures")
+    tk.add_argument("action", choices=["keygen", "sign", "verify"],
+                    help="keygen: create the issuer key pair · sign: write a signed copy of a tickets sheet · "
+                         "verify: check every ticket's signature")
+    tk.add_argument("--tickets", help="tickets CSV or XLSX")
+    tk.add_argument("--key-dir", default="issuer-keys", help="keygen/sign: the issuer's key directory (default ./issuer-keys)")
+    tk.add_argument("--out", help="sign: the signed tickets CSV to write")
+    tk.add_argument("--site", help="verify: site YAML whose ticket_signatures.trusted_keys to use")
+    tk.add_argument("--pubkey", help="verify: an issuer public key file or key directory instead of --site")
+    tk.set_defaults(fn=cmd_tickets)
 
     r = sub.add_parser("range", help="the simulated Kaveri range (separate from the engine)")
     r.add_argument("action", choices=["generate", "serve", "list"])

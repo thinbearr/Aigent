@@ -16,6 +16,7 @@ Everything about *your* plant lives here, not in the engine. `config/site.exampl
 | `limits` | parameter -> [min, max] engineering limits | "beyond limits" signal |
 | `routine` | `sources`, `operators`, `max_delta` | an operator nudge of at most `max_delta` from those sources is baseline |
 | `sensitive_files` | substrings of file paths | credential-file access signal |
+| `ticket_signatures` | optional `{policy: off\|warn\|require, trusted_keys: [...]}` | which change tickets the Critic trusts ([TICKETS.md](TICKETS.md)) |
 
 What it deliberately does **not** contain: ground truth, verdict thresholds or weights. The weights are in `core/evidence.py`; they are
 hand-set and documented as such (docs/LIMITATIONS.md). Changing them is a code change, and changes after a benchmark freeze must be logged.

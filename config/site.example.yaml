@@ -172,3 +172,9 @@ routine:
 sensitive_files:
 - project_config.ini
 - handover
+
+# Optional: trust only change tickets signed by the ticket issuer (see docs/TICKETS.md).
+# ticket_signatures:
+#   policy: warn              # off | warn | require
+#   trusted_keys:
+#     - keys/ticket-issuer.pub

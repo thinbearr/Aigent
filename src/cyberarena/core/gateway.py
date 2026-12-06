@@ -64,13 +64,17 @@ class Gateway:
         return self.site.asset_aliases.get(asset, [asset])
 
     def _t_check_maintenance_schedule(self, asset, at):
-        t = self.tickets.covering(self._names(asset), parse_ts(at))
+        when = parse_ts(at)
+        t = self.tickets.covering(self._names(asset), when)
+        rejected = [dict(ticket=x.id, reason=x.rejected, status=x.sig_status) for x in self.tickets.rejected_covering(self._names(asset), when)]
+        note = "".join(f"; ticket {x['ticket']} ignored ({x['reason']})" for x in rejected)
         if t:
             w = dict(found=True, ticket=t.id, asset=t.asset, user=t.assigned_to, requested_by=t.requested_by, approved_by=t.approved_by,
                      start=t.start.strftime("%H:%M"), end=t.end.strftime("%H:%M"), note=t.description, approved=dict(t.approved),
-                     change_type=t.change_type)
-            return w, f"window found for {asset}: ticket {t.id} ({w['start']}-{w['end']}, held by {t.assigned_to})"
-        return dict(found=False), f"no approved maintenance window for {asset} at {at}"
+                     change_type=t.change_type, signature=t.sig_status, rejected=rejected)
+            sig = f", signature {t.sig_status}" if t.sig_status else ""
+            return w, f"window found for {asset}: ticket {t.id} ({w['start']}-{w['end']}, held by {t.assigned_to}{sig}){note}"
+        return dict(found=False, rejected=rejected), f"no approved maintenance window for {asset} at {at}{note}"
 
     def _t_check_change_scope(self, asset, at):
         """Compare each value written to `asset` with what the covering ticket approves (only parameters it lists are judged)."""

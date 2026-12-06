@@ -54,5 +54,7 @@ If you fix them: make it a **new version**, keep the old results, report before/
 
 * Part 1 done: tamper-evident audit log (`src/cyberarena/integrity/`, `docs/AUDIT.md`, `tests/test_integrity.py`). Recording never
   changes a verdict; the frozen benchmark is identical on all 160 cases.
-* Part 2 next: signed change tickets and human approvals; unsigned-ticket policy `off | warn | require`, default `warn`. New
-  forged-ticket scenarios must be a new, separately reported version; do not touch the frozen results.
+* Part 2 done: signed change tickets (`src/cyberarena/integrity/tickets.py`, `docs/TICKETS.md`, `tests/test_ticket_signatures.py`).
+  Policy `off | warn | require` from the site config's `ticket_signatures` section; no section = no change (frozen benchmark identical).
+* Still open: signed human approvals; forged-ticket scenarios in the range as a new, separately reported benchmark version
+  (do not touch the frozen results); signing tickets in the range's /evidence/tickets.

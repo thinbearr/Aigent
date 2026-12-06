@@ -12,7 +12,6 @@ from pathlib import Path
 
 ALG = "ml-dsa-65"
 PUBLIC_KEY_SIZE, SECRET_KEY_SIZE, SIGNATURE_SIZE = 1952, 4032, 3309
-SECRET_NAME, PUBLIC_NAME = "audit-signing.key", "audit-signing.pub"
 
 
 def available() -> bool:
@@ -58,23 +57,23 @@ def _read_hex(path: Path) -> bytes:
     return bytes.fromhex(path.read_text(encoding="ascii").strip())
 
 
-def load_public_key(path: str | os.PathLike) -> bytes:
+def load_public_key(path: str | os.PathLike, name: str = "audit-signing") -> bytes:
     """A public key file (hex). Accepts the key directory too."""
     p = Path(path)
     if p.is_dir():
-        p = p / PUBLIC_NAME
+        p = p / f"{name}.pub"
     pk = _read_hex(p)
     if len(pk) != PUBLIC_KEY_SIZE:
         raise ValueError(f"{p} is not an ML-DSA-65 public key")
     return pk
 
 
-def load_or_create(key_dir: str | os.PathLike) -> MLDSASigner:
-    """Load the signing key from `key_dir`, creating a new key pair on first use."""
+def load_or_create(key_dir: str | os.PathLike, name: str = "audit-signing") -> MLDSASigner:
+    """Load the `name` key pair from `key_dir`, creating it on first use (audit-signing, ticket-issuer, ...)."""
     from pqcrypto.sign import ml_dsa_65
 
     d = Path(key_dir)
-    sk_path, pk_path = d / SECRET_NAME, d / PUBLIC_NAME
+    sk_path, pk_path = d / f"{name}.key", d / f"{name}.pub"
     if sk_path.exists() and pk_path.exists():
         signer = MLDSASigner(_read_hex(sk_path), _read_hex(pk_path))
         signer.key_dir = d

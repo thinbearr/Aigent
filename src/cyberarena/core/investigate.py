@@ -9,6 +9,10 @@ import time
 from . import llm
 from .evidence import MITRE, THRESHOLD, EvidenceBook, signal_for_event
 from .gateway import Gateway
+from ..integrity.tickets import TAMPER, summary as ticket_signature_summary
+
+SIG_NOTE = {"valid": " [ticket signature verified]", "unsigned": " [ticket NOT signed: it cannot be verified]",
+            "unchecked": " [ticket signed, but no trusted issuer key is configured to check it]"}
 
 import os as _os
 import pathlib as _pathlib
@@ -189,11 +193,20 @@ def critic_stage(run):
     if "maintenance" in checks:
         r = run.call("Blue", "check_maintenance_schedule", asset=asset, at=at)
         res["maintenance"] = r
+        for rj in r.get("rejected", []):
+            if rj["status"] in TAMPER:
+                run.add_evidence("Blue", "ticket_signature_invalid", 1.0,
+                                 f"Ticket {rj['ticket']} for {asset} failed its signature check ({rj['reason']}): it was changed after "
+                                 "it was issued, or forged", source="check")
+            else:
+                run.add_evidence("Blue", "ticket_unsigned_ignored", 0.0,
+                                 f"Ticket {rj['ticket']} for {asset} was not counted: {rj['reason']} (site policy: require)", source="check")
         made_change = any(e["kind"] == "config" and (e["dst"] or e["asset"]) == asset for e in run.events)
         if r["found"] and user and made_change and r["user"] != user:
             run.add_evidence("Blue", "ticket_not_holder", 0.5, f"Window for {asset} ({r['ticket']}) belongs to {r['user']}, not {user}", source="check")
         elif r["found"]:
-            run.add_evidence("Blue", "maintenance_match", -3.0, f"Maintenance window for {asset}: {r['ticket']} ({r['start']}-{r['end']}) {r['note']}", source="check")
+            run.add_evidence("Blue", "maintenance_match", -3.0, f"Maintenance window for {asset}: {r['ticket']} ({r['start']}-{r['end']}) {r['note']}"
+                             + SIG_NOTE.get(r.get("signature", ""), ""), source="check")
         else:
             run.add_evidence("Blue", "maintenance_none", 1.2, f"No approved maintenance window or change ticket for {asset} at {at}", source="check")
         run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
@@ -400,6 +413,9 @@ def build_report(run):
         evidence=book.items, mitre=mitre, alternatives=run.alt_outcomes, impact=impact, actions=actions,
         checklist=checklist,
         critic_enabled=run.critic, tool_calls=run.tool_calls)
+    sigs = ticket_signature_summary(run.tickets)
+    if sigs:
+        run.report["ticket_signatures"] = sigs
     run.verdict = incident
     run.phase("report")
     run.emit("Orchestrator", "verdict",

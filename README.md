@@ -122,11 +122,15 @@ docs/                    ADAPTERS, CONFIG, BENCHMARK, LIMITATIONS, OPENPLC, PAPE
 paper/                   scenario_freeze.txt (hashes recorded BEFORE the benchmark was run)
 ```
 
-## Verifiable triage: tamper-evident audit log
+## Verifiable triage: tamper-evident audit log and signed tickets
 
 Every investigation is recorded in a hash-chained log whose checkpoints are signed with ML-DSA-65 (optional
 `verify` extra), and every report carries an audit seal. `cyberarena audit verify|head|explain|check-report`.
-See [docs/AUDIT.md](docs/AUDIT.md). Signed tickets and approvals are planned next.
+See [docs/AUDIT.md](docs/AUDIT.md).
+
+Change tickets can be signed by their issuer (`cyberarena tickets keygen|sign|verify`); with a `ticket_signatures`
+section in the site config the Critic ignores tickets whose signature is broken or foreign, and treats that as evidence
+of tampering. Policy `off | warn | require`. See [docs/TICKETS.md](docs/TICKETS.md).
 
 ## Safety design
 

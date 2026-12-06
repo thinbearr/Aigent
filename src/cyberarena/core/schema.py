@@ -65,9 +65,13 @@ class Ticket:
     status: str = "approved"        # approved | in_progress | closed | created | rejected
     description: str = ""
     approved: dict[str, float] = field(default_factory=dict)   # parameter -> maximum approved value
+    signature: str = ""             # hex ML-DSA-65 signature by the ticket issuer (optional)
+    signed_by: str = ""             # key id of the issuer's public key
+    sig_status: str = ""            # set by the signature policy: valid | unsigned | unchecked | invalid | untrusted_key
+    rejected: str = ""              # why the signature policy refuses to trust this ticket ("" = not rejected)
 
     VALID = ("approved", "in_progress", "closed")
 
     @property
     def valid(self) -> bool:
-        return self.status in self.VALID
+        return self.status in self.VALID and not self.rejected

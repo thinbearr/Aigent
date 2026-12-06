@@ -9,6 +9,11 @@ from .schema import Ticket
 class TicketStore:
     def __init__(self, tickets: list[Ticket] | None = None):
         self.tickets = list(tickets or [])
+        self.policy = None           # set once by integrity.tickets.enforce (signature policy)
+
+    def rejected_covering(self, assets: list[str], at: datetime) -> list[Ticket]:
+        """Tickets for this asset and time that the signature policy refused to trust."""
+        return [t for t in self.tickets if t.rejected and t.asset in assets and t.start <= at <= t.end]
 
     def covering(self, assets: list[str], at: datetime) -> Ticket | None:
         for t in self.tickets:

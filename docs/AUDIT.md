@@ -50,5 +50,5 @@ mode (`web_investigate`) is not recorded yet.
 * Whoever holds the signing key can rewrite the log and re-sign it. Only a pin kept elsewhere catches that.
 * If the newest entries and their checkpoints are removed together, only a pin kept outside the directory shows it.
 * The log proves what the investigation recorded and concluded, not that the evidence it was given was true. Forged
-  tickets are part 2 (signed tickets and approvals), not yet built.
+  tickets are handled by signed tickets ([TICKETS.md](TICKETS.md)).
 * `GET /agent/audit` checks signatures with the service's own key, which is a convenience, not an independent check.

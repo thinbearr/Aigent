@@ -5,6 +5,7 @@ import itertools
 from datetime import timedelta
 
 from . import investigate
+from ..integrity import tickets as ticket_sigs
 from .normalise import Normaliser
 from .schema import RawEvent, Ticket, parse_ts
 from .site import Site
@@ -44,6 +45,7 @@ def alert_windows(events: list[dict], gap_s: int = 300, lookback_s: int = 300, t
 
 def investigate_case(site: Site, tickets: TicketStore, events: list[dict], critic: bool = True, alert: dict | None = None,
                      delay: float = 0.0, run_id: str | None = None, trail=None) -> investigate.Run:
+    ticket_sigs.enforce(site, tickets)          # the site's ticket-signature policy (no-op without a ticket_signatures section)
     run = investigate.Run(run_id or f"{next(_ids):04d}", events, alert or build_alert(events), site, tickets, critic=critic, delay=delay,
                           trail=trail)
     investigate.run_investigation(run)

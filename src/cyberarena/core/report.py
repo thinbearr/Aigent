@@ -22,6 +22,12 @@ def to_markdown(run) -> str:
     L += ["", "## Tool-call audit (all read-only)", "", "| # | agent | tool | status | result |", "|---|---|---|---|---|"]
     for a in run.gw.audit:
         L.append(f"| {a['n']} | {a['agent']} | {a['tool']} | {a['status']} | {a['summary']} |")
+    ts = r.get("ticket_signatures")
+    if ts:
+        counts = ", ".join(f"{n} {s}" for s, n in sorted(ts["counts"].items()))
+        L += ["", "## Ticket signatures", "", f"- policy **{ts['policy']}**, trusted issuer keys: {', '.join(ts['trusted_keys']) or 'none'}",
+              f"- tickets: {counts or 'none'}"]
+        L += [f"- ignored: {x['ticket']} ({x['asset']}): {x['reason']}" for x in ts["rejected"]]
     a = r.get("audit")
     if a:
         L += ["", "## Audit seal", "",

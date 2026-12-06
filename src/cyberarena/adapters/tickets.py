@@ -2,7 +2,8 @@
 
 Columns (aliases accepted): ticket|id|number, asset|device, assigned_to|engineer|owner, start|window_start, end|window_end,
 requested_by, approved_by, change_type|type (none|parameter|logic|safety_interlock), status (approved|in_progress|closed|created|rejected),
-description|note, approved_values (e.g. "temp_sp=74;HEATER_GAIN=0.07" or a JSON object: the maximum value approved per parameter).
+description|note, approved_values (e.g. "temp_sp=74;HEATER_GAIN=0.07" or a JSON object: the maximum value approved per parameter),
+and optionally signature|sig + signed_by|signer (written by `cyberarena tickets sign`, see docs/TICKETS.md).
 """
 from __future__ import annotations
 
@@ -25,6 +26,8 @@ ALIASES = {
     "status": ("status", "state"),
     "description": ("description", "note", "notes", "summary"),
     "approved_values": ("approved_values", "approved", "limits"),
+    "signature": ("signature", "sig"),
+    "signed_by": ("signed_by", "signer", "key_id"),
 }
 
 
@@ -78,5 +81,6 @@ def load_tickets(path: str | Path, mapping: dict | None = None) -> TicketStore:
         out.append(Ticket(id=str(pick("id")), asset=str(pick("asset")), assigned_to=str(pick("assigned_to")), start=parse_ts(pick("start")),
                           end=parse_ts(pick("end")), requested_by=str(pick("requested_by", "")), approved_by=str(pick("approved_by", "")),
                           change_type=str(pick("change_type", "none")), status=str(pick("status", "approved")).lower(),
-                          description=str(pick("description", "")), approved=parse_values(pick("approved_values"))))
+                          description=str(pick("description", "")), approved=parse_values(pick("approved_values")),
+                          signature=str(pick("signature", "")).strip(), signed_by=str(pick("signed_by", "")).strip()))
     return TicketStore(out)
