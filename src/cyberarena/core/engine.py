@@ -43,7 +43,8 @@ def alert_windows(events: list[dict], gap_s: int = 300, lookback_s: int = 300, t
 
 
 def investigate_case(site: Site, tickets: TicketStore, events: list[dict], critic: bool = True, alert: dict | None = None,
-                     delay: float = 0.0, run_id: str | None = None) -> investigate.Run:
-    run = investigate.Run(run_id or f"{next(_ids):04d}", events, alert or build_alert(events), site, tickets, critic=critic, delay=delay)
+                     delay: float = 0.0, run_id: str | None = None, trail=None) -> investigate.Run:
+    run = investigate.Run(run_id or f"{next(_ids):04d}", events, alert or build_alert(events), site, tickets, critic=critic, delay=delay,
+                          trail=trail)
     investigate.run_investigation(run)
     return run

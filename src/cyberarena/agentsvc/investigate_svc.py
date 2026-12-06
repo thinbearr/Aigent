@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import tempfile
 from pathlib import Path
 
@@ -36,6 +37,22 @@ def _write_inputs(tmp: Path, events: list[dict], tickets: list[dict]) -> int:
     return len(events)
 
 
+_TRAIL = None
+
+
+def audit_trail():
+    """The service's tamper-evident investigation log (CYBERARENA_AUDIT_DIR, default ~/.cyberarena/audit).
+    Set CYBERARENA_AUDIT=off to disable it. Checkpoints are signed when pqcrypto is installed."""
+    global _TRAIL
+    if os.environ.get("CYBERARENA_AUDIT", "on").lower() in ("off", "0", "false", "no"):
+        return None
+    if _TRAIL is None:
+        from cyberarena.integrity import trail as trailmod
+        log_dir = os.environ.get("CYBERARENA_AUDIT_DIR") or str(trailmod.DEFAULT_HOME / "audit")
+        _TRAIL = trailmod.Trail(trailmod.open_log(log_dir, os.environ.get("CYBERARENA_KEY_DIR")))
+    return _TRAIL
+
+
 def investigate(since_id: int = 0, critic: bool = True) -> dict:
     from cyberarena import adapters
     from cyberarena.core import engine, site as sitemod
@@ -58,9 +75,10 @@ def investigate(since_id: int = 0, critic: bool = True) -> dict:
         norm = engine.normalise(site, raws)
         windows = engine.alert_windows(norm)
         alerts = []
+        trail = audit_trail()
         for i, w in enumerate(windows, 1):
             run = engine.investigate_case(site, tickets, w["events"], critic=critic,
-                                          alert=w["alert"], run_id=f"L{i:02d}")
+                                          alert=w["alert"], run_id=f"L{i:02d}", trail=trail)
             r = run.report
             alerts.append(dict(
                 alert=w["alert"]["text"], asset=w["alert"]["asset"], t=w["alert"]["t"],
@@ -74,6 +92,7 @@ def investigate(since_id: int = 0, critic: bool = True) -> dict:
                 impact=r["impact"], actions=r["actions"], checklist=r.get("checklist", []),
                 steps=[dict(n=st["n"], agent=st["agent"], kind=st["kind"], text=st["text"], why=st.get("why")) for st in run.steps],
                 audit=[dict(n=a["n"], agent=a["agent"], tool=a["tool"], status=a["status"], summary=a["summary"]) for a in run.gw.audit],
+                audit_seal=r.get("audit"),
             ))
         # Flaws are read only from THIS round's events, and the ambiguous standing weaknesses
         # (default/shared logins) are reported only when the investigation actually concluded an

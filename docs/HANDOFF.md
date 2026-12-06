@@ -49,3 +49,10 @@ If you fix them: make it a **new version**, keep the old results, report before/
 * Windows + Git Bash. Create a venv and `pip install -e ".[all]"`. Native Python cannot read git-bash `/tmp` paths; use Windows paths for files Python opens.
 * `results/cases/` holds the generated cases (events, tickets, truth). `external/` (HAI data) is git-ignored: re-download `hai-21.03/test1.csv.gz` from github.com/icsdataset/hai if needed (6,149,549 bytes).
 * Earlier prototypes (not in this repo): `CyberArena-Final` (demo integration with a React UI) and ICS-Arena phases 1-3 on the user's Desktop.
+
+## Verifiable triage (branch `verifiable-triage`, Avyaya)
+
+* Part 1 done: tamper-evident audit log (`src/cyberarena/integrity/`, `docs/AUDIT.md`, `tests/test_integrity.py`). Recording never
+  changes a verdict; the frozen benchmark is identical on all 160 cases.
+* Part 2 next: signed change tickets and human approvals; unsigned-ticket policy `off | warn | require`, default `warn`. New
+  forged-ticket scenarios must be a new, separately reported version; do not touch the frozen results.

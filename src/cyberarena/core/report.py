@@ -22,5 +22,12 @@ def to_markdown(run) -> str:
     L += ["", "## Tool-call audit (all read-only)", "", "| # | agent | tool | status | result |", "|---|---|---|---|---|"]
     for a in run.gw.audit:
         L.append(f"| {a['n']} | {a['agent']} | {a['tool']} | {a['status']} | {a['summary']} |")
+    a = r.get("audit")
+    if a:
+        L += ["", "## Audit seal", "",
+              f"- case `{a['case']}` sealed at log entry {a['seq']} (`{a['log']}`)",
+              f"- report SHA-256 `{a['report_sha256']}`",
+              f"- checkpoint: {a['checkpoint_alg']}" + (f", key `{a['key_id']}`" if a.get("key_id") else " (unsigned)"),
+              f"- check it: `cyberarena audit check-report --dir {a['log']} <this report's .json>`"]
     L += ["", "_This assistant never changes anything in the plant. A human must approve or reopen this case._"]
     return "\n".join(L)

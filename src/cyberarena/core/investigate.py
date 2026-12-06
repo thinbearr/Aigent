@@ -49,8 +49,10 @@ PRIORITY = {
 
 
 class Run:
-    def __init__(self, run_id, events, alert, site, tickets, critic=True, delay=0.0, disable=()):
+    def __init__(self, run_id, events, alert, site, tickets, critic=True, delay=0.0, disable=(), trail=None):
         self.id, self.events, self.alert, self.critic, self.delay = run_id, events, alert, critic, delay
+        self.trail = trail               # optional integrity.trail.Trail: records every step, never changes a verdict
+        self.audit_case = None
         self.site, self.tickets = site, tickets
         self.disable = set(disable)      # Critic checks switched off, for ablations only
         self.steps, self.lock = [], threading.Lock()
@@ -65,6 +67,8 @@ class Run:
         with self.lock:
             step = dict(n=len(self.steps) + 1, agent=agent, kind=kind, text=text, why=why, data=data)
             self.steps.append(step)
+        if self.trail is not None:
+            self.trail.step(self, step)
         while self.paused:
             time.sleep(0.1)
         if self.delay:
@@ -423,6 +427,8 @@ def run_investigation(run):
                      why="This is System C of the evaluation (multi-agent without a Critic).")
         forensics_stage(run)
         build_report(run)
+        if run.trail is not None:
+            run.trail.close_case(run)
         run.status = "awaiting_review"
     except Exception as exc:  # surface any bug to the UI instead of hanging
         run.status = "error"

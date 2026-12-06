@@ -3,6 +3,7 @@
     cyberarena triage --events logs.csv --site site.yaml [--tickets tickets.xlsx] [--out report.md]
     cyberarena range  generate --seed 1 --out cases/        (needs the 'range' extra)
     cyberarena bench  --out results/                        (needs the 'bench' and 'range' extras)
+    cyberarena audit  verify|head|explain|check-report --dir AUDIT_DIR   (the tamper-evident investigation log)
     cyberarena version
 """
 from __future__ import annotations
@@ -30,8 +31,17 @@ def cmd_triage(a):
     out_dir = Path(a.out) if a.out else None
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
+    trail = None
+    audit_dir = None if a.no_audit else (Path(a.audit_dir) if a.audit_dir else (out_dir / "audit" if out_dir else None))
+    if audit_dir:
+        from .integrity import trail as trailmod
+        log = trailmod.open_log(audit_dir, a.key_dir)
+        trail = trailmod.Trail(log)
+        print(f"audit log: {audit_dir}  (checkpoints " + (f"signed with ML-DSA-65, key {log.signer.key_id}" if log.signer
+              else "UNSIGNED: install the 'verify' extra to sign them") + ")", file=sys.stderr)
     for i, w in enumerate(wins, 1):
-        run = engine.investigate_case(site, tickets, w["events"], critic=not a.no_critic, alert=w["alert"], run_id=f"{i:03d}")
+        run = engine.investigate_case(site, tickets, w["events"], critic=not a.no_critic, alert=w["alert"], run_id=f"{i:03d}",
+                                      trail=trail)
         r = run.report
         print(f"[alert {i}/{len(wins)}] {r['classification']}  confidence {r['confidence']:.2f}  evidence {len(r['evidence'])}  "
               f"tool calls {r['tool_calls']}  - {w['alert']['text'][:90]}")
@@ -41,6 +51,75 @@ def cmd_triage(a):
     if out_dir:
         print(f"reports written to {out_dir}/  (a human must approve each one; nothing was changed in the plant)", file=sys.stderr)
     return 0
+
+
+def cmd_audit(a):
+    from .integrity import keys
+    from .integrity.log import AuditError, AuditLog
+    from .integrity import trail as trailmod
+
+    try:
+        sys.stdout.reconfigure(errors="replace")    # step texts contain arrows; a Windows console may not encode them
+    except (AttributeError, ValueError):
+        pass
+    if not Path(a.dir).is_dir():
+        print(f"no audit log directory at {a.dir}", file=sys.stderr)
+        return 1
+    try:
+        if a.action == "verify":
+            pin = json.loads(Path(a.pin).read_text(encoding="utf8")) if a.pin else None
+            pk = keys.load_public_key(a.pubkey) if a.pubkey else None
+            r = AuditLog(a.dir).verify(pin=pin, public_key=pk)
+            print(f"{'OK' if r.ok else 'FAILED'}: {r.entries} entries, {r.checkpoints} checkpoints "
+                  f"({r.signed_checkpoints} signatures verified), head {r.head_seq} {r.head_hash[:16]}..."
+                  + (", pin checked" if r.pin_checked else ""))
+            for p in r.problems:
+                print(f"  problem: {p}")
+            for n in r.notes:
+                print(f"  note: {n}")
+            return 0 if r.ok else 1
+        if a.action == "head":
+            log = trailmod.open_log(a.dir, a.key_dir)
+            pin = log.head()
+            text = json.dumps(pin, indent=1)
+            if a.out:
+                if Path(a.out).resolve().parent == Path(a.dir).resolve():
+                    print("refusing to write the pin inside the log directory: keep it somewhere else", file=sys.stderr)
+                    return 1
+                Path(a.out).write_text(text, encoding="utf8")
+                print(f"pin for entry {pin['seq']} written to {a.out} (keep it outside {a.dir})")
+            else:
+                print(text)
+            return 0
+        if a.action == "explain":
+            log = AuditLog(a.dir)
+            if not a.case:
+                for c in log.cases():
+                    print(c)
+                return 0
+            es = log.explain(a.case)
+            if not es:
+                print(f"no entries for {a.case}", file=sys.stderr)
+                return 1
+            for e in es:
+                d = e["data"]
+                extra = ""
+                if e["kind"] == "evidence" and isinstance(d.get("evidence"), dict):
+                    extra = f"  [weight {d['evidence'].get('weight')}]"
+                elif e["kind"] == "case_closed":
+                    extra = f"  [report sha256 {d.get('report_sha256', '')[:16]}...]"
+                text = d.get("text") or d.get("classification") or ""
+                print(f"{e['seq']:>5} {e['case']}  {e['actor']:<12} {e['kind']:<11} {text}{extra}")
+            return 0
+        if a.action == "check-report":
+            doc = json.loads(Path(a.case).read_text(encoding="utf8"))
+            ok, msg = trailmod.check_report(AuditLog(a.dir), doc.get("report", doc))
+            print(("OK: " if ok else "FAILED: ") + msg)
+            return 0 if ok else 1
+    except (AuditError, ValueError, OSError) as exc:
+        print(f"FAILED: {exc}", file=sys.stderr)
+        return 1
+    return 1
 
 
 def cmd_range(a):
@@ -86,7 +165,23 @@ def main(argv=None):
     t.add_argument("--no-critic", action="store_true", help="skip the Critic (System C)")
     t.add_argument("--gap", type=int, default=300, help="seconds of quiet that separate two alerts (default 300)")
     t.add_argument("--out", help="directory for Markdown + JSON reports")
+    t.add_argument("--audit-dir", help="tamper-evident audit log directory (default: <out>/audit when --out is given)")
+    t.add_argument("--key-dir", help="signing key directory, kept OUTSIDE the audit dir (default: ~/.cyberarena/keys)")
+    t.add_argument("--no-audit", action="store_true", help="do not write an audit log")
     t.set_defaults(fn=cmd_triage)
+
+    au = sub.add_parser("audit", help="verify, pin or explain the tamper-evident investigation log")
+    au.add_argument("action", choices=["verify", "head", "explain", "check-report"],
+                    help="verify: check the whole log · head: sign the current end and print/save a pin · "
+                         "explain [CASE]: the recorded steps of one investigation (no CASE: list cases) · "
+                         "check-report REPORT.json: does the report match what the log sealed?")
+    au.add_argument("case", nargs="?", help="case id for explain, or the report JSON for check-report")
+    au.add_argument("--dir", required=True, help="the audit log directory")
+    au.add_argument("--pin", help="verify: a pin saved earlier with `audit head --out` (kept outside the log dir)")
+    au.add_argument("--pubkey", help="verify: public key file or key directory, to check checkpoint signatures")
+    au.add_argument("--key-dir", help="head: signing key directory (default: ~/.cyberarena/keys)")
+    au.add_argument("--out", help="head: where to save the pin")
+    au.set_defaults(fn=cmd_audit)
 
     r = sub.add_parser("range", help="the simulated Kaveri range (separate from the engine)")
     r.add_argument("action", choices=["generate", "serve", "list"])

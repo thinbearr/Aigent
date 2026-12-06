@@ -122,6 +122,12 @@ docs/                    ADAPTERS, CONFIG, BENCHMARK, LIMITATIONS, OPENPLC, PAPE
 paper/                   scenario_freeze.txt (hashes recorded BEFORE the benchmark was run)
 ```
 
+## Verifiable triage: tamper-evident audit log
+
+Every investigation is recorded in a hash-chained log whose checkpoints are signed with ML-DSA-65 (optional
+`verify` extra), and every report carries an audit seal. `cyberarena audit verify|head|explain|check-report`.
+See [docs/AUDIT.md](docs/AUDIT.md). Signed tickets and approvals are planned next.
+
 ## Safety design
 
 * One tool gateway; every tool is a read (`get_*`, `query_*`, `check_*`); there is no write tool in the code base (a test enforces this).

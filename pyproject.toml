@@ -16,7 +16,8 @@ xlsx = ["openpyxl>=3.1"]
 bench = ["matplotlib>=3.8", "openpyxl>=3.1"]
 range = ["fastapi>=0.111", "uvicorn>=0.30", "sqlalchemy>=2.0", "pydantic>=2"]
 dev = ["pytest>=8"]
-all = ["cyberarena[xlsx,bench,range,dev]"]
+verify = ["pqcrypto==0.4.0"]
+all = ["cyberarena[xlsx,bench,range,dev,verify]"]
 
 [project.scripts]
 cyberarena = "cyberarena.cli:main"

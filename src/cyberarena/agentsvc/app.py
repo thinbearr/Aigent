@@ -177,6 +177,43 @@ def export():
             "red": _ROUND["red"], "investigation": _ROUND["investigation"]}
 
 
+# ---------------------------------------------------------------- tamper-evident audit log
+@app.get("/agent/audit")
+def audit_status():
+    """Verify the whole investigation log (chain, checkpoints). Signatures are checked against the service's own
+    public key here; an independent check should use `cyberarena audit verify --pin` with a pin kept elsewhere."""
+    trail = investigate_svc.audit_trail()
+    if trail is None:
+        return {"enabled": False}
+    pk = getattr(trail.log.signer, "public_key", None)
+    r = trail.log.verify(public_key=pk)
+    return {"enabled": True, "dir": str(trail.log.dir), "signed": pk is not None, **r.as_dict()}
+
+
+@app.get("/agent/audit/case/{case}")
+def audit_case(case: str):
+    trail = investigate_svc.audit_trail()
+    if trail is None:
+        raise HTTPException(404, "the audit log is disabled (CYBERARENA_AUDIT=off)")
+    from cyberarena.integrity.log import AuditIntegrityError
+    try:
+        entries = trail.log.explain(case)
+    except AuditIntegrityError as e:
+        raise HTTPException(409, f"the audit log failed verification: {e}")
+    if not entries:
+        raise HTTPException(404, f"no entries for {case}")
+    return {"case": case, "entries": entries}
+
+
+@app.post("/agent/audit/head")
+def audit_head():
+    """Sign the current end of the log and return it as a pin. Store the pin OUTSIDE this machine."""
+    trail = investigate_svc.audit_trail()
+    if trail is None:
+        raise HTTPException(404, "the audit log is disabled (CYBERARENA_AUDIT=off)")
+    return trail.log.head()
+
+
 class ChatIn(BaseModel):
     messages: list[dict] = []
 
