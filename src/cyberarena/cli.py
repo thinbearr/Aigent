@@ -312,6 +312,7 @@ def main(argv=None):
     dm = sub.add_parser("demo", help="one-command demo: start everything (up) or run the pre-flight check (check)")
     dm.add_argument("action", choices=["up", "check"])
     dm.add_argument("--no-ui", action="store_true", help="skip the two web consoles")
+    dm.add_argument("--agent-plant-url", help="plant URL as the AGENT sees it (Docker: http://plant-api:8000)")
     dm.set_defaults(fn=lambda a: __import__("cyberarena.demo", fromlist=["main"]).main(a))
 
     sm = sub.add_parser("summary", help="collect every run into RESULTS.md and results-dashboard/index.html")

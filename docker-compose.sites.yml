@@ -31,6 +31,7 @@ services:
         required: false
     environment:
       PLANT_URL: http://plant-api:8000          # talks to the plant over the network, not its DB
+      DEV_URL: http://plant-api:8100/dev        # range-control fallback for the Red agent, inside the compose network
       ATTACK_TOKEN: ${ATTACK_TOKEN:-arena-red-token}
       EVIDENCE_TOKEN: ${EVIDENCE_TOKEN:-arena-evidence-token}
     ports: ["8200:8200"]

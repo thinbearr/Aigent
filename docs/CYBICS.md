@@ -12,7 +12,7 @@ CybICS IDS's read-only API, and you label what you did and when. CyberArena neve
 ```bash
 git clone --recursive https://github.com/mniedermaier/CybICS.git
 cd CybICS
-./cybics.sh start --mode withoutai        # see the CybICS README; first start pulls the images
+./cybics.sh start --mode minimal         # core plant + IDS + attack shell, about 1 GB of images (see the CybICS README)
 ```
 
 * Open http://localhost and check the plant is running. The IDS API should answer: `curl http://127.0.0.1:8443/health`.

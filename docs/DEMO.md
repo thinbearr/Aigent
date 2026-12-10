@@ -15,6 +15,9 @@ Open three browser tabs:
 2. **Plant console** http://127.0.0.1:5191 (Range Control tab)
 3. **Results page**: `results-dashboard/index.html` (double-click it; works offline). This is also the fallback if anything else fails.
 
+Alternative (Docker): `docker compose -f docker-compose.sites.yml up -d --build`, then
+`cyberarena demo check --agent-plant-url http://plant-api:8000`, and connect the agent console to `http://plant-api:8000`.
+
 If `demo check` fails: run `cyberarena demo up` again (it restarts everything), then re-check. If the consoles still fail, present from the results page and the terminal commands below.
 
 ## 1. The problem (1 min, no screen needed)

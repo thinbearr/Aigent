@@ -16,7 +16,7 @@
 * **How to run:** see "Quick start" below. `pip install -e ".[all]"`, `pytest` (25 pass), `cyberarena triage ...`, `cyberarena bench ...`.
 * **Rules you must keep (set by the user):** do not claim agents beat a strong single LLM given the same records unless data shows it (earlier exploratory runs
   showed a tie); do not claim live-plant validation; report failures and unflattering numbers; the evidence weights are hand-tuned and the scenarios were written by
-  the authors (say so in the paper); HAI is sensor data only and cannot test the Critic; Docker/OpenPLC are untested; the licence and IP/publication rules are an open
+  the authors (say so in the paper); HAI is sensor data only and cannot test the Critic; the Docker image and the four-container compose are verified, OpenPLC is untested; the licence and IP/publication rules are an open
   decision for the user and their mentor (remind them). Commit as the user, with no AI co-author trailer.
 * **Most valuable next steps:** run systems B and E (single LLM) with a stronger model; fix the two documented engine defects as a versioned change with before/after
   results; add scenarios written blind by someone else; pilot on real exported logs + tickets. Full list: `docs/HANDOFF.md`.
@@ -69,7 +69,9 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
 | HyGrid-ICS public dataset (Zeek, 29 attacks / 14 normal) | A = C = D: 26/29 attacks, 0 false alarms; reflects the dataset (pure-polling normal), no tickets |
 | CybICS third-party testbed | connector, recorder, labeller and guide written and tested on a synthetic recording; real run needs Docker |
 | HAI (one public file, process anomaly only) | all 5 attack segments found, 1-2 % point precision; does not test the Critic |
-| Docker image, compose, OpenPLC, `plc/MixTankControl.st` | **written, never built or run** (no Docker on the dev machine) |
+| Docker image (`Dockerfile`) | **built and run** (verified 2026-12-10 on Docker Desktop 29.10 (Windows 11)): `version` and `triage` on the examples give the same verdicts as the laptop |
+| Four-container setup (`docker-compose.sites.yml`: plant API, agent API, both consoles) | **built and run**; `cyberarena demo check --agent-plant-url http://plant-api:8000` passes every step |
+| `docker-compose.yml` OpenPLC profile, `plc/MixTankControl.st`, the PLC bridge against a real OpenPLC | **still untested** |
 | Live plant / real SOC logs | **never run** |
 
 Continuing this work (e.g. with Claude)? Start with [docs/HANDOFF.md](docs/HANDOFF.md).
@@ -80,7 +82,7 @@ Continuing this work (e.g. with Claude)? Start with [docs/HANDOFF.md](docs/HANDO
 * **Not validated on a live plant.** The honest status is *ready for a pilot*, not *proven in production*.
 * The evidence weights are hand-tuned and the scenarios were written by the same people. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
   and the numbers in [docs/BENCHMARK.md](docs/BENCHMARK.md).
-* The OpenPLC / Docker parts are **untested** (no Docker on the development machine).
+* The Docker image and the four-container compose are verified; the OpenPLC parts are still **untested**.
 * **Licence: placeholder.** Decide a licence and check IP / publication rules with your mentor or institution before publishing anything.
 
 ## Quick start (no Docker)
@@ -123,9 +125,15 @@ OLLAMA_MODEL=llama3.2:3b cyberarena bench --systems A B E C D --llm-seeds 1 2   
 
 Scenario text is sent to whichever provider you configure. Use only synthetic or properly cleared data with cloud models.
 
-## Docker (untested)
+## Docker
 
-`Dockerfile` and `docker-compose.yml` are provided but were never built or run. See [docs/OPENPLC.md](docs/OPENPLC.md).
+```bash
+docker compose -f docker-compose.sites.yml up -d --build      # plant :8000/:8100, agent :8200, consoles :5191/:5192
+cyberarena demo check --agent-plant-url http://plant-api:8000  # pre-flight against the containers
+```
+
+verified 2026-12-10 on Docker Desktop 29.10 (Windows 11). In the agent console, connect to `http://plant-api:8000` (the plant's name inside the Docker network). The OpenPLC profile in
+`docker-compose.yml` is still untested; see [docs/OPENPLC.md](docs/OPENPLC.md).
 
 ## Layout
 

@@ -1,4 +1,7 @@
-# OpenPLC and Docker: STATUS = UNTESTED
+# OpenPLC: STATUS = UNTESTED (Docker itself is now verified)
+
+Update 2026-12-10: the project's Docker image and `docker-compose.sites.yml` were built and run successfully (see README, Docker).
+Everything below about OpenPLC remains untested.
 
 Docker is not installed on the machine this project was built on. **Nothing in this document, `Dockerfile`, `docker-compose.yml` or
 `plc/MixTankControl.st` has been built, started or run against a real OpenPLC runtime.** Do not cite it as working.

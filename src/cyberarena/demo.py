@@ -119,7 +119,7 @@ def check(a):
     step("reset range to baseline", lambda: _http("POST", URLS["dev"] + "/dev/reset", headers={"x-dev-token": DEV_TOKEN}).get("ok"))
     step("open every breach point", lambda: bool(_http("POST", URLS["dev"] + "/dev/preset", {"preset": "all_vulnerable"}, headers={"x-dev-token": DEV_TOKEN})))
     step("agent answers", lambda: _http("GET", URLS["agent"] + "/agent/health")["status"])
-    step("agent connects to plant", lambda: _http("POST", URLS["agent"] + "/agent/connect", {"url": URLS["plant"]})["kind"])
+    step("agent connects to plant", lambda: _http("POST", URLS["agent"] + "/agent/connect", {"url": a.agent_plant_url or URLS["plant"]})["kind"])
 
     def red():
         r = _http("POST", URLS["agent"] + "/agent/redteam", {"mode": "sweep"}, timeout=300)

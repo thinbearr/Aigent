@@ -1,4 +1,4 @@
-# UNTESTED: Docker is not installed on the machine this project was developed on, so nothing in this file has been run.
+# This file (range + triage + the experimental OpenPLC profile) has NOT been run. The verified setup is docker-compose.sites.yml.
 # The pure-Python range (no Docker) is the tested path:  cyberarena range serve
 #
 #   docker compose up --build range                      # the simulated range

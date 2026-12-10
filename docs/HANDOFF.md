@@ -24,7 +24,7 @@ authorisation / change scope, Forensics builds timeline and graph, a human appro
 * Final results: systems A, C, D + three Critic ablations on 160 cases (see docs/BENCHMARK.md). HAI experiment done (poor precision, reported).
 * **Not run: systems B and E** (single LLM). Ollama with `llama3.2:3b` is installed on the user's laptop but is slow and weak. Needs a better model/key.
   Run: `OLLAMA_MODEL=<model> cyberarena bench --systems A B E C D --llm-seeds 1` (narration is off during scoring, on purpose).
-* Docker, docker-compose and `plc/MixTankControl.st`: written, **never built or run**.
+* Docker image and `docker-compose.sites.yml`: built and run, demo pre-flight passes (2026-12-10). `docker-compose.yml` OpenPLC profile and `plc/MixTankControl.st`: still untested.
 
 ## Known defects (found AFTER the frozen run; deliberately not fixed so results match the freeze)
 

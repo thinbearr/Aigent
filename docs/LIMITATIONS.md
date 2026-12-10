@@ -13,7 +13,8 @@
 | Works on a live plant | **Not shown. No live-plant validation exists.** Status: ready for a pilot. |
 | The process-anomaly layer works on public data | **Weak**: one HAI file, all 5 attack segments found, 1-2 % point precision. HAI cannot test the Critic. |
 | Signed tickets defeat forged tickets | **Measured on the range**: recall 33 % with a forged ticket → 94 % with signatures required; a stolen issuer key defeats it. |
-| OpenPLC / Docker integration | **Untested.** See docs/OPENPLC.md. |
+| Docker | **Verified**: image built and run; the four-container compose passes the demo pre-flight. |
+| OpenPLC integration | **Untested.** See docs/OPENPLC.md. |
 
 ## Threats to validity (put these in the paper)
 
