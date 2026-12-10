@@ -80,10 +80,25 @@ operation is pure polling, so every normal test window is empty after profiling 
 (port, OS and vulnerability scans) left no record in the logs. No tickets exist, so the Critic is neither tested nor harmful here. Value for the
 paper: the pipeline runs unchanged on independent, real-protocol lab data and ports to a new plant with one site file.
 
-## CybICS (prepared, not yet run)
+## Independent third-party testbed: CybICS (benchmark bundle)
 
-Connector, read-only recorder, labeller and guide are ready (docs/CYBICS.md), tested on a synthetic recording only. A real run needs a
-machine with Docker.
+A real session was recorded on the CybICS testbed (github.com/mniedermaier/CybICS, MIT; OpenPLC + FUXA + its own rule-based IDS, in Docker):
+5 benign windows, 1 authorised maintenance change (with a synthetic ticket), and 6 of CybICS's own attack exercises plus 1 attack hidden
+inside a ticketed window. The CybICS IDS raised 14 alerts across 7 rule types; our connector turns its alerts and Modbus-write journal into events.
+
+| System | n=12 | Accuracy | Recall | False alarms |
+|---|---|---|---|---|
+| A rule-based (flags any IDS alert) | 92 % | 100 % | 20 % |
+| C agents, no Critic | 67 % | 57 % | 20 % |
+| D agents + Critic | 67 % | 43 % | 0 % |
+
+What it shows, honestly (12 windows, so indicative only):
+* **The Critic's value reappears on independent data:** the authorised maintenance change (M01) is false-alarmed by both the IDS-driven rule
+  detector and the Critic-less agents, and **cleared correctly by the Critic** via the synthetic ticket (0 % vs 20 % false alarms).
+* **The honest ticket-abuse failure:** the attack hidden inside a ticketed window (T01) fools the Critic (D misses it; A and C catch it).
+* **Lower recall:** the agents under-weight single scan/enumeration alerts (port scan, S7 CPU stop, service scan), which the rule detector flags
+  because any alert counts. A cautious deployment would weight a detector's own alert more heavily.
+* Modbus carries no user identity, so the Critic's authorisation check has no user here; only its maintenance-window check applies.
 
 ## Robustness (results-robustness/robustness.md)
 

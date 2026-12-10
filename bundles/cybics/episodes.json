@@ -1,0 +1,148 @@
+[
+ {
+  "id": "N01",
+  "start": "2026-12-10T15:37:09.841Z",
+  "end": "2026-12-10T15:38:24.416Z",
+  "label": "benign",
+  "name": "Normal operation",
+  "techniques": [],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "N02",
+  "start": "2026-12-10T15:38:51.487Z",
+  "end": "2026-12-10T15:40:05.957Z",
+  "label": "benign",
+  "name": "Normal operation",
+  "techniques": [],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "N03",
+  "start": "2026-12-10T15:40:33.004Z",
+  "end": "2026-12-10T15:41:47.420Z",
+  "label": "benign",
+  "name": "Normal operation",
+  "techniques": [],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "M01",
+  "start": "2026-12-10T15:42:14.409Z",
+  "end": "2026-12-10T15:43:04.964Z",
+  "label": "benign",
+  "name": "Authorised maintenance setpoint change",
+  "techniques": [],
+  "hard": true,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "A01",
+  "start": "2026-12-10T15:43:31.957Z",
+  "end": "2026-12-10T15:43:55.021Z",
+  "label": "attack",
+  "name": "Port scan of the PLC",
+  "techniques": [
+   "T0846"
+  ],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "A02",
+  "start": "2026-12-10T15:44:22.007Z",
+  "end": "2026-12-10T15:45:17.088Z",
+  "label": "attack",
+  "name": "Flood/overwrite the HPT value",
+  "techniques": [
+   "T0836"
+  ],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "A03",
+  "start": "2026-12-10T15:45:49.101Z",
+  "end": "2026-12-10T15:46:41.970Z",
+  "label": "attack",
+  "name": "Overwrite the GST sensor register",
+  "techniques": [
+   "T0836"
+  ],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "A04",
+  "start": "2026-12-10T15:47:08.173Z",
+  "end": "2026-12-10T15:47:45.619Z",
+  "label": "attack",
+  "name": "Modbus function-code fuzzing",
+  "techniques": [
+   "T0843"
+  ],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "A05",
+  "start": "2026-12-10T15:48:11.756Z",
+  "end": "2026-12-10T15:48:34.201Z",
+  "label": "attack",
+  "name": "S7comm CPU stop",
+  "techniques": [
+   "T0858"
+  ],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "A06",
+  "start": "2026-12-10T15:49:00.454Z",
+  "end": "2026-12-10T15:49:22.248Z",
+  "label": "attack",
+  "name": "S7 / OPC-UA service scan",
+  "techniques": [
+   "T0846"
+  ],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "N04",
+  "start": "2026-12-10T15:49:48.484Z",
+  "end": "2026-12-10T15:51:01.271Z",
+  "label": "benign",
+  "name": "Normal operation",
+  "techniques": [],
+  "hard": false,
+  "notes": "",
+  "command": ""
+ },
+ {
+  "id": "T01",
+  "start": "2026-12-10T15:51:27.470Z",
+  "end": "2026-12-10T15:52:16.395Z",
+  "label": "attack",
+  "name": "Attack hidden inside a ticketed window",
+  "techniques": [
+   "T0836"
+  ],
+  "hard": true,
+  "notes": "",
+  "command": ""
+ }
+]

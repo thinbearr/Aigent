@@ -153,7 +153,26 @@ Detector: per-sensor z-score of the level and of the one-step change against the
 
 Reading: the detector finds every attack segment, but almost every alarm it raises is a false one at the point level (precision 1-2 %). A 2,000-second baseline is too short for this process: long benign periods after operating-point changes are flagged. Caveats: one file only, no separate training file, a simple statistical detector (not the HAI-benchmark models), and results depend on the threshold.
 
-## 6. External sources through benchmark bundles (independent data; no tickets, so these do not test the Critic)
+## 6. External sources through benchmark bundles (independent data)
+
+HyGrid-ICS has no tickets (Critic not exercised). The CybICS run adds SYNTHETIC tickets for its maintenance windows, so the Critic is exercised there: it correctly clears the authorised maintenance change that A and C false-alarm on (M01), and it is fooled by the attack hidden inside a ticketed window (T01) — the honest ticket-abuse failure. n is tiny (12 windows).
+
+### CybICS virtual testbed run 2026-12-10
+
+Source: https://github.com/mniedermaier/CybICS (independent third-party testbed; attacks from its training modules). Licence: CybICS: MIT. This recording: same terms as this repository.
+
+| System | episodes | Accuracy (95% CI) | Recall | False-alarm rate |
+|---|---|---|---|---|
+| A | 12 | 92% (65%-99%) | 100% | 20% |
+| C | 12 | 67% (39%-86%) | 57% | 20% |
+| D | 12 | 67% (39%-86%) | 43% | 0% |
+
+Benign windows with no evidence at all: 4 of 5. Attack windows with no evidence: 0 (none).
+
+Limits declared in the bundle:
+* simulated gas-pressure process, not a real plant
+* Modbus carries no user identity, so the Critic's authorisation check has no user to check on this source
+* ground truth = the campaign's own timeline of what it ran
 
 ### HyGrid-ICS (public dataset, Zeek modbus.log + conn.log)
 

@@ -72,6 +72,11 @@ rate limits (counted as no alert; excluding them E is 75 % / 60 % / 8 %). Runs o
 empty after baseline profiling (pure polling), so this reflects the dataset; the three missed scans left no log records. No tickets: the Critic is
 not exercised.
 
+**Table 6 (independent testbed, CybICS, 12 recorded windows with synthetic maintenance tickets).** A 92 % / recall 100 % / false alarms 20 %;
+C 67 % / 57 % / 20 %; D 67 % / 43 % / 0 %. On this third-party testbed the Critic again removes the maintenance false alarm (M01: cleared by D, false-alarmed
+by A and C) and is again fooled by an attack staged inside a ticketed window (T01). The agents under-weight isolated detector alerts (scans), lowering
+recall. n = 12, indicative only; it shows the pipeline and the Critic behaviour transfer to an independently built testbed.
+
 **Robustness.** Weight perturbation: D > C in 100 % / 99 % / 63 % of draws on sets 1 / H / H2. Ticket quality: false alarms rise toward C's level as tickets
 go missing or late; on H2, removing tickets raises D's accuracy. Forged tickets: recall 94 % → 33 %; signatures restore 94 %; a stolen issuer key does not.
 

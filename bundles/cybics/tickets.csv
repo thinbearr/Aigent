@@ -1,0 +1,3 @@
+ticket,asset,assigned_to,requested_by,approved_by,start,end,change_type,status,description,approved_values
+SYN-M01,plc,maintenance,ops,supervisor,2026-12-10T15:42:14.409Z,2026-12-10T15:43:04.964Z,parameter,approved,SYNTHETIC ticket for episode M01 (CybICS has no ticketing),
+SYN-T01,plc,maintenance,ops,supervisor,2026-12-10T15:51:27.470Z,2026-12-10T15:52:16.395Z,parameter,approved,SYNTHETIC ticket for episode T01 (CybICS has no ticketing),

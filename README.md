@@ -67,7 +67,7 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
 | Robustness | weight sensitivity (100 draws), ticket quality (5 degradations), forged tickets (5 conditions) |
 | Systems B, E (single LLM, Groq gpt-oss-120b) | clean set H2 only, seeds 1-2 (32 cases): D and E tie. Sets 1 and H stalled on the free tier |
 | HyGrid-ICS public dataset (Zeek, 29 attacks / 14 normal) | A = C = D: 26/29 attacks, 0 false alarms; reflects the dataset (pure-polling normal), no tickets |
-| CybICS third-party testbed | connector, recorder, labeller and guide written and tested on a synthetic recording; real run needs Docker |
+| CybICS third-party testbed (real recorded run, 12 windows) | the Critic clears the authorised maintenance change that A and C false-alarm on (0% vs 20%), but is fooled by an attack hidden in a ticketed window; agents under-weight lone scan alerts. Docker verified |
 | HAI (one public file, process anomaly only) | all 5 attack segments found, 1-2 % point precision; does not test the Critic |
 | Docker image (`Dockerfile`) | **built and run** (verified 2026-12-10 on Docker Desktop 29.10 (Windows 11)): `version` and `triage` on the examples give the same verdicts as the laptop |
 | Four-container setup (`docker-compose.sites.yml`: plant API, agent API, both consoles) | **built and run**; `cyberarena demo check --agent-plant-url http://plant-api:8000` passes every step |

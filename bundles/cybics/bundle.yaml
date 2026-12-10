@@ -1,0 +1,21 @@
+name: CybICS virtual testbed run 2026-12-10
+source: https://github.com/mniedermaier/CybICS (independent third-party testbed; attacks
+  from its training modules)
+licence: 'CybICS: MIT. This recording: same terms as this repository.'
+provenance:
+  campaign:
+    started_utc: '2026-12-10T15:36:25Z'
+    ids_url: http://127.0.0.1:8443 (docker host network)
+    host: MINGW64_NT-10.0-26300 3.6.5-22c95533.x86_64
+  clock: 'no marker found: clocks assumed equal (both UTC)'
+  alerts: 14
+  modbus_writes: 3834
+  records: 107
+synthetic_parts:
+- 'tickets.csv: synthetic change tickets written by the campaign script (CybICS has
+  no ticketing system)'
+limits:
+- simulated gas-pressure process, not a real plant
+- Modbus carries no user identity, so the Critic's authorisation check has no user
+  to check on this source
+- ground truth = the campaign's own timeline of what it ran

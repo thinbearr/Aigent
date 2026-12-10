@@ -124,3 +124,13 @@ Hashes (LF-normalised):
 24c658cbcd20d742486233e07b2138ed378ebc0841360ffb1a776355689dc027  src/cyberarena/connectors/cybics.py
 0532f733d3ee8b91e4f3ff34fd6e0289c0009fd3e7621e9f59fa9081bea17c57  src/cyberarena/bench/summary.py
 6c420ec73b60ca76266af84736733646a21355779a145c92447bb512d6ced905  bundles/hygrid-ics/bundle.yaml
+
+ADDENDUM 9 - 2026-12-10T21:24:01+05:30
+CybICS testbed run on this machine (Docker Desktop/Windows 11): a labelled campaign (5 benign, 1 ticketed maintenance, 6 attack exercises,
+1 attack-in-ticket) recorded via the read-only IDS poller; 14 IDS alerts over 7 rule types, 3834 Modbus writes journaled. Converted with
+`cyberarena connect cybics` to bundles/cybics (107 events, 12 episodes) and benchmarked (results-cybics/). The attack scripts were CybICS's own
+training modules run against its local simulated PLC; the maintenance write was a single pymodbus setpoint write. Synthetic tickets (label.py --ticket)
+are declared synthetic in the bundle. Result: A 92/100/20, C 67/57/20, D 67/43/0 (acc/recall/FPR %). The interpretation (Critic clears M01, fooled by
+T01, agents under-weight lone scan alerts) was written AFTER seeing these 12 outcomes; n is tiny.
+bundle events sha256 (LF): 9f82897aaa82bc37576a24287f835478cd9fd2592a9019df3d180fa413712667  bundles/cybics/events.jsonl
+episodes sha256 (LF): 905c571536f6c82c2053b19c1778eaac2a6897bb7cda2b37ea2a8dcaa19759a8  bundles/cybics/episodes.json

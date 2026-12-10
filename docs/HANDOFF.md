@@ -75,8 +75,8 @@ If you fix them: make it a **new version**, keep the old results, report before/
 * Benchmark bundles: `cyberarena/bundle.py` (format), `cyberarena bench --bundle`, `cyberarena bundle validate`, `cyberarena connect <source>`.
 * HyGrid-ICS: `external/hygrid-ics/` (git-ignored; 4 files from Zenodo 23250890, md5-checked). Rebuild: `cyberarena connect hygrid --raw external/hygrid-ics
   --out bundles/hygrid-ics` (~2 min), then `cyberarena bench --bundle bundles/hygrid-ics --out results-hygrid --systems A C D` (~4 min).
-* CybICS: `scripts/cybics/` (poller, label.py, record.sh) + docs/CYBICS.md. The recorder only reads the CybICS IDS API; exercises are run by a person
-  following CybICS's own training docs. Not run yet.
+* CybICS: run on 2026-12-10 (Docker Desktop/Windows). `scripts/cybics/record_docker.sh` records; a labelled campaign of benign + maintenance +
+  attack windows was converted (`cyberarena connect cybics`) and benchmarked (results-cybics/, RESULTS.md section 6). Re-record with record_docker.sh.
 * LLM baselines: Groq free tier stalls (8,000 tokens/min); only set H2 completed. A paid tier or another provider is needed for sets 1 and H.
   Never chain several runs in background loops: killed runs restarted the next loop iteration and jammed the rate limit.
 * Candidate datasets checked so far: KIT "S7 Data Modification Attacks" (Zenodo 15373938, CC BY 4.0, 202 MB, PLC syslog with old/new values; needs

@@ -213,7 +213,10 @@ def write(root: Path):
           "## 3. Single-LLM baselines (B, E) next to A, C, D", "", llm, "",
           "## 4. Robustness", "", (rob.read_text(encoding="utf8").split("\n", 2)[2] if rob.exists() else "Not run yet."), "",
           "## 5. Public data: HAI (process anomaly only, does not test the Critic)", "", (hai.read_text(encoding="utf8").split("\n", 2)[2] if hai.exists() else "Not run."), "",
-          "## 6. External sources through benchmark bundles (independent data; no tickets, so these do not test the Critic)", "",
+          "## 6. External sources through benchmark bundles (independent data)", "",
+          "HyGrid-ICS has no tickets (Critic not exercised). The CybICS run adds SYNTHETIC tickets for its maintenance windows, so the "
+          "Critic is exercised there: it correctly clears the authorised maintenance change that A and C false-alarm on (M01), and it is "
+          "fooled by the attack hidden inside a ticketed window (T01) — the honest ticket-abuse failure. n is tiny (12 windows).", "",
           external_table(root), ""]
     (root / "RESULTS.md").write_text("\n".join(md), encoding="utf8")
     _dashboard(root, "\n".join(md))

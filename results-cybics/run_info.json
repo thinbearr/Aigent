@@ -1,0 +1,65 @@
+{
+ "when": "2026-12-10T21:22:49+05:30",
+ "command": "cyberarena bench --bundle bundles/cybics --out results-cybics --systems A C D",
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "packages": {
+  "pyyaml": "6.0.4",
+  "matplotlib": "3.11.2",
+  "openpyxl": "3.1.5",
+  "fastapi": "0.166.0",
+  "sqlalchemy": "2.1.10",
+  "uvicorn": "0.56.0"
+ },
+ "cyberarena": "0.1.0",
+ "engine": "v2",
+ "seeds": [
+  1
+ ],
+ "systems": [
+  "A",
+  "C",
+  "D",
+  "D-maint",
+  "D-auth",
+  "D-scope"
+ ],
+ "llm": {
+  "mode": "off",
+  "model": null
+ },
+ "file_sha256": {
+  "range/families.py": "dc2e7deaa964e60fb242ee791ff09aa06d834a67ac4ee6337ec7092a9a9f1c2a",
+  "core/evidence.py": "a419079b462f348290da262910abaa05a9c4e90eaa4b3a01423d4d7f003e7d20",
+  "core/investigate.py": "d39d699f8d80c6a8407582a5c3713a87d7cb77ee828c973d99fcfef94bccaa52",
+  "core/gateway.py": "d5af3ca6c32bf99f4c05b7dfe86f4fa73cb87b25d8c4f1fa5c8d4bd53c36fc9a",
+  "core/normalise.py": "3b9180c7cabc2677efcf6804e7c5ac5734fd23d404080c615532cfaade513f49",
+  "core/systems.py": "1a6b165b5655e5686e49ff3d3a0d6ee287658bcf57e52ee1424badb8b3b1301e"
+ },
+ "bundle": "bundles/cybics",
+ "bundle_meta": {
+  "name": "CybICS virtual testbed run 2026-12-10",
+  "source": "https://github.com/mniedermaier/CybICS (independent third-party testbed; attacks from its training modules)",
+  "licence": "CybICS: MIT. This recording: same terms as this repository.",
+  "provenance": {
+   "campaign": {
+    "started_utc": "2026-12-10T15:36:25Z",
+    "ids_url": "http://127.0.0.1:8443 (docker host network)",
+    "host": "MINGW64_NT-10.0-26300 3.6.5-22c95533.x86_64"
+   },
+   "clock": "no marker found: clocks assumed equal (both UTC)",
+   "alerts": 14,
+   "modbus_writes": 3834,
+   "records": 107
+  },
+  "synthetic_parts": [
+   "tickets.csv: synthetic change tickets written by the campaign script (CybICS has no ticketing system)"
+  ],
+  "limits": [
+   "simulated gas-pressure process, not a real plant",
+   "Modbus carries no user identity, so the Critic's authorisation check has no user to check on this source",
+   "ground truth = the campaign's own timeline of what it ran"
+  ]
+ },
+ "wall_seconds": 0.0
+}
