@@ -18,6 +18,21 @@ cd CybICS
 * Open http://localhost and check the plant is running. The IDS API should answer: `curl http://127.0.0.1:8443/health`.
 * Copy the folder `scripts/cybics/` from this repository to the same machine.
 
+## 1b. Windows with Docker Desktop (verified 2026-12-10)
+
+CybICS starts from Git Bash: `cd external-testbeds/CybICS && bash ./cybics.sh start --mode minimal` (run it from inside its own folder).
+Its IDS uses Docker host networking, which Windows cannot reach, so use `record_docker.sh`: it runs the same read-only poller in a
+small container on that network.
+
+```bash
+bash scripts/cybics/record_docker.sh start              # prints the run folder
+python scripts/cybics/label.py <run-folder> start N01 benign "Normal operation"
+python scripts/cybics/label.py <run-folder> stop N01
+bash scripts/cybics/record_docker.sh stop <run-folder>  # packs <run-folder>.zip
+```
+
+If CybICS reports a network conflict, another Docker project uses 172.18.0.0/16; stop it and remove its network first.
+
 ## 2. Record a session (about 60-90 minutes)
 
 Terminal 1 (leave it running):
