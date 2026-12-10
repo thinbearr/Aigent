@@ -24,8 +24,8 @@ def _setup_env(db_path: str):
     os.environ.setdefault("NOISE_MAX", "99999")
 
 
-def families_hash() -> str:
-    p = Path(__file__).with_name("families.py")
+def families_hash(set_name: str = "main") -> str:
+    p = Path(__file__).with_name({"main": "families.py", "h": "families_h.py", "h2": "families_h2.py"}[set_name])
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -58,20 +58,21 @@ def export_case(out: Path, fam, seed: int, flags_used: dict):
     return len(events)
 
 
-def generate(out_dir: str | Path, seeds=(1,), keys=None, preset="all_vulnerable", db_path: str | None = None, progress=print):
+def generate(out_dir: str | Path, seeds=(1,), keys=None, preset="all_vulnerable", db_path: str | None = None, progress=print, family_set: str = "main"):
     out_dir = Path(out_dir)
     _setup_env(db_path or str(out_dir / "_range.db"))
     out_dir.mkdir(parents=True, exist_ok=True)
     from .kaveri import flags, runtime, seed as seedmod
     from .kaveri.plant.sim import plant
-    from . import families
+    from . import families, families_h, families_h2
+    registry = {"main": families.REGISTRY, "h": families_h.REGISTRY, "h2": families_h2.REGISTRY}[family_set]
 
     seedmod.init_database()
     runtime.PAUSE_NOISE.set()
     base = flags.PRESETS[preset]["flags"]
     total = 0
     for sd in seeds:
-        for key, fam in families.REGISTRY.items():
+        for key, fam in registry.items():
             if keys and key not in keys:
                 continue
             rng = random.Random(f"{sd}:{key}")

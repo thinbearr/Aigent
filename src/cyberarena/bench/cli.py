@@ -13,6 +13,8 @@ def main(a):
     from ..range import generate
     from . import report, runner
 
+    from ..core import version
+    version.set_engine(a.engine)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     cases = Path(a.cases) if a.cases else out / "cases"
@@ -20,10 +22,10 @@ def main(a):
     t0 = time.time()
     if not a.cases:
         print(f"generating cases for seeds {a.seeds} (fixed seeds, range reset for every case)...")
-        generate.generate(cases, seeds=a.seeds, progress=lambda m: None)
+        generate.generate(cases, seeds=a.seeds, progress=lambda m: None, family_set=a.set)
     print("running systems", systems)
     rows = runner.run(cases, systems, a.seeds, llm_seeds=a.llm_seeds)
-    extra = dict(range_families_sha256=generate.families_hash(), wall_seconds=round(time.time() - t0, 1))
+    extra = dict(range_families_sha256=generate.families_hash(a.set), family_set=a.set, wall_seconds=round(time.time() - t0, 1))
     info = report.write_all(rows, out, "cyberarena bench " + " ".join(shlex.quote(x) for x in sys.argv[2:]), a.seeds, systems, extra)
     if a.hai:
         from . import hai

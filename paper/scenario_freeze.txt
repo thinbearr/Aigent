@@ -34,3 +34,51 @@ Hashes of the code that produced results/ (should equal the addendum-1 hashes):
 6bdfc0c35c058a84428ee878b82a723c1b6d27510e348ffc7b05b6729b538196  src/cyberarena/core/investigate.py
 ab5f9cbb6fda84a68be0afc7baeb78eaa35ea1d9a64e1e4539d303450aef312a  src/cyberarena/core/gateway.py
 bbe65737f468361a84ffeed59ad3159765278c916aaf82d559c58b2a26ae6d14  src/cyberarena/core/normalise.py
+
+ADDENDUM 3 (phase 3) - 2026-12-10T16:27:08+05:30
+(a) Engine v1 was built: two fixes for defects found on set 1 after its results were seen (ticket choice prefers the acting user's ticket;
+    the scope check judges only the investigated user's writes). Selected by CYBERARENA_ENGINE / --engine; v0 reproduces the frozen results exactly.
+    On set 1, v1 gives D 99% accuracy / 0% false alarms vs v0 96% / 8%. This gain is POST HOC: the fixes were made after seeing set-1 failures.
+(b) Held-out set H (families_h.py, 24 families, 12 attack / 12 benign) was written after (a) and only smoke-generated (seed 1) to check it runs.
+    No system has been run on set H at the time of this entry. It will be run once, for A, C, D under both v0 and v1, without changes.
+    Set H was written by the same authors (not blind). Families marked expect_miss are expected failures included on purpose.
+Hashes at this point:
+eb031bcd32d2d717e566e147fa2870a66780add1bc2eae3bd229c9da205c39e7  src/cyberarena/range/families_h.py
+dc2e7deaa964e60fb242ee791ff09aa06d834a67ac4ee6337ec7092a9a9f1c2a  src/cyberarena/range/families.py
+16a982e7675fdcd2c49c3c3586cc082064a1397536d9e7cd45986f06c7015ec9  src/cyberarena/core/evidence.py
+f8e32006ed0998aa27ff9387d04db1337b2abf09e8298f2b2dac60ec47aacc49  src/cyberarena/core/investigate.py
+f13fa21dad408978650c32836571325a84592e3a8508b831931a717ad5d189bc  src/cyberarena/core/gateway.py
+41c612d9fb7e31df1840c03a77a6049072d8f105d4be6930a96fc4218b7cb78e  src/cyberarena/core/normalise.py
+8bd8e87100e3e3faf6bf76d9a064706351409985e807c2f31be47ec51dfde126  src/cyberarena/core/tickets.py
+17c7d1a35c46da3535ffb452dc11e61da6e9d6d10084212a390375f139269be0  src/cyberarena/core/version.py
+Note: on this Windows checkout (core.autocrlf=true) files are hashed as checked out, so line endings matter. families.py differs above only by CRLF: its LF-normalised SHA-256 is 22295dbc5f8a2c03..., identical to the original freeze, and git shows no content change since origin/main.
+
+ADDENDUM 4 (phase 3) - 2026-12-10T16:39:58+05:30
+(a) Set H was run once for A, C, D under v0 and v1 (results-h/). Held-out result, v1: D 83% accuracy, 75% recall, 8% false alarms;
+    C 73% / 92% / 45%; A 62% / 100% / 75%. D missed HA06, HA07, HA08 (all marked expect_miss) and false-alarmed on HB10.
+(b) HB10 exposed a real defect (event times truncated to whole seconds). Engine v2 was then developed ON SET H: millisecond timestamps,
+    separation-of-duties check, external-origin check, unlisted-parameter scope. A first v2 draft regressed HB12 (two tickets);
+    the scope check was changed to consider all of the acting user's covering tickets. v2 on H then scored 100%. THIS IS POST HOC.
+    v2 on set 1: D 99% / 0% false alarms (also post hoc for set 1).
+(c) Held-out set H2 (families_h2.py, 16 families, 8 attack / 8 benign) was written after v2 was final and only smoke-generated (seed 1).
+    No system has been run on H2 at the time of this entry. It will be run once for A, C, D under v0, v1 and v2, without changes.
+    Not blind (same authors). Families marked expect_miss / expect_fp are expected failures included on purpose.
+Hashes (SHA-256 of LF-normalised content, so they do not depend on Windows line endings):
+24a290dc1aee952d16a151529a8eb0164241b1b7f48bbb9b81e37d0a1adb39a9  src/cyberarena/range/families_h2.py
+eb031bcd32d2d717e566e147fa2870a66780add1bc2eae3bd229c9da205c39e7  src/cyberarena/range/families_h.py
+9358cbb650661178786b0f8b162c3168a2db9530a5e129ed88fdb03d896e105a  src/cyberarena/core/evidence.py
+eeb3a86e59f828503f34653a9fd05a6b8352f946c2aa3133e5f2170f87b0e7f3  src/cyberarena/core/investigate.py
+efd9e71b4948123a737b3822528d644fc139dd3c998afe874a165c02ffd09d39  src/cyberarena/core/gateway.py
+6b7ced616917bec031d302a26c282cfefd16ca178caf7e7800a1d00f25a9c937  src/cyberarena/core/normalise.py
+e289a8181317e080495695f9561f45c4412806d11fd127f1358db5c823eddf83  src/cyberarena/core/tickets.py
+d431112acb7ee2b0b29fd88d2af974d1e57faad8aacae60bea14a8e436621551  src/cyberarena/core/version.py
+
+ADDENDUM 5 (phase 3) - 2026-12-10T16:53:52+05:30
+(a) Set H2 was run once for A, C, D under v0, v1 and v2 (results-h2/). Clean result for v2: D 75% accuracy / 75% recall / 25% false alarms;
+    C 81% / 88% / 25%; A 62% / 100% / 75%. The engine was NOT changed after this run; the defects H2 exposed are listed, unfixed, in docs/CHANGELOG-ENGINE.md.
+(b) Single-LLM baselines (B, E) use Groq openai/gpt-oss-120b. Before the run: 8 pipeline test calls on set-1 seed-1 cases A08, B01, B07, A09
+    (outputs seen), and max_tokens for B/E was raised from 400 to 1500 because a reasoning-model reply was cut before its JSON. A first full run
+    was stopped after ~60 calls because of the free tier's 8,000 tokens/minute limit; none of its outputs were kept. The final run uses seeds 1-2
+    for B and E (all five seeds for A, C, D).
+(c) Robustness experiments (results-robustness/) use engine v2 on all three sets; only set H2 is clean for v2, so per-set rows are reported.
+(d) Demo-only changes with no effect on verdicts: 127.0.0.1 instead of localhost (2 s per request on Windows), vite preview config, `cyberarena demo`.

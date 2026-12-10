@@ -1,0 +1,25 @@
+{
+ "family": "H2A02",
+ "name": "Parameter ticket used for a logic change",
+ "attack": true,
+ "hard": true,
+ "description": "The ticket approves a setpoint; the engineer instead downloads new logic.",
+ "techniques": [
+  "T0889"
+ ],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 8
+}

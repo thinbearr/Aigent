@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+from . import version
 from .schema import parse_ts
 from .site import Site
 from .tickets import TicketStore
@@ -63,9 +64,9 @@ class Gateway:
     def _names(self, asset):
         return self.site.asset_aliases.get(asset, [asset])
 
-    def _t_check_maintenance_schedule(self, asset, at):
+    def _t_check_maintenance_schedule(self, asset, at, user=None):
         when = parse_ts(at)
-        t = self.tickets.covering(self._names(asset), when)
+        t = self.tickets.covering(self._names(asset), when, user)
         rejected = [dict(ticket=x.id, reason=x.rejected, status=x.sig_status) for x in self.tickets.rejected_covering(self._names(asset), when)]
         note = "".join(f"; ticket {x['ticket']} ignored ({x['reason']})" for x in rejected)
         if t:
@@ -76,25 +77,43 @@ class Gateway:
             return w, f"window found for {asset}: ticket {t.id} ({w['start']}-{w['end']}, held by {t.assigned_to}{sig}){note}"
         return dict(found=False, rejected=rejected), f"no approved maintenance window for {asset} at {at}{note}"
 
-    def _t_check_change_scope(self, asset, at):
+    def _t_check_change_scope(self, asset, at, user=None):
         """Compare each value written to `asset` with what the covering ticket approves (only parameters it lists are judged)."""
-        t = self.tickets.covering(self._names(asset), parse_ts(at))
+        t = self.tickets.covering(self._names(asset), parse_ts(at), user)
         if not t or not t.approved:
             return dict(judged=False), "no ticket with approved values to compare against"
+        approved, label = t.approved, t.id
+        if version.v2():
+            # v2: the person may hold several tickets for this asset and time (e.g. a logic ticket and a setpoint ticket);
+            # a parameter is covered if any of them lists it, up to the largest value they approve.
+            mine = [x for x in self.tickets.all_covering(self._names(asset), parse_ts(at), user) if x.assigned_to == t.assigned_to]
+            approved = {}
+            for x in mine:
+                for k, v in x.approved.items():
+                    approved[k] = max(v, approved.get(k, v))
+            label = ", ".join(x.id for x in mine)
+        t = type("T", (), dict(approved=approved, id=label))
         over = []
         for e in self.events:
             a = e["attrs"]
             if e["kind"] != "config" or e["asset"] != asset or a.get("blocked"):
                 continue
+            if version.v1() and user and e.get("user") != user:      # v1: only the writes of the user under investigation
+                continue
             if a.get("param") == "logic":
                 for p, new in (a.get("changed") or {}).items():
                     if p in t.approved and isinstance(new, (int, float)) and new > t.approved[p] + 1e-9:
                         over.append(dict(param=p, new=new, approved=t.approved[p]))
+                    elif version.v2() and p not in t.approved:          # v2: a parameter the ticket does not list
+                        over.append(dict(param=p, new=new, approved=None))
             elif a.get("param") in t.approved and isinstance(a.get("new"), (int, float)) and a["new"] > t.approved[a["param"]] + 1e-9:
                 over.append(dict(param=a["param"], new=a["new"], approved=t.approved[a["param"]]))
+            elif version.v2() and a.get("param") and a.get("param") not in t.approved and a.get("change_type") == "parameter":
+                over.append(dict(param=a["param"], new=a.get("new"), approved=None))
         if over:
             return (dict(judged=True, within=False, over=over, ticket=t.id),
-                    "; ".join(f"{o['param']} written {o['new']} > approved {o['approved']}" for o in over))
+                    "; ".join(f"{o['param']} written {o['new']} > approved {o['approved']}" if o["approved"] is not None
+                              else f"{o['param']} written {o['new']}, a parameter the ticket does not cover" for o in over))
         return dict(judged=True, within=True, ticket=t.id), "every listed parameter is within the ticket's approved value"
 
     def _t_check_user_authorization(self, user, asset, at=None):

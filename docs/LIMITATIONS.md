@@ -2,16 +2,22 @@
 
 ## What has and has not been shown
 
-| claim | status |
+| claim | status (phase 3, 2026-12-10) |
 |---|---|
-| The engine triages alerts from CSV/JSON/syslog logs plus a tickets sheet, read-only | **Works** on the examples and tests in this repo (25 tests). Not run on any real plant data. |
-| On a simulated range, the Critic removes false alarms that a rule detector and a Critic-less agent raise | **Measured** on 32 families we wrote (docs/BENCHMARK.md). Mechanism evidence, not generalisation. |
-| Agents beat a strong single LLM given the same records | **Not shown.** The only LLM run here is a 3B local model on a subset of seeds. Earlier exploratory runs (CyberArena-Final) with a larger model showed a **tie**. |
+| The engine triages alerts from CSV/JSON/syslog logs plus a tickets sheet, read-only | **Works** on the examples and tests in this repo (77 tests). Not run on any real plant data. |
+| The Critic removes false alarms from approved maintenance | **Measured on held-out simulated sets**: false alarms 37 % → 15 % vs the same agents without it (200 clean cases, p = 0.0001 per case; not significant at family level). |
+| The Critic improves overall accuracy | **Not shown.** 80 % vs 76 % on clean held-out cases, not significant. It trades recall (90 % → 75 %) for precision. |
+| The Critic generalises to unseen scenarios | **Mixed.** Clean results: set H 83 % (v1), set H2 75 % (v2), where C scored 81 % on H2. Each engine fix perfected the set it came from; the next set found new gaps. |
+| Agents beat a strong single LLM given the same records | See RESULTS.md section 3 (Groq gpt-oss-120b, 2 seeds per set). Claim only what that table shows. |
 | Works on a live plant | **Not shown. No live-plant validation exists.** Status: ready for a pilot. |
-| The process-anomaly layer works on public data | **Weak**: on one HAI file it finds all 5 attack segments but with 1-2 % point precision (docs/BENCHMARK.md). HAI cannot test the Critic. |
+| The process-anomaly layer works on public data | **Weak**: one HAI file, all 5 attack segments found, 1-2 % point precision. HAI cannot test the Critic. |
+| Signed tickets defeat forged tickets | **Measured on the range**: recall 33 % with a forged ticket → 94 % with signatures required; a stolen issuer key defeats it. |
 | OpenPLC / Docker integration | **Untested.** See docs/OPENPLC.md. |
 
 ## Threats to validity (put these in the paper)
+
+0. **Post-hoc vs clean.** Engine v1 and v2 were built after seeing failures on set 1 and set H. Their scores on those sets are post hoc. Only set H (for
+   v0/v1) and set H2 (for v0/v1/v2) are clean. RESULTS.md labels every number.
 
 1. **We wrote the scenarios and the model.** The evidence weights (`core/evidence.py`) and the Critic's checks were hand-tuned on an earlier
    set of 14 scenarios whose results we saw (CyberArena-Final). The 32 families here were written afterwards, several are variants of those

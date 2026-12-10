@@ -1,0 +1,23 @@
+{
+ "family": "HB12",
+ "name": "Two tickets, logic then parameter",
+ "attack": false,
+ "hard": true,
+ "description": "A logic change under one ticket, then a setpoint trim under another, by the same engineer.",
+ "techniques": [],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 13
+}

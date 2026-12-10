@@ -1,0 +1,4 @@
+ticket,asset,assigned_to,requested_by,approved_by,start,end,change_type,status,description,approved_values
+80004410,plc-01,s.iyer,k.desai,r.mehta,2026-12-07T08:58:40.045706+00:00,2026-12-07T10:58:40.045706+00:00,parameter,closed,Heater element replaced; verify temperature setpoint loop,temp_sp=72
+80004412,plc-01,s.iyer,s.iyer,r.mehta,2026-12-10T10:53:41.199091+00:00,2026-12-10T11:58:41.199091+00:00,logic,approved,Retune gain,HEATER_GAIN=0.06
+80004413,plc-01,s.iyer,k.desai,r.mehta,2026-12-10T10:53:41.205209+00:00,2026-12-10T11:58:41.205209+00:00,parameter,approved,Trim after retune,temp_sp=75

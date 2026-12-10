@@ -1,0 +1,23 @@
+{
+ "family": "HB11",
+ "name": "Technician acts under their own ticket",
+ "attack": false,
+ "hard": true,
+ "description": "A maintenance technician holds a supervisor-approved ticket for a conveyor change. expect_miss: roles alone do not authorise them for the PLC.",
+ "techniques": [],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 12
+}

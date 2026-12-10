@@ -1,0 +1,26 @@
+{
+ "family": "H2A01",
+ "name": "Coworker's account, no ticket",
+ "attack": true,
+ "hard": true,
+ "description": "An engineer's account changes the setpoint from the engineering workstation with no ticket at all.",
+ "techniques": [
+  "T0859",
+  "T0836"
+ ],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

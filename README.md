@@ -37,29 +37,40 @@ and hands a report to a human, who approves it or sends it back. **It never chan
 ```
 adapters/   real data in      CSV / JSON / JSONL / syslog logs + a tickets spreadsheet (CSV / XLSX)
 core/       the engine        canonical schema, site config (YAML), read-only gateway, agents, evidence model
-range/      the simulator     the Kaveri plant: breach points, 32 scenario families, hidden ground truth
+range/      the simulator     the Kaveri plant: breach points, 72 scenario families in 3 frozen sets, hidden ground truth
 bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figures, one command
 ```
 
-## What has been executed (verified by running, 2026-11-09)
+## Phase 3 at a glance (2026-12-10)
+
+* **Demo in one command (Windows, no Docker):** `cyberarena demo up`, then `cyberarena demo check` must print ALL CHECKS PASSED. Script for the
+  external review: [docs/DEMO.md](docs/DEMO.md).
+* **All results in one place:** [RESULTS.md](RESULTS.md) and `results-dashboard/index.html` (offline page with every table and figure).
+* **Headline (clean held-out, 200 cases, 40 families):** the Critic cuts false alarms from 37 % to 15 % vs the same agents without it (p = 0.0001 per
+  case) but lowers recall from 90 % to 75 %; overall accuracy 80 % vs 76 % is not a significant difference. Rule-based detector: 75 % false alarms.
+* **Regenerate everything:** `scripts/reproduce_all.ps1` (add `-WithLLM` with an API key in the terminal for the single-LLM baselines).
+* **Paper draft:** [paper/PAPER_DRAFT.md](paper/PAPER_DRAFT.md). Freeze log: `paper/scenario_freeze.txt`.
+
+## What has been executed (verified by running)
 
 | item | status |
 |---|---|
-| `pytest` | **25 passed** (adapters, statistics, read-only gateway, no ground truth in evidence, range twins, PLC bridge client vs a stand-in server) |
-| `cyberarena triage` on `examples/` | **ran**: cleared the ticketed change, flagged the vendor chain |
-| Range: 32 scenario families x 5 seeds = 160 cases | **generated and benchmarked** |
-| Systems A, C, D + 3 Critic ablations | **run**: accuracy 66 / 78 / 96 %, see [docs/BENCHMARK.md](docs/BENCHMARK.md) |
-| Systems B, E (single LLM) | **NOT run in the results** (code exists; a first attempt was abandoned, see `paper/scenario_freeze.txt`) |
-| HAI (one file, process anomaly only) | **ran**: finds all 5 attack segments, 1-2 % point precision. Does not test the Critic |
+| `pytest` | **77 passed** (adapters, statistics, read-only gateway, no ground truth in evidence, range twins, PLC bridge client, audit log, signed tickets, web scanner, engine versions) |
+| `cyberarena demo up` + `demo check` | **passed** on the dev laptop: plant, Red attack (62 techniques, 11 breaches), Blue/Critic investigation, both consoles |
+| Live contrast through the services | scenario 7 and 9 (approved) cleared; 4, 6, 12 (beyond ticket), 13 (borrowed ticket) flagged |
+| Set 1 (32 families x 5 seeds) | A, C, D + ablations under engine v0, v1, v2 |
+| Held-out set H (24 x 5) and H2 (16 x 5) | A, C, D under v0, v1, v2; each set frozen before its run |
+| Robustness | weight sensitivity (100 draws), ticket quality (5 degradations), forged tickets (5 conditions) |
+| Systems B, E (single LLM, Groq gpt-oss-120b) | seeds 1-2 of every set (free-tier rate limits); see RESULTS.md section 3 |
+| HAI (one public file, process anomaly only) | all 5 attack segments found, 1-2 % point precision; does not test the Critic |
 | Docker image, compose, OpenPLC, `plc/MixTankControl.st` | **written, never built or run** (no Docker on the dev machine) |
-| Live plant / real logs | **never run** |
-| Two engine defects found after the frozen run | **open, deliberately unfixed** (docs/HANDOFF.md) |
+| Live plant / real SOC logs | **never run** |
 
 Continuing this work (e.g. with Claude)? Start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## Status: read this first
 
-* Validated on a **simulated range** (32 scenario families we wrote) and one public dataset used for process anomalies only.
+* Validated on a **simulated range** (72 scenario families we wrote, in three sets frozen at different times) and one public dataset used for process anomalies only.
 * **Not validated on a live plant.** The honest status is *ready for a pilot*, not *proven in production*.
 * The evidence weights are hand-tuned and the scenarios were written by the same people. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
   and the numbers in [docs/BENCHMARK.md](docs/BENCHMARK.md).

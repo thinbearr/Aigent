@@ -32,6 +32,10 @@ MITRE = {
 }
 
 
+def _threshold():
+    return THRESHOLD          # read at call time so the sensitivity experiment can move it
+
+
 def sigmoid(x):
     return 1 / (1 + math.exp(-x))
 
@@ -84,6 +88,11 @@ def signal_for_event(e, site):
     return None
 
 
+# Weight multipliers by evidence code, used ONLY by the weight-sensitivity experiment (bench/robustness.py).
+# Empty in normal use, so verdicts are unchanged.
+PERTURB: dict[str, float] = {}
+
+
 class EvidenceBook:
     def __init__(self):
         self.items = []
@@ -92,6 +101,8 @@ class EvidenceBook:
         return f"E-{len(self.items) + 1:02d}"
 
     def add(self, code, weight, text, events=(), source="observation", detail=None):
+        if PERTURB:
+            weight = weight * PERTURB.get(code, 1.0)
         item = dict(id=self._next_id(), code=code, weight=weight, text=text,
                     events=list(events), source=source, detail=detail or "")
         self.items.append(item)
@@ -107,7 +118,7 @@ class EvidenceBook:
 
     @property
     def incident(self):
-        return self.confidence >= THRESHOLD
+        return self.confidence >= _threshold()
 
     def has(self, code):
         return any(i["code"] == code for i in self.items)

@@ -1,0 +1,25 @@
+{
+ "family": "HA09",
+ "name": "Low-and-slow drift by an unknown account",
+ "attack": true,
+ "hard": false,
+ "description": "Several half-degree setpoint nudges from the HMI by an account that is not a routine operator.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10
+}

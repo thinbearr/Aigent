@@ -20,7 +20,7 @@ import urllib.request
 
 ATTACK_TOKEN = os.getenv("ATTACK_TOKEN", "arena-red-token")
 
-DEV_URL = os.getenv("DEV_URL", "http://localhost:8100/dev").rstrip("/")
+DEV_URL = os.getenv("DEV_URL", "http://127.0.0.1:8100/dev").rstrip("/")
 DEV_TOKEN = os.getenv("DEV_TOKEN", "arena-dev-token")
 
 # Tactics that count as reaching the physical process.
@@ -67,7 +67,7 @@ def _run_via_dev_control(baseline: int = 0) -> dict:
 def _req(path: str, body=None):
     from . import plant_client
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(plant_client.plant_url() + path, data=data,
+    req = urllib.request.Request(plant_client._fast(plant_client.plant_url()) + path, data=data,
                                  method="POST" if body is not None else "GET",
                                  headers={"content-type": "application/json", "x-attack-token": ATTACK_TOKEN})
     with urllib.request.urlopen(req, timeout=15) as r:

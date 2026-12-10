@@ -1,0 +1,26 @@
+{
+ "family": "HA11",
+ "name": "Internal reconnaissance with a program read-out",
+ "attack": true,
+ "hard": false,
+ "description": "The engineering workstation enumerates the control subnet, then an unknown account reads the controller program.",
+ "techniques": [
+  "T0840",
+  "T0845"
+ ],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 14
+}

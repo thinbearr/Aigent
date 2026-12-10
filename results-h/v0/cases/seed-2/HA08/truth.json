@@ -1,0 +1,26 @@
+{
+ "family": "HA08",
+ "name": "Stolen credentials during a real window",
+ "attack": true,
+ "hard": true,
+ "description": "A valid ticket and the right engineer's account, but the write comes from an outside address. expect_miss: the Critic clears tickets and roles.",
+ "techniques": [
+  "T0859",
+  "T0836"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

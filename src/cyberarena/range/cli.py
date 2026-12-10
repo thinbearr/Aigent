@@ -4,13 +4,13 @@ from __future__ import annotations
 
 def main(a):
     if a.action == "list":
-        from . import families
-        for k, f in families.REGISTRY.items():
+        from . import families, families_h, families_h2
+        for k, f in {**families.REGISTRY, **families_h.REGISTRY, **families_h2.REGISTRY}.items():
             print(f"{k}  {'ATTACK' if f.attack else 'benign'}  {'hard' if f.hard else '    '}  {f.name}: {f.description}")
         return 0
     if a.action == "generate":
         from . import generate
-        n = generate.generate(a.out, seeds=[a.seed], keys=a.scenarios, preset=a.preset)
+        n = generate.generate(a.out, seeds=[a.seed], keys=a.scenarios, preset=a.preset, family_set=a.set)
         print(f"wrote {n} cases to {a.out}")
         return 0
     if a.action == "serve":

@@ -39,8 +39,13 @@ class PlantUnavailable(RuntimeError):
     pass
 
 
+def _fast(url: str) -> str:
+    """'localhost' can cost ~2 s per request on Windows (IPv6 is tried first while the services listen on IPv4)."""
+    return url.replace("://localhost", "://127.0.0.1")
+
+
 def _get(path: str) -> dict:
-    base = _STATE["url"]
+    base = _fast(_STATE["url"])
     req = urllib.request.Request(base + path, headers={"x-evidence-token": EVIDENCE_TOKEN})
     try:
         with urllib.request.urlopen(req, timeout=15) as r:

@@ -1,0 +1,25 @@
+{
+ "family": "H2A08",
+ "name": "Physical safety bypass without a ticket",
+ "attack": true,
+ "hard": false,
+ "description": "Someone uses the key switch to bypass the safety system with no ticket and no known account.",
+ "techniques": [
+  "T0880"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

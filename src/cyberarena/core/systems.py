@@ -95,7 +95,7 @@ def _llm_system(site, tickets, events, alert, with_context):
     txt = "\n".join(f"- {e['t']} {e['kind']} on {e['asset']}: {e['detail']}" for e in events)
     prompt = PROMPT.format(t=alert["t"], asset=alert["asset"], text=alert["text"], events=txt,
                            context=context_text(site, tickets) if with_context else "")
-    reply = llm.complete(prompt, system="You are a careful ICS security analyst. Follow the output format exactly.", max_tokens=400)
+    reply = llm.complete(prompt, system="You are a careful ICS security analyst. Follow the output format exactly.", max_tokens=1500)
     return parse_llm(reply)
 
 

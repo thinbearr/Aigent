@@ -1,0 +1,25 @@
+{
+ "family": "H2A04",
+ "name": "Documentation ticket stretched to the PLC",
+ "attack": true,
+ "hard": true,
+ "description": "A vendor's ticket covers documentation work on the workstation; the vendor writes a PLC setpoint. expect_miss: asset aliases let a workstation ticket cover the PLC and the ticket lists no values.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 17
+}

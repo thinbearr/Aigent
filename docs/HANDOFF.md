@@ -58,3 +58,14 @@ If you fix them: make it a **new version**, keep the old results, report before/
   Policy `off | warn | require` from the site config's `ticket_signatures` section; no section = no change (frozen benchmark identical).
 * Still open: signed human approvals; forged-ticket scenarios in the range as a new, separately reported benchmark version
   (do not touch the frozen results); signing tickets in the range's /evidence/tickets.
+
+## Phase 3 (branch `phase-3`, 2026-12-10)
+
+* Engine versions v0/v1/v2 behind `--engine` (docs/CHANGELOG-ENGINE.md); v0 reproduces the frozen results exactly.
+* Two new held-out scenario sets: H (24 families, `range/families_h.py`) and H2 (16, `range/families_h2.py`), each frozen before running
+  (paper/scenario_freeze.txt addenda 3-5). `--set main|h|h2` on `bench` and `range generate`.
+* Robustness experiments: `cyberarena robust` (weights, ticket quality, forged tickets). LLM baselines B/E with Groq gpt-oss-120b on seeds 1-2.
+* `cyberarena summary` writes RESULTS.md and results-dashboard/index.html. `scripts/reproduce_all.ps1` regenerates everything.
+* `cyberarena demo up|check`: one-command demo on Windows + pre-flight check (docs/DEMO.md). All checks pass on the dev laptop.
+* Open: H2 defects listed in docs/CHANGELOG-ENGINE.md are deliberately unfixed (fixing needs a new held-out set H3, ideally written by someone
+  outside the team). SIMPLE-ICS real data needs IEEE DataPort access. Licence + attribution of the simulated plant (KPI-main author) still open.

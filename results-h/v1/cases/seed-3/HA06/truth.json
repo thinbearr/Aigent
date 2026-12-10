@@ -1,0 +1,25 @@
+{
+ "family": "HA06",
+ "name": "Ticketed engineer changes a different parameter",
+ "attack": true,
+ "hard": true,
+ "description": "The ticket approves temp_sp only; the engineer pushes conveyor_sp far past its limit. expect_miss: the scope check only judges parameters the ticket lists.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 8
+}

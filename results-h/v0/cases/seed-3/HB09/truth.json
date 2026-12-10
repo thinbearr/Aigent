@@ -1,0 +1,23 @@
+{
+ "family": "HB09",
+ "name": "Engineer reads the credentials file for a migration",
+ "attack": false,
+ "hard": true,
+ "description": "A sensitive file is read by the engineer who holds a ticket for the workstation.",
+ "techniques": [],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

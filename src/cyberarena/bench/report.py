@@ -237,7 +237,7 @@ def run_info(cmd, seeds, system_keys, out: Path, extra=None):
         except Exception:
             pass
     info = dict(when=datetime.now().astimezone().isoformat(timespec="seconds"), command=cmd, python=sys.version.split()[0], platform=platform.platform(),
-                packages=pk, cyberarena="0.1.0", seeds=seeds, systems=system_keys,
+                packages=pk, cyberarena="0.1.0", engine=__import__("cyberarena.core.version", fromlist=["x"]).engine(), seeds=seeds, systems=system_keys,
                 llm=dict(mode=llm.mode(), model=(__import__("os").environ.get("OLLAMA_MODEL") or __import__("os").environ.get("GROQ_MODEL") or __import__("os").environ.get("LLM_MODEL") or None)),
                 file_sha256={f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in files}, **(extra or {}))
     (out / "run_info.json").write_text(json.dumps(info, indent=1), encoding="utf8")

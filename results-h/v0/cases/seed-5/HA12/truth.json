@@ -1,0 +1,25 @@
+{
+ "family": "HA12",
+ "name": "Repeated blocked attempts (hardened)",
+ "attack": true,
+ "hard": true,
+ "description": "Three refused logic downloads and a refused write in a row. The plant stopped them; they are still attempts.",
+ "techniques": [
+  "T0889"
+ ],
+ "seed": 5,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "patched",
+  "B8": "vulnerable",
+  "B9": "patched",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 14
+}

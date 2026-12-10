@@ -6,7 +6,7 @@ them, and every verdict cites the evidence behind it. An LLM, when configured, o
 import threading
 import time
 
-from . import llm
+from . import llm, version
 from .evidence import MITRE, THRESHOLD, EvidenceBook, signal_for_event
 from .gateway import Gateway
 from ..integrity.tickets import TAMPER, summary as ticket_signature_summary
@@ -191,7 +191,7 @@ def critic_stage(run):
     asset, user, at = pick_target(run)
     res = {}
     if "maintenance" in checks:
-        r = run.call("Blue", "check_maintenance_schedule", asset=asset, at=at)
+        r = run.call("Blue", "check_maintenance_schedule", asset=asset, at=at, user=user)
         res["maintenance"] = r
         for rj in r.get("rejected", []):
             if rj["status"] in TAMPER:
@@ -221,10 +221,11 @@ def critic_stage(run):
             run.add_evidence("Blue", "user_unauthorized", 1.5, f"{user} ({r['role']}) is NOT authorised for {asset}", source="check")
         run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
     if "scope" in checks and res.get("maintenance", {}).get("found"):
-        r = run.call("Blue", "check_change_scope", asset=asset, at=at)
+        r = run.call("Blue", "check_change_scope", asset=asset, at=at, user=user)
         res["scope"] = r
         if r.get("judged") and not r["within"]:
-            vals = ", ".join(f"{o['param']}={o['new']} (approved {o['approved']})" for o in r["over"])
+            vals = ", ".join(f"{o['param']}={o['new']} (approved {o['approved']})" if o["approved"] is not None
+                             else f"{o['param']}={o['new']} (not covered by the ticket)" for o in r["over"])
             voided = -sum(i["weight"] for i in book.items if i["code"] in ("maintenance_match", "user_authorized_ticket"))
             run.add_evidence("Blue", "scope_exceeded", voided + 1.0,
                              f"The change goes beyond what ticket {r['ticket']} approved: {vals}. The ticket no longer vouches for it."
@@ -232,6 +233,22 @@ def critic_stage(run):
         elif r.get("judged"):
             run.add_evidence("Blue", "scope_within", -0.5, f"Every parameter the ticket lists is within its approved value ({r['ticket']})", source="check")
         run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
+    m = res.get("maintenance") or {}
+    if version.v2() and m.get("found") and not book.has("scope_exceeded"):
+        mine = [e for e in run.events if e["kind"] == "config" and (e["dst"] or e["asset"]) == asset and (not user or e["user"] == user)
+                and not e["attrs"].get("blocked") and not e["attrs"].get("baseline")]
+        reason = None
+        if m.get("user") and m.get("approved_by") and m["approved_by"] == m["user"] and mine:
+            reason = ("ticket_self_approved", f"Ticket {m['ticket']} was approved by {m['approved_by']}, the same person who carried out the change: "
+                                              "no second person signed it off, so it does not vouch for the change")
+        elif any(e["attrs"].get("src_external") for e in mine):
+            reason = ("ticketed_change_external_origin", f"The change covered by ticket {m['ticket']} arrived from outside the plant network: "
+                                                         "the ticket authorises the person, not a session from the internet")
+        if reason:
+            voided = -sum(i["weight"] for i in book.items if i["code"] in ("maintenance_match", "user_authorized_ticket", "scope_within"))
+            run.add_evidence("Blue", reason[0], voided + 1.0, reason[1], source="check")
+            res["ticket_void"] = reason[0]
+            run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
     outcomes = []
     for a in alts:
         m, u, sc = res.get("maintenance"), res.get("authorization"), res.get("scope")
@@ -241,6 +258,8 @@ def critic_stage(run):
                 parts.append(bool(sc["within"]))
             if u is not None:
                 parts.append(bool(u["authorized"]))
+            if res.get("ticket_void"):
+                parts.append(False)
             good = sum(parts)
             out = "supported" if parts and good == len(parts) else ("rejected" if good == 0 else "inconclusive")
         else:

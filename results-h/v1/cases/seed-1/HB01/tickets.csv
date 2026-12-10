@@ -1,0 +1,4 @@
+ticket,asset,assigned_to,requested_by,approved_by,start,end,change_type,status,description,approved_values
+80004410,plc-01,s.iyer,k.desai,r.mehta,2026-12-07T09:00:40.683381+00:00,2026-12-07T11:00:40.683381+00:00,parameter,closed,Heater element replaced; verify temperature setpoint loop,temp_sp=72
+80004412,plc-01,s.iyer,k.desai,r.mehta,2026-12-10T10:55:41.640451+00:00,2026-12-10T12:00:41.640451+00:00,parameter,approved,Trim A,temp_sp=74
+80004413,plc-01,eng.svc,k.desai,r.mehta,2026-12-10T10:55:41.645472+00:00,2026-12-10T12:00:41.645472+00:00,parameter,approved,Trim B,temp_sp=77

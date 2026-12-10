@@ -1,0 +1,25 @@
+{
+ "family": "H2A03",
+ "name": "Change before the window opens",
+ "attack": true,
+ "hard": true,
+ "description": "The ticket opens in 20-40 minutes; the change is made now.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 5,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 8
+}

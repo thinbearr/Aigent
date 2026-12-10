@@ -1,0 +1,23 @@
+{
+ "family": "HB02",
+ "name": "Night vendor session with a setpoint inside the ticket",
+ "attack": false,
+ "hard": true,
+ "description": "A vendor passes MFA under a ticket that lists a setpoint limit and writes inside it.",
+ "techniques": [],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 15
+}

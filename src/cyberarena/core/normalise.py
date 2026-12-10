@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+from . import version
 from .schema import RawEvent
 from .site import Site
 
@@ -37,7 +38,7 @@ class Normaliser:
         self.n += 1
         src = site.host_of_ip(e.src_ip)
         acct = site.accounts.get(actor or "", {})
-        base = dict(id=e.uid or f"EV-{self.n}", t=e.ts.strftime("%Y-%m-%d %H:%M:%S"), asset=e.host, kind="other", user=actor,
+        base = dict(id=e.uid or f"EV-{self.n}", t=(e.ts.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3] if version.v2() else e.ts.strftime("%Y-%m-%d %H:%M:%S")), asset=e.host, kind="other", user=actor,
                     src=src, dst=None, attrs={}, outcome=e.outcome, severity=e.severity, source=e.source)
 
         def out(kind, detail, **attrs):
@@ -116,7 +117,7 @@ class Normaliser:
             return out("config", f"{actor} {'attempted to set' if blocked else 'set'} {tag} {old} -> {new} on {e.host} from {sh}"
                                  + (f" (refused: {d.get('error')})" if blocked else ""),
                        param=tag, old=old, new=new, blocked=blocked, baseline=routine, within_limits=True if wl is None else wl,
-                       change_type="parameter")
+                       change_type="parameter", src_external=ext)
         if et == "modbus_write":
             base["src"], base["dst"] = sh, e.host
             tag = d.get("tag") or f"register {d.get('address')}"
@@ -124,7 +125,7 @@ class Normaliser:
                 return out("config", f"Write to {tag} on {e.host} failed ({d.get('error', 'error')})", param=tag, blocked=True,
                            baseline=sh in site.trusted_sources, trivial=True)
             return out("config", f"{actor or 'client'} wrote {tag}={d.get('new', d.get('requested'))} on {e.host} from {sh}",
-                       param=tag, old=d.get("old"), new=d.get("new"), blocked=e.outcome == "blocked", baseline=sh in site.trusted_sources)
+                       param=tag, old=d.get("old"), new=d.get("new"), blocked=e.outcome == "blocked", baseline=sh in site.trusted_sources, src_external=ext)
         if et == "program_download":
             base["src"], base["dst"] = sh, e.host
             ch = d.get("changed_parameters") or {}
@@ -132,7 +133,7 @@ class Normaliser:
             txt = f"{actor} {'attempted a ' if blocked else ''}logic download to {e.host} from {sh}"
             if ch:
                 txt += ": " + ", ".join(f"{k} {v.get('old')} -> {v.get('new')}" for k, v in ch.items())
-            return out("config", txt, param="logic", blocked=blocked, baseline=False, changed={k: v.get("new") for k, v in ch.items()})
+            return out("config", txt, param="logic", blocked=blocked, baseline=False, changed={k: v.get("new") for k, v in ch.items()}, src_external=ext)
         if et == "program_upload":
             base["src"], base["dst"] = sh, e.host
             return out("file", f"{actor} read the controller program from {e.host}", action="read_program", sensitive=True, path=f"{e.host}/program")

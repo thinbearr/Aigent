@@ -1,0 +1,23 @@
+{
+ "family": "H2B07",
+ "name": "Vendor migration with credentials file",
+ "attack": false,
+ "hard": true,
+ "description": "A vendor under a workstation ticket, with MFA, reads the project credentials file for a migration.",
+ "techniques": [],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 12
+}

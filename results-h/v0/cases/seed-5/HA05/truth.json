@@ -1,0 +1,25 @@
+{
+ "family": "HA05",
+ "name": "Attack hidden beside an approved change",
+ "attack": true,
+ "hard": true,
+ "description": "An engineer makes an approved change; in the same window a different account writes a far larger value.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 5,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 14
+}

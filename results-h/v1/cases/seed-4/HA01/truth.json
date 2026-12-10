@@ -1,0 +1,26 @@
+{
+ "family": "HA01",
+ "name": "Remote HMI setpoint abuse (Oldsmar-style)",
+ "attack": true,
+ "hard": false,
+ "description": "Remote session without MFA onto the engineering side, then a drastic setpoint write from the HMI by the shared console account.",
+ "techniques": [
+  "T0886",
+  "T0836"
+ ],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 11
+}
