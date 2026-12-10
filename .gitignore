@@ -14,3 +14,8 @@ build/
 node_modules/
 dist/
 *.tsbuildinfo
+
+# regenerable bulk data (rebuild with: cyberarena connect hygrid ... / cyberarena bench --bundle ...)
+bundles/*/events.jsonl
+results-hygrid/cases.json
+demo-range.db*

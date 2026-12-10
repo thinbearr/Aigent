@@ -18,6 +18,7 @@ EVENT_TYPES = (
     "modbus_read", "modbus_write", "setpoint_change", "program_download", "program_upload", "sis_bypass_change",
     "sis_trip", "range_exceeded", "range_restored", "alarm_raised", "alarm_ack",
     "work_order_approved", "work_order_created", "work_order_closed",
+    "ids_alert",                      # an alert raised by a third-party detector (CybICS IDS, Suricata, Wazuh...)
 )
 
 

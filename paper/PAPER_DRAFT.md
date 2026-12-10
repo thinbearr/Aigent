@@ -13,8 +13,10 @@ evaluate on a simulated plant with three scenario sets written and frozen at dif
 post-hoc from held-out results. On 200 held-out cases, the Critic reduces the false-alarm rate from 37 % to 15 % relative to the same agents without it
 (p = 0.0001 per case), at the cost of recall (90 % to 75 %, p = 0.017); overall accuracy is not significantly different (80 % vs 76 %). Robustness
 experiments show the benefit survives ±50 % perturbation of the hand-set weights on two of three sets but not reliably on the hardest, degrades as
-ticket data becomes incomplete, and collapses under forged tickets (recall 94 % to 33 %) unless tickets are cryptographically signed. [LLM baseline
-sentence pending.] We report every failure mode we found and release the benchmark with its freeze log.
+ticket data becomes incomplete, and collapses under forged tickets (recall 94 % to 33 %) unless tickets are cryptographically signed. A single strong LLM (gpt-oss-120b) given the same events, tickets and accounts ties the agents (p = 1.0 on 32 paired held-out cases), at
+roughly 1,200 tokens and 13 s per alert versus none and about 1 ms; the agents' advantage is cost, determinism and auditability, not accuracy.
+On an independent public dataset (HyGrid-ICS) the pipeline runs unchanged and detects 26 of 29 attacks without false alarms, a result we attribute
+to that dataset's pure-polling normal traffic rather than to the Critic. We report every failure mode we found and release the benchmark with its freeze log.
 
 ## 1. Introduction
 
@@ -62,7 +64,13 @@ set H2 v0/v1 69 %, v2 75 % (clean). Each fix perfects the set it came from; the 
 **Table 3 (ablation, set 1, v0).** Removing the maintenance-window check costs the most (recall 99 % → 57 %); the authorisation check mainly controls
 false alarms (8 % → 20 % without it); the scope check matters only for over-ticket families.
 
-**Table 4 (single-LLM baselines).** [pending: B and E on seeds 1-2 of every set, Groq openai/gpt-oss-120b].
+**Table 4 (single-LLM baselines, clean set H2, 32 paired cases, Groq openai/gpt-oss-120b, temperature 0).** B 50 % accuracy (recall 19 %,
+false alarms 19 %); E 75 % (56 %, 6 %); C 81 % (88 %, 25 %); D 75 % (75 %, 25 %). D vs E tie (6/6, p = 1.0); E > B (p = 0.02). Four E calls failed on
+rate limits (counted as no alert; excluding them E is 75 % / 60 % / 8 %). Runs on sets 1 and H did not complete on the free tier.
+
+**Table 5 (independent data, HyGrid-ICS, 29 attack / 14 normal windows).** A = C = D: 93 % accuracy, 90 % recall, 0 % false alarms. Normal windows are
+empty after baseline profiling (pure polling), so this reflects the dataset; the three missed scans left no log records. No tickets: the Critic is
+not exercised.
 
 **Robustness.** Weight perturbation: D > C in 100 % / 99 % / 63 % of draws on sets 1 / H / H2. Ticket quality: false alarms rise toward C's level as tickets
 go missing or late; on H2, removing tickets raises D's accuracy. Forged tickets: recall 94 % → 33 %; signatures restore 94 %; a stolen issuer key does not.
@@ -85,7 +93,8 @@ the wrong asset for a scan alert (set H2, unfixed). Blocked attempts carry littl
 * The simulator logs exactly the fields the engine reads; real logs are messier. Tickets are assumed to exist in machine-readable form.
 * Seeds vary parameters, not structure; family-level tests (n = 16-40) are underpowered.
 * Labels reflect our policy (blocked attempts and reconnaissance count as attacks).
-* Single LLM provider and model for B and E; free-tier limits restricted them to two seeds.
+* Single LLM provider and model for B and E; free-tier limits restricted them to two seeds of one set (32 cases).
+* External datasets (HyGrid-ICS) have no change tickets; they validate the pipeline and portability, not the Critic.
 * No live-plant or SOC data; status is "ready for a pilot".
 
 ## 8. Conclusion

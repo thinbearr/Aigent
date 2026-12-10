@@ -55,9 +55,35 @@ it can be misled by tickets that are stretched, self-approved, tampered or stole
 The pattern matters more than any single number: each fix makes the set it was built on look perfect, and the next unseen set finds new gaps.
 Only the clean cells support generalisation claims.
 
-## Single-LLM baselines
+## Single-LLM baselines (clean set H2, 32 paired cases)
 
-Groq `openai/gpt-oss-120b`, temperature 0, seeds 1-2 of every set (the free tier allows about 5 calls a minute). Results: RESULTS.md section 3.
+Groq `openai/gpt-oss-120b`, temperature 0, seeds 1-2 of set H2. Runs on sets 1 and H stalled on the provider's free-tier limits and were
+stopped; they are not reported. 4 of the 64 calls failed on rate limits and count as "no alert" (shown both ways in RESULTS.md).
+
+| System | Accuracy | Recall | False alarms | cost per alert |
+|---|---|---|---|---|
+| B single LLM, events only | 50 % | 19 % | 19 % | ~790 tokens, ~7 s |
+| E single LLM + same tickets/accounts | 75 % (75 % without the 4 failed calls) | 56 % (60 %) | 6 % (8 %) | ~1,200 tokens, ~13 s |
+| C agents, no Critic | 81 % | 88 % | 25 % | 0 tokens, ~1 ms |
+| D agents + Critic | 75 % | 75 % | 25 % | 0 tokens, ~1 ms |
+
+D vs E: **tie** (6 vs 6 discordant cases, p = 1.0). E vs B: E better (p = 0.02). The agents do **not** beat a strong single LLM given the same
+records; they match it at no token cost, deterministically and offline, and every verdict cites its evidence. The LLM raises fewer false
+alarms but misses more attacks. 32 cases is small.
+
+## Independent public data: HyGrid-ICS (benchmark bundle)
+
+Zeek modbus.log + conn.log and the dataset's attack labels (Zenodo 10.5281/zenodo.23250890, CC BY 4.0), 29 attack windows and 14 normal windows,
+converted by `cyberarena connect hygrid`. The first half of the normal baseline profiles normal traffic and is never tested.
+A, C and D all score 93 % accuracy, 90 % recall, 0 false alarms. **This measures the dataset and the profiling step, not triage:** normal
+operation is pure polling, so every normal test window is empty after profiling and any other operation means an attack; the 3 missed attacks
+(port, OS and vulnerability scans) left no record in the logs. No tickets exist, so the Critic is neither tested nor harmful here. Value for the
+paper: the pipeline runs unchanged on independent, real-protocol lab data and ports to a new plant with one site file.
+
+## CybICS (prepared, not yet run)
+
+Connector, read-only recorder, labeller and guide are ready (docs/CYBICS.md), tested on a synthetic recording only. A real run needs a
+machine with Docker.
 
 ## Robustness (results-robustness/robustness.md)
 

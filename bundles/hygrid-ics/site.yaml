@@ -1,0 +1,20 @@
+# Site config for the HyGrid-ICS testbed (Polat & Yolcu, Zenodo doi:10.5281/zenodo.23250890), from its README and Zeek logs.
+# 192.168.1.4 (the attack VM per the dataset README) is not listed; in the Zeek modbus.log every Modbus operation comes from 192.168.1.150.
+name: HyGrid-ICS microgrid testbed
+zones: [DMZ, IT, OT, Control, Process]
+internal_cidrs: [192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12]
+assets:
+  - {id: gateway, ip: 192.168.1.1, zone: IT, role: "Gateway"}
+  - {id: hmi, ip: 192.168.1.2, zone: OT, role: "Node-RED HMI (polls the PLC, logs process data)"}
+  - {id: plc, ip: 192.168.1.3, zone: Control, role: "OpenPLC Runtime v3 (Modbus/TCP 502)"}
+  - {id: scada-client, ip: 192.168.1.150, zone: OT, role: "The only Modbus client in the Zeek log (normal polling AND the attack scripts' Modbus traffic)"}
+remote_gateways: []
+trusted_sources: []                 # the connector already removed the profiled normal traffic
+process_assets: []
+ticket_roles: []
+asset_aliases: {}
+roles: {}
+accounts: {}
+limits: {}
+routine: {sources: [], operators: [], max_delta: 0}
+sensitive_files: []

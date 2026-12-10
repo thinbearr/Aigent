@@ -1,0 +1,78 @@
+{
+ "when": "2026-12-10T18:45:15+05:30",
+ "command": "cyberarena bench --bundle bundles/hygrid-ics --out results-hygrid --systems A C D",
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "packages": {
+  "pyyaml": "6.0.4",
+  "matplotlib": "3.11.2",
+  "openpyxl": "3.1.5",
+  "fastapi": "0.166.0",
+  "sqlalchemy": "2.1.10",
+  "uvicorn": "0.56.0"
+ },
+ "cyberarena": "0.1.0",
+ "engine": "v2",
+ "seeds": [
+  1
+ ],
+ "systems": [
+  "A",
+  "C",
+  "D",
+  "D-maint",
+  "D-auth",
+  "D-scope"
+ ],
+ "llm": {
+  "mode": "off",
+  "model": null
+ },
+ "file_sha256": {
+  "range/families.py": "dc2e7deaa964e60fb242ee791ff09aa06d834a67ac4ee6337ec7092a9a9f1c2a",
+  "core/evidence.py": "a419079b462f348290da262910abaa05a9c4e90eaa4b3a01423d4d7f003e7d20",
+  "core/investigate.py": "d39d699f8d80c6a8407582a5c3713a87d7cb77ee828c973d99fcfef94bccaa52",
+  "core/gateway.py": "d5af3ca6c32bf99f4c05b7dfe86f4fa73cb87b25d8c4f1fa5c8d4bd53c36fc9a",
+  "core/normalise.py": "3b9180c7cabc2677efcf6804e7c5ac5734fd23d404080c615532cfaade513f49",
+  "core/systems.py": "1a6b165b5655e5686e49ff3d3a0d6ee287658bcf57e52ee1424badb8b3b1301e"
+ },
+ "bundle": "bundles/hygrid-ics",
+ "bundle_meta": {
+  "name": "HyGrid-ICS (public dataset, Zeek modbus.log + conn.log)",
+  "source": "Polat & Yolcu, HyGrid-ICS, Zenodo doi:10.5281/zenodo.23250890 (v1.1.1)",
+  "licence": "CC BY 4.0 (dataset). Cite the dataset and its paper.",
+  "provenance": {
+   "records": 135801,
+   "attack_episodes": 29,
+   "benign_episodes": 14,
+   "clock_alignment": {
+    "method": "Zeek #open header (local) vs first record (UTC)",
+    "zeek_open_local": "2026-06-01T00:02:34",
+    "first_record_utc": "2026-05-31T21:02:34.718812",
+    "offset_hours": 3.0
+   },
+   "profile_period": [
+    [
+     "2026-05-31T21:02:34.719000+00:00",
+     "2026-06-01T03:02:35.063500+00:00"
+    ]
+   ],
+   "profile_modbus_combinations": [
+    "192.168.1.150 192.168.1.3 READ_HOLDING_REGISTERS "
+   ],
+   "profile_connection_combinations": 30
+  },
+  "synthetic_parts": [
+   "none (no tickets: the Critic has nothing to check on this source)"
+  ],
+  "method": "first half of the labelled normal baseline profiles normal traffic and is never tested; only traffic outside that profile is evidence",
+  "limits": [
+   "lab testbed (OpenDSS simulation + OpenPLC), not a production plant",
+   "all Modbus traffic, normal and attack, comes from one client (192.168.1.150); source address does not separate attacks",
+   "Zeek's basic modbus.log has no register addresses or values: false-data injection that reuses normal functions is invisible here",
+   "low-rate floods are weakly visible in Zeek (dataset technical notes, item 9)",
+   "benign episodes are slices of the second half of one 12-hour baseline"
+  ]
+ },
+ "wall_seconds": 176.9
+}

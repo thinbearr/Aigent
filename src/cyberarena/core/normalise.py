@@ -154,6 +154,11 @@ class Normaliser:
             return out("process_state", f"Alarm: {d.get('tag')} {d.get('level')} ({d.get('value')})", beyond=True, tag=d.get("tag"), alarm=True)
         if et == "alarm_ack":
             return out("hmi", f"{actor} acknowledged an alarm on {e.host}")
+        if et == "ids_alert":
+            # a third-party detector's alert: keep its rule, severity and ATT&CK id; the source/target come from the record
+            base["src"], base["dst"] = src, d.get("dst_host") or e.host
+            return out("alert", f"{d.get('detector', 'IDS')} alert '{d.get('rule', '?')}' ({e.severity}): {d.get('message', '')}".strip(),
+                       rule=d.get("rule"), severity=e.severity, mitre=d.get("mitre"), detector=d.get("detector", "ids"))
         if et.startswith("work_order"):
             return out("erp", f"{et.replace('_', ' ')} {d.get('number', '')} by {actor}", number=d.get("number"))
         return out("other", f"{e.source}:{et}", noise=True)

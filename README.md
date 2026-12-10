@@ -50,18 +50,24 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
   case) but lowers recall from 90 % to 75 %; overall accuracy 80 % vs 76 % is not a significant difference. Rule-based detector: 75 % false alarms.
 * **Regenerate everything:** `scripts/reproduce_all.ps1` (add `-WithLLM` with an API key in the terminal for the single-LLM baselines).
 * **Paper draft:** [paper/PAPER_DRAFT.md](paper/PAPER_DRAFT.md). Freeze log: `paper/scenario_freeze.txt`.
+* **Plug in any testbed or dataset:** convert it to a *benchmark bundle* (`cyberarena/bundle.py`) with a small connector, then
+  `cyberarena bench --bundle <folder>`. Connectors so far: **HyGrid-ICS** (public Zeek dataset, run) and **CybICS** (third-party testbed,
+  recorder + guide ready in [docs/CYBICS.md](docs/CYBICS.md), not yet run). New `ids_alert` event type accepts third-party detector alerts.
+* **Single strong LLM vs our agents:** tie on the clean held-out set (gpt-oss-120b given the same records, p = 1.0); our agents use no tokens.
 
 ## What has been executed (verified by running)
 
 | item | status |
 |---|---|
-| `pytest` | **77 passed** (adapters, statistics, read-only gateway, no ground truth in evidence, range twins, PLC bridge client, audit log, signed tickets, web scanner, engine versions) |
+| `pytest` | **84 passed** (adapters, statistics, read-only gateway, no ground truth in evidence, range twins, PLC bridge client, audit log, signed tickets, web scanner, engine versions) |
 | `cyberarena demo up` + `demo check` | **passed** on the dev laptop: plant, Red attack (62 techniques, 11 breaches), Blue/Critic investigation, both consoles |
 | Live contrast through the services | scenario 7 and 9 (approved) cleared; 4, 6, 12 (beyond ticket), 13 (borrowed ticket) flagged |
 | Set 1 (32 families x 5 seeds) | A, C, D + ablations under engine v0, v1, v2 |
 | Held-out set H (24 x 5) and H2 (16 x 5) | A, C, D under v0, v1, v2; each set frozen before its run |
 | Robustness | weight sensitivity (100 draws), ticket quality (5 degradations), forged tickets (5 conditions) |
-| Systems B, E (single LLM, Groq gpt-oss-120b) | seeds 1-2 of every set (free-tier rate limits); see RESULTS.md section 3 |
+| Systems B, E (single LLM, Groq gpt-oss-120b) | clean set H2 only, seeds 1-2 (32 cases): D and E tie. Sets 1 and H stalled on the free tier |
+| HyGrid-ICS public dataset (Zeek, 29 attacks / 14 normal) | A = C = D: 26/29 attacks, 0 false alarms; reflects the dataset (pure-polling normal), no tickets |
+| CybICS third-party testbed | connector, recorder, labeller and guide written and tested on a synthetic recording; real run needs Docker |
 | HAI (one public file, process anomaly only) | all 5 attack segments found, 1-2 % point precision; does not test the Critic |
 | Docker image, compose, OpenPLC, `plc/MixTankControl.st` | **written, never built or run** (no Docker on the dev machine) |
 | Live plant / real SOC logs | **never run** |

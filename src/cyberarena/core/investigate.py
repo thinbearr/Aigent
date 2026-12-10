@@ -161,6 +161,8 @@ def critic_alternatives(codes):
     if codes & {"login_external_anomalous", "login_anomalous", "default_credentials_login", "suspicious_process", "new_network_path",
                 "credential_file_access", "program_upload"}:
         alts.append(dict(id="ALT-4", name="Legitimate remote or engineering work by an authorised user", checks=["authorization", "maintenance"]))
+    if "ids_alert" in codes and not alts:
+        alts.append(dict(id="ALT-6", name="Authorised activity that the detector's rule does not know about", checks=["maintenance", "authorization"]))
     if codes & {"scan_activity", "internal_enumeration"}:
         alts.append(dict(id="ALT-5", name="A scheduled security scan or inventory run by an authorised tool", checks=["maintenance"]))
     return alts
@@ -252,7 +254,7 @@ def critic_stage(run):
     outcomes = []
     for a in alts:
         m, u, sc = res.get("maintenance"), res.get("authorization"), res.get("scope")
-        if a["id"] in ("ALT-1", "ALT-4"):
+        if a["id"] in ("ALT-1", "ALT-4", "ALT-6"):
             parts = [bool(m["found"]) and (not user or m.get("user") == user)] if m else []
             if sc and sc.get("judged"):
                 parts.append(bool(sc["within"]))
@@ -482,6 +484,7 @@ def rule_based(events):
             or (k == "auth" and not a.get("failure") and (a.get("default_credentials") or (a.get("external") and not a.get("baseline", True))))
             or (k == "scan")
             or (k == "network" and not a.get("baseline", True) and not a.get("read") and not a.get("remote_session"))
+            or (k == "alert")                       # a third-party detector already raised it
         )
         if hit:
             return e

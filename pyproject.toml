@@ -26,7 +26,7 @@ cyberarena = "cyberarena.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-cyberarena = ["config/*.yaml", "range/kaveri/*.yaml"]
+cyberarena = ["config/*.yaml", "range/kaveri/*.yaml", "connectors/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -196,6 +196,13 @@ def cmd_bench(a):
     return bcli.main(a)
 
 
+def cmd_bundle(a):
+    from .bundle import validate
+    problems = validate(a.path)
+    print("\n".join(problems) if problems else "bundle OK")
+    return 1 if problems else 0
+
+
 def cmd_agent(a):
     if a.action == "serve":
         from .agentsvc import app, plant_client
@@ -275,6 +282,7 @@ def main(argv=None):
     b.add_argument("--cases", help="use previously generated cases instead of regenerating them")
     b.add_argument("--llm-seeds", type=int, nargs="*", help="restrict LLM systems (B, E) to these seeds (they are slow)")
     b.add_argument("--engine", choices=["v0", "v1", "v2"], default="v2", help="v0 = engine as frozen for the first benchmark, v1 = with the two post-freeze fixes")
+    b.add_argument("--bundle", help="benchmark an external source converted to a bundle folder (see cyberarena/bundle.py) instead of the range")
     b.add_argument("--set", choices=["main", "h", "h2"], default="main", help="scenario set: main (32 families), h (24 held-out), h2 (16 held-out, written after engine v2)")
     b.add_argument("--hai", help="folder with the extracted HAI file for the process-anomaly experiment")
     b.set_defaults(fn=cmd_bench)
@@ -309,6 +317,18 @@ def main(argv=None):
     sm = sub.add_parser("summary", help="collect every run into RESULTS.md and results-dashboard/index.html")
     sm.add_argument("--root", default=".")
     sm.set_defaults(fn=lambda a: print("written", __import__("cyberarena.bench.summary", fromlist=["write"]).write(a.root)) or 0)
+
+    bd = sub.add_parser("bundle", help="check a benchmark bundle folder")
+    bd.add_argument("action", choices=["validate"])
+    bd.add_argument("path")
+    bd.set_defaults(fn=cmd_bundle)
+
+    cn = sub.add_parser("connect", help="convert an external source's raw output into a benchmark bundle")
+    cn.add_argument("source", choices=["cybics", "hygrid"])
+    cn.add_argument("--raw", required=True, help="the source's data: a CybICS recording (folder or .zip) or the HyGrid-ICS folder")
+    cn.add_argument("--out", required=True, help="bundle folder to write")
+    cn.add_argument("--offset-hours", type=float, default=None, help="hygrid: label clock offset from UTC (default: estimated from the data)")
+    cn.set_defaults(fn=lambda a: __import__(f"cyberarena.connectors.{a.source}", fromlist=["main"]).main(a))
 
     v = sub.add_parser("version")
     v.set_defaults(fn=lambda a: print("cyberarena 0.1.0") or 0)

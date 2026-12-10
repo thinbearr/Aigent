@@ -1,0 +1,26 @@
+# Site config for the CybICS virtual testbed (github.com/mniedermaier/CybICS), written from its compose file and IDS constants.
+# The attack shell (172.18.0.100) is deliberately NOT listed: it is an unknown host on the plant network.
+name: CybICS virtual testbed (gas-pressure plant)
+zones: [DMZ, IT, OT, Control, Process]
+internal_cidrs: [172.18.0.0/16, 10.0.0.0/8, 192.168.0.0/16]
+assets:
+  - {id: plant-sim, ip: 172.18.0.2, zone: Process, role: "Plant simulator / field I/O (hwio)"}
+  - {id: plc, ip: 172.18.0.3, zone: Control, role: "OpenPLC runtime (Modbus/TCP 502, S7 102, DNP3 20000)"}
+  - {id: hmi, ip: 172.18.0.4, zone: OT, role: "FUXA HMI"}
+  - {id: opcua, ip: 172.18.0.5, zone: Control, role: "OPC-UA server"}
+  - {id: s7gw, ip: 172.18.0.6, zone: Control, role: "S7comm endpoint"}
+  - {id: stm32, ip: 172.18.0.7, zone: Process, role: "Process controller board (physical version only)"}
+  - {id: eng-ws, ip: 172.18.0.10, zone: OT, role: "Engineering workstation"}
+  - {id: eng-laptop, ip: 172.18.0.20, zone: OT, role: "Maintenance laptop used by the campaign's authorised maintenance episodes"}
+  - {id: agent, ip: 172.18.0.11, zone: IT, role: "CybICS assistant"}
+  - {id: proxy, ip: 172.18.0.12, zone: DMZ, role: "nginx proxy"}
+remote_gateways: []
+trusted_sources: [hmi, plant-sim]          # the hosts that normally talk to the PLC
+process_assets: [plant-sim]
+ticket_roles: []
+asset_aliases: {}
+roles: {}
+accounts: {}                               # Modbus carries no user identity
+limits: {}
+routine: {sources: [], operators: [], max_delta: 0}
+sensitive_files: []

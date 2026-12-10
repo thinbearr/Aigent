@@ -43,9 +43,39 @@ D vs C by class (exact McNemar on paired cases of one class; family level = majo
 | benign (100 cases, 20 families) | false alarms | 27 / 5 | 0.0001 | 5 / 1 | 0.2188 |
 | attack (100 cases, 20 families) | missed attacks | 10 / 25 | 0.0167 | 2 / 5 | 0.4531 |
 
+Analyst workload (measured on the same clean cases): the rule detector raised 175 alerts, 75 of them false (43 %). Per 100 such alerts:
+
+| Triage | still sent to a human | of which false alarms | real attacks cleared (missed) |
+|---|---|---|---|
+| rule detector alone | 100 | 43 | 0 |
+| C agents without Critic | 73 | 21 | 6 |
+| D agents with Critic | 51 | 9 | 14 |
+
 ## 3. Single-LLM baselines (B, E) next to A, C, D
 
-Not run yet.
+LLM: groq / openai/gpt-oss-120b, temperature 0, seeds 1-2. Only set H2 completed: runs on sets 1 and H stalled on the provider's free-tier limits and were stopped. Every row is on the same paired cases. D uses engine v2, which is clean only on set H2 (post hoc on sets 1 and H). A reply without a usable JSON verdict counts as 'no alert'.
+
+| Scenario set | System | n | Accuracy (95% CI) | Recall | False-alarm rate | tokens / alert | seconds / alert |
+|---|---|---|---|---|---|---|---|
+| set H2 | A | 32 | 62% (45%-77%) | 100% | 75% | 0 | 0.00 |
+| set H2 | B | 32 | 50% (34%-66%) | 19% | 19% | 788 | 7.12 |
+| set H2 | E (4 failed or unparsed, counted as no alert) | 32 | 75% (58%-87%) | 56% | 6% | 1205 | 12.56 |
+| set H2 | E (the 4 failed calls left out) | 28 | 75% (57%-87%) | 60% | 8% | | |
+| set H2 | C | 32 | 81% (65%-91%) | 88% | 25% | 0 | 0.00 |
+| set H2 | D | 32 | 75% (58%-87%) | 75% | 25% | 0 | 0.00 |
+
+Paired significance on every case where B and E ran (exact McNemar; first system right only / second right only):
+
+| Set | Comparison | n | first only / second only | p |
+|---|---|---|---|---|
+| set H2 | D vs E | 32 | 6 / 6 | 1.0000 |
+| set H2 | D vs B | 32 | 11 / 3 | 0.0574 |
+| set H2 | E vs B | 32 | 9 / 1 | 0.0215 |
+| set H2 | E vs C | 32 | 6 / 8 | 0.7905 |
+| all | D vs E | 32 | 6 / 6 | 1.0000 |
+| all | D vs B | 32 | 11 / 3 | 0.0574 |
+| all | E vs B | 32 | 9 / 1 | 0.0215 |
+| all | E vs C | 32 | 6 / 8 | 0.7905 |
 
 ## 4. Robustness
 
@@ -64,45 +94,45 @@ Engine v2; 360 cases (set 1, held-out sets H and H2, seeds [1, 2, 3, 4, 5]).
 
 ## 2. Ticket quality (D, all cases pooled; repeated 3x at intermediate rates)
 
-Reference: C (no Critic, ignores tickets) accuracy 77%, false alarms 37%, recall 92%.
+Reference: C (no Critic, ignores tickets) accuracy 77%, false alarms 37%, recall 92% (all sets).
 
-| Degradation | rate | D accuracy | D recall | D false-alarm rate |
-|---|---|---|---|---|
-| drop_values | 0.00 | 94% | 94% | 6% |
-| drop_values | 0.25 | 94% | 93% | 5% |
-| drop_values | 0.50 | 93% | 91% | 5% |
-| drop_values | 0.75 | 91% | 86% | 4% |
-| drop_values | 1.00 | 91% | 84% | 3% |
-| drop_ticket | 0.00 | 94% | 94% | 6% |
-| drop_ticket | 0.25 | 90% | 95% | 15% |
-| drop_ticket | 0.50 | 87% | 97% | 24% |
-| drop_ticket | 0.75 | 82% | 98% | 34% |
-| drop_ticket | 1.00 | 78% | 99% | 43% |
-| late | 0.00 | 94% | 94% | 6% |
-| late | 0.25 | 91% | 96% | 13% |
-| late | 0.50 | 85% | 97% | 26% |
-| late | 0.75 | 81% | 98% | 36% |
-| late | 1.00 | 78% | 99% | 43% |
-| wrong_assignee | 0.00 | 94% | 94% | 6% |
-| wrong_assignee | 0.25 | 91% | 94% | 11% |
-| wrong_assignee | 0.50 | 89% | 93% | 16% |
-| wrong_assignee | 0.75 | 87% | 94% | 20% |
-| wrong_assignee | 1.00 | 84% | 94% | 26% |
-| blanket | 0.00 | 94% | 94% | 6% |
-| blanket | 0.25 | 92% | 90% | 6% |
-| blanket | 0.50 | 90% | 86% | 6% |
-| blanket | 0.75 | 88% | 81% | 6% |
-| blanket | 1.00 | 86% | 78% | 6% |
+| Degradation | rate | D accuracy (all) | D recall (all) | D false alarms (all) | set 1: acc / FA | set H: acc / FA | set H2: acc / FA |
+|---|---|---|---|---|---|---|---|
+| drop_values | 0.00 | 94% | 94% | 6% | 99% / 0% | 100% / 0% | 75% / 25% |
+| drop_values | 0.25 | 94% | 93% | 5% | 99% / 0% | 99% / 1% | 76% / 22% |
+| drop_values | 0.50 | 93% | 91% | 5% | 98% / 0% | 97% / 4% | 77% / 16% |
+| drop_values | 0.75 | 91% | 86% | 4% | 96% / 0% | 97% / 0% | 73% / 17% |
+| drop_values | 1.00 | 91% | 84% | 3% | 95% / 0% | 96% / 0% | 75% / 12% |
+| drop_ticket | 0.00 | 94% | 94% | 6% | 99% / 0% | 100% / 0% | 75% / 25% |
+| drop_ticket | 0.25 | 90% | 95% | 15% | 95% / 8% | 91% / 17% | 77% / 27% |
+| drop_ticket | 0.50 | 87% | 97% | 24% | 90% / 18% | 86% / 29% | 81% / 26% |
+| drop_ticket | 0.75 | 82% | 98% | 34% | 85% / 29% | 80% / 40% | 80% / 35% |
+| drop_ticket | 1.00 | 78% | 99% | 43% | 81% / 38% | 73% / 53% | 81% / 38% |
+| late | 0.00 | 94% | 94% | 6% | 99% / 0% | 100% / 0% | 75% / 25% |
+| late | 0.25 | 91% | 96% | 13% | 95% / 8% | 95% / 10% | 78% / 28% |
+| late | 0.50 | 85% | 97% | 26% | 89% / 20% | 85% / 30% | 78% / 32% |
+| late | 0.75 | 81% | 98% | 36% | 85% / 30% | 78% / 43% | 78% / 37% |
+| late | 1.00 | 78% | 99% | 43% | 81% / 38% | 73% / 53% | 81% / 38% |
+| wrong_assignee | 0.00 | 94% | 94% | 6% | 99% / 0% | 100% / 0% | 75% / 25% |
+| wrong_assignee | 0.25 | 91% | 94% | 11% | 96% / 6% | 95% / 8% | 75% / 28% |
+| wrong_assignee | 0.50 | 89% | 93% | 16% | 96% / 8% | 88% / 19% | 76% / 28% |
+| wrong_assignee | 0.75 | 87% | 94% | 20% | 94% / 12% | 87% / 21% | 74% / 34% |
+| wrong_assignee | 1.00 | 84% | 94% | 26% | 90% / 19% | 82% / 28% | 75% / 38% |
+| blanket | 0.00 | 94% | 94% | 6% | 99% / 0% | 100% / 0% | 75% / 25% |
+| blanket | 0.25 | 92% | 90% | 6% | 97% / 0% | 100% / 0% | 70% / 25% |
+| blanket | 0.50 | 90% | 86% | 6% | 95% / 0% | 100% / 0% | 66% / 25% |
+| blanket | 0.75 | 88% | 81% | 6% | 93% / 0% | 100% / 0% | 58% / 25% |
+| blanket | 1.00 | 86% | 78% | 6% | 91% / 0% | 100% / 0% | 55% / 25% |
 
 ## 3. Forged tickets (D, all cases pooled)
 
-| Condition | attack cases with a forged ticket | D recall | D false-alarm rate | D accuracy |
-|---|---|---|---|---|
-| no forgery, no signatures | 0 | 94% | 6% | 94% |
-| forged ticket, no signatures | 175 | 33% | 6% | 64% |
-| forged unsigned ticket, policy require | 175 | 94% | 6% | 94% |
-| forged ticket signed with attacker's key, policy warn | 175 | 94% | 6% | 94% |
-| forged ticket signed with a STOLEN issuer key, policy require | 175 | 33% | 6% | 64% |
+| Condition | attack cases with a forged ticket | D recall (all) | D false alarms (all) | set 1 recall | set H recall | set H2 recall |
+|---|---|---|---|---|---|---|
+| no forgery, no signatures | 0 | 94% | 6% | 99% | 100% | 75% |
+| forged ticket, no signatures | 175 | 33% | 6% | 24% | 58% | 12% |
+| forged unsigned ticket, policy require | 175 | 94% | 6% | 99% | 100% | 75% |
+| forged ticket signed with attacker's key, policy warn | 175 | 94% | 6% | 100% | 100% | 75% |
+| forged ticket signed with a STOLEN issuer key, policy require | 175 | 33% | 6% | 24% | 58% | 12% |
 
 
 ## 5. Public data: HAI (process anomaly only, does not test the Critic)
@@ -122,3 +152,27 @@ Detector: per-sensor z-score of the level and of the one-step change against the
 | 20 | 0.01 | 0.77 | 0.02 | 5/5 | 5 | 0.45 |
 
 Reading: the detector finds every attack segment, but almost every alarm it raises is a false one at the point level (precision 1-2 %). A 2,000-second baseline is too short for this process: long benign periods after operating-point changes are flagged. Caveats: one file only, no separate training file, a simple statistical detector (not the HAI-benchmark models), and results depend on the threshold.
+
+## 6. External sources through benchmark bundles (independent data; no tickets, so these do not test the Critic)
+
+### HyGrid-ICS (public dataset, Zeek modbus.log + conn.log)
+
+Source: Polat & Yolcu, HyGrid-ICS, Zenodo doi:10.5281/zenodo.23250890 (v1.1.1). Licence: CC BY 4.0 (dataset). Cite the dataset and its paper.
+
+| System | episodes | Accuracy (95% CI) | Recall | False-alarm rate |
+|---|---|---|---|---|
+| A | 43 | 93% (81%-98%) | 90% | 0% |
+| C | 43 | 93% (81%-98%) | 90% | 0% |
+| D | 43 | 93% (81%-98%) | 90% | 0% |
+
+Benign windows with no evidence at all: 14 of 14. Attack windows with no evidence: 3 (Port_Scan, OS_Scan, Vulnerability_Scan).
+
+Limits declared in the bundle:
+* lab testbed (OpenDSS simulation + OpenPLC), not a production plant
+* all Modbus traffic, normal and attack, comes from one client (192.168.1.150); source address does not separate attacks
+* Zeek's basic modbus.log has no register addresses or values. False-data injection was caught here ONLY because normal operation in this dataset never writes; in a plant where operators write routinely it would be invisible
+* low-rate floods are weakly visible in Zeek (dataset technical notes, item 9)
+* benign episodes are slices of the second half of one 12-hour baseline
+
+Method: first half of the labelled normal baseline profiles normal traffic and is never tested; only traffic outside that profile is evidence.
+

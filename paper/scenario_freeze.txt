@@ -82,3 +82,45 @@ ADDENDUM 5 (phase 3) - 2026-12-10T16:53:52+05:30
     for B and E (all five seeds for A, C, D).
 (c) Robustness experiments (results-robustness/) use engine v2 on all three sets; only set H2 is clean for v2, so per-set rows are reported.
 (d) Demo-only changes with no effect on verdicts: 127.0.0.1 instead of localhost (2 s per request on Windows), vite preview config, `cyberarena demo`.
+
+ADDENDUM 6 (external data) - 2026-12-10T18:11:19+05:30
+(a) Additive engine change: canonical event type `ids_alert` (third-party detector alerts) with a severity-weighted signal and Critic
+    alternative ALT-6. Verified before any external run: results on set 1 (v0, v2), H (v1) and H2 (v2) are byte-identical to before.
+(b) Public dataset HyGrid-ICS (Zenodo 10.5281/zenodo.23250890, CC BY 4.0) downloaded with the user's approval (4 files, md5-verified).
+    Connector design decisions were made from data COUNTS before any system ran on it: all Modbus traffic comes from one client;
+    Zeek logged mostly responses; many error responses. Method: the first half of the normal baseline profiles normal traffic and is
+    never tested; only traffic outside the profile becomes evidence. No label was used to build the profile. No system has run on it yet.
+(c) CybICS connector, recorder and labeller written and tested on a synthetic recording only; no real CybICS run exists yet.
+Hashes (LF-normalised):
+2055589da7f9f86a8b6aeb12e3ea1b5c11a2792769d2759013896349c977ce41  src/cyberarena/connectors/hygrid.py
+437001b22e6d627460543c66100741491567f6267056b9f1096b06df0a5f7a58  src/cyberarena/connectors/hygrid_site.yaml
+0bc29d66c24871afec7206e7b7dba724d195e888afb7628a265ef755feab2307  src/cyberarena/adapters/zeek.py
+f91b13d4878a3bb849103bd72e2e91ff92e183faf668f1b5d493d93252e4fb1c  src/cyberarena/bundle.py
+f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
+d39d699f8d80c6a8407582a5c3713a87d7cb77ee828c973d99fcfef94bccaa52  src/cyberarena/core/investigate.py
+54d173bf40407af5f40f59d0436dd3346f8f5c2150ac72f70c75a34a139f02a1  src/cyberarena/core/normalise.py
+0321697bf0f419b5671d8d442aa690d87d656bad594220d3dc827e5a304707b6  bundles/hygrid-ics/events.jsonl
+abb2bb61a6c6eb673d69c4c6d89228119a3b8b6f54e8340709435beda4fccc3c  bundles/hygrid-ics/episodes.json
+
+ADDENDUM 7 - 2026-12-10T18:41:03+05:30
+The first HyGrid-ICS benchmark run was stopped before finishing (no result was produced or seen): three flood episodes held
+75k-112k connection records each because floods use thousands of source addresses. The connector now summarises connections
+per (server, port, state, minute) with a count of distinct clients. Decided from record counts and a profile of one median
+episode (timing only), not from any verdict. Rebuilt bundle: 135,801 records, 29 attack / 14 benign episodes.
+Hashes (LF-normalised):
+3fc391a2396a8378b86c78c3dab683be9af27cbc83cf82c3cddd24ff1903ccb9  src/cyberarena/connectors/hygrid.py
+ea75a29926492e256c68d40b360d27c55ba144898c493574dcd14301d9f27b2c  bundles/hygrid-ics/events.jsonl
+abb2bb61a6c6eb673d69c4c6d89228119a3b8b6f54e8340709435beda4fccc3c  bundles/hygrid-ics/episodes.json
+
+ADDENDUM 8 - 2026-12-10T19:02:12+05:30
+(a) HyGrid-ICS benchmark completed and seen: A = C = D, 26/29 attacks, 0/14 false alarms; every normal test window is empty after profiling.
+    After seeing it, one sentence of the bundle's declared limits was corrected (it said injection would be invisible; it was caught only
+    because this dataset's normal traffic never writes). No code affecting verdicts changed.
+(b) Single-LLM baselines: only set H2 completed (32 paired cases). Runs on set H stalled repeatedly on the free tier (several duplicate
+    background runs, now stopped) and were abandoned; no partial set-H or set-1 LLM result is reported. The 4 H2 calls that failed on rate
+    limits were not re-run (the retry also stalled); they are shown both counted as 'no alert' and left out.
+Hashes (LF-normalised):
+93537fea2f8a6518c9b9dbaab29de26fa880b229e71b8cbda19d975ab19709d5  src/cyberarena/connectors/hygrid.py
+24c658cbcd20d742486233e07b2138ed378ebc0841360ffb1a776355689dc027  src/cyberarena/connectors/cybics.py
+0532f733d3ee8b91e4f3ff34fd6e0289c0009fd3e7621e9f59fa9081bea17c57  src/cyberarena/bench/summary.py
+6c420ec73b60ca76266af84736733646a21355779a145c92447bb512d6ced905  bundles/hygrid-ics/bundle.yaml

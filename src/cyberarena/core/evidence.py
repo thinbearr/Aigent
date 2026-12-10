@@ -85,6 +85,10 @@ def signal_for_event(e, site):
     elif k == "process_state":
         if a.get("beyond"):
             return ("process_deviation", 0.8, "Process value beyond its alarm limit")
+    elif k == "alert":
+        # a third-party detector's alert is evidence in proportion to its stated severity (additive: no range event has this kind)
+        w = {"low": 0.5, "medium": 1.0, "high": 1.5, "critical": 2.0}.get(str(a.get("severity", "")).lower(), 1.0)
+        return ("ids_alert", w, f"Detector alert: {a.get('rule')}")
     return None
 
 

@@ -98,6 +98,23 @@ def clean_pooled(root: Path):
         fc = [sum(corr(r, "C") for r in v) * 2 > len(v) for v in fm.values()]
         pf = stats.mcnemar_exact(fd, fc)
         L.append(f"| {label} ({len(rs)} cases, {len(fm)} families) | {what} | {pc['a_only']} / {pc['b_only']} | {pc['p']:.4f} | {pf['a_only']} / {pf['b_only']} | {pf['p']:.4f} |")
+    # analyst workload, measured: what happens to the alerts the rule detector raises
+    flagged = [r for r in rows if r["results"]["A"]["incident"]]
+    if flagged:
+        n = len(flagged)
+        for k, name in (("C", "agents without Critic"), ("D", "agents with Critic")):
+            esc = sum(1 for r in flagged if r["results"][k]["incident"])
+            fa = sum(1 for r in flagged if r["results"][k]["incident"] and not r["attack"])
+            miss = sum(1 for r in flagged if not r["results"][k]["incident"] and r["attack"])
+            out[f"workload_{k}"] = dict(n=n, escalated=esc, false_escalations=fa, missed=miss)
+        rule_fa = sum(1 for r in flagged if not r["attack"])
+        wc, wd = out["workload_C"], out["workload_D"]
+        L += ["", f"Analyst workload (measured on the same clean cases): the rule detector raised {n} alerts, {rule_fa} of them false "
+                  f"({100 * rule_fa / n:.0f} %). Per 100 such alerts:", "",
+              "| Triage | still sent to a human | of which false alarms | real attacks cleared (missed) |", "|---|---|---|---|",
+              f"| rule detector alone | 100 | {100 * rule_fa / n:.0f} | 0 |",
+              f"| C agents without Critic | {100 * wc['escalated'] / n:.0f} | {100 * wc['false_escalations'] / n:.0f} | {100 * wc['missed'] / n:.0f} |",
+              f"| D agents with Critic | {100 * wd['escalated'] / n:.0f} | {100 * wd['false_escalations'] / n:.0f} | {100 * wd['missed'] / n:.0f} |"]
     return "\n".join(L), out
 
 
@@ -105,26 +122,80 @@ def llm_table(root: Path):
     L = ["| Scenario set | System | n | Accuracy (95% CI) | Recall | False-alarm rate | tokens / alert | seconds / alert |", "|---|---|---|---|---|---|---|---|"]
     any_rows = False
     info = None
+    all_paired = []
     for s, path in (("set 1", "results-llm/main"), ("set H", "results-llm/h"), ("set H2", "results-llm/h2")):
         rows = _rows(root / path)
         if not rows:
             continue
         info = info or json.loads((root / path / "run_info.json").read_text(encoding="utf8"))
         any_rows = True
+        paired = [r for r in rows if "B" in r["results"] and "E" in r["results"]]      # every system on exactly the same cases
+        all_paired.extend(dict(r, set=s) for r in paired)
         for k in ("A", "B", "E", "C", "D"):
-            rs = [r for r in rows if k in r["results"]]
+            rs = [r for r in paired if k in r["results"]]
             if not rs:
                 continue
             m = stats.metrics((r["attack"], r["results"][k]["incident"]) for r in rs)
             tok = sum(r["results"][k].get("tokens", 0) for r in rs) / len(rs)
             sec = sum(r["results"][k].get("seconds", 0) for r in rs) / len(rs)
             err = sum(1 for r in rs if "error" in r["results"][k])
-            L.append(f"| {s} | {k}{' (' + str(err) + ' unparsed)' if err else ''} | {m['n']} | {stats.ci_text(m['accuracy'], m['accuracy_ci'])} | {stats.pct(m['recall'])} | "
+            L.append(f"| {s} | {k}{' (' + str(err) + ' failed or unparsed, counted as no alert)' if err else ''} | {m['n']} | {stats.ci_text(m['accuracy'], m['accuracy_ci'])} | {stats.pct(m['recall'])} | "
                      f"{stats.pct(m['fpr'])} | {tok:.0f} | {sec:.2f} |")
+            if err:
+                ok = [r for r in rs if "error" not in r["results"][k]]
+                m2 = stats.metrics((r["attack"], r["results"][k]["incident"]) for r in ok)
+                L.append(f"| {s} | {k} (the {err} failed calls left out) | {m2['n']} | {stats.ci_text(m2['accuracy'], m2['accuracy_ci'])} | "
+                         f"{stats.pct(m2['recall'])} | {stats.pct(m2['fpr'])} | | |")
     if not any_rows:
         return "Not run yet.", None
+    corr = lambda r, k: r["results"][k]["incident"] == r["attack"]
+    T = ["", "Paired significance on every case where B and E ran (exact McNemar; first system right only / second right only):", "",
+         "| Set | Comparison | n | first only / second only | p |", "|---|---|---|---|---|"]
+    for s in ("set 1", "set H", "set H2", "all"):
+        rs = [r for r in all_paired if s == "all" or r["set"] == s]
+        if not rs:
+            continue
+        for a, b in (("D", "E"), ("D", "B"), ("E", "B"), ("E", "C")):
+            t = stats.mcnemar_exact([corr(r, a) for r in rs], [corr(r, b) for r in rs])
+            T.append(f"| {s} | {a} vs {b} | {len(rs)} | {t['a_only']} / {t['b_only']} | {t['p']:.4f} |")
     model = (info or {}).get("llm", {})
-    return f"LLM: {model.get('mode')} / {model.get('model')}. D uses engine v2 (clean only on set H2).\n\n" + "\n".join(L), model
+    head = (f"LLM: {model.get('mode')} / {model.get('model')}, temperature 0, seeds 1-2. Only set H2 completed: runs on sets 1 and H stalled on the provider's free-tier limits and were stopped. Every row is on the same paired cases. "
+            "D uses engine v2, which is clean only on set H2 (post hoc on sets 1 and H). A reply without a usable JSON verdict counts as 'no alert'.")
+    return head + "\n\n" + "\n".join(L) + "\n" + "\n".join(T), model
+
+
+def external_table(root: Path) -> str:
+    """Every external bundle that has been benchmarked (results-<name>/ written by `bench --bundle`)."""
+    L = []
+    for d in sorted(root.glob("results-*")):
+        ri = d / "run_info.json"
+        if not ri.exists():
+            continue
+        info = json.loads(ri.read_text(encoding="utf8"))
+        if not info.get("bundle"):
+            continue
+        rows = _rows(d)
+        meta = info.get("bundle_meta") or {}
+        by = Path(info["bundle"]) / "bundle.yaml"
+        if not by.is_absolute():
+            by = root / by
+        if by.exists():                                  # the bundle's own, current description
+            import yaml
+            meta = yaml.safe_load(by.read_text(encoding="utf8")) or meta
+        L += [f"### {meta.get('name', d.name)}", "", f"Source: {meta.get('source', '?')}. Licence: {meta.get('licence', '?').rstrip('.')}.", "",
+              "| System | episodes | Accuracy (95% CI) | Recall | False-alarm rate |", "|---|---|---|---|---|"]
+        for k in ("A", "C", "D"):
+            m = _m(rows, k)
+            if m:
+                L.append(f"| {k} | {m['n']} | {stats.ci_text(m['accuracy'], m['accuracy_ci'])} | {stats.pct(m['recall'])} | {stats.pct(m['fpr'])} |")
+        empty_b = sum(1 for r in rows if not r["attack"] and r["events"] == 0)
+        empty_a = [r["name"] for r in rows if r["attack"] and r["events"] == 0]
+        L += ["", f"Benign windows with no evidence at all: {empty_b} of {sum(1 for r in rows if not r['attack'])}. "
+                  f"Attack windows with no evidence: {len(empty_a)} ({', '.join(empty_a) or 'none'}).", ""]
+        L += ["Limits declared in the bundle:"] + [f"* {x}" for x in meta.get("limits", [])] + [""]
+        if meta.get("method"):
+            L += [f"Method: {meta['method']}.", ""]
+    return "\n".join(L) if L else "None benchmarked yet."
 
 
 def write(root: Path):
@@ -141,7 +212,9 @@ def write(root: Path):
           "## 2. Clean held-out results (the numbers to lead with)", "", clean, "",
           "## 3. Single-LLM baselines (B, E) next to A, C, D", "", llm, "",
           "## 4. Robustness", "", (rob.read_text(encoding="utf8").split("\n", 2)[2] if rob.exists() else "Not run yet."), "",
-          "## 5. Public data: HAI (process anomaly only, does not test the Critic)", "", (hai.read_text(encoding="utf8").split("\n", 2)[2] if hai.exists() else "Not run."), ""]
+          "## 5. Public data: HAI (process anomaly only, does not test the Critic)", "", (hai.read_text(encoding="utf8").split("\n", 2)[2] if hai.exists() else "Not run."), "",
+          "## 6. External sources through benchmark bundles (independent data; no tickets, so these do not test the Critic)", "",
+          external_table(root), ""]
     (root / "RESULTS.md").write_text("\n".join(md), encoding="utf8")
     _dashboard(root, "\n".join(md))
     return root / "RESULTS.md"

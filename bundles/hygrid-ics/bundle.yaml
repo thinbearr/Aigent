@@ -1,0 +1,31 @@
+name: HyGrid-ICS (public dataset, Zeek modbus.log + conn.log)
+source: Polat & Yolcu, HyGrid-ICS, Zenodo doi:10.5281/zenodo.23250890 (v1.1.1)
+licence: CC BY 4.0 (dataset). Cite the dataset and its paper.
+provenance:
+  records: 135801
+  attack_episodes: 29
+  benign_episodes: 14
+  clock_alignment:
+    method: 'Zeek #open header (local) vs first record (UTC)'
+    zeek_open_local: '2026-06-01T00:02:34'
+    first_record_utc: '2026-05-31T21:02:34.718812'
+    offset_hours: 3.0
+  profile_period:
+  - - '2026-05-31T21:02:34.719000+00:00'
+    - '2026-06-01T03:02:35.063500+00:00'
+  profile_modbus_combinations:
+  - '192.168.1.150 192.168.1.3 READ_HOLDING_REGISTERS '
+  profile_connection_combinations: 30
+synthetic_parts:
+- 'none (no tickets: the Critic has nothing to check on this source)'
+method: first half of the labelled normal baseline profiles normal traffic and is
+  never tested; only traffic outside that profile is evidence
+limits:
+- lab testbed (OpenDSS simulation + OpenPLC), not a production plant
+- all Modbus traffic, normal and attack, comes from one client (192.168.1.150); source
+  address does not separate attacks
+- Zeek's basic modbus.log has no register addresses or values. False-data injection
+  was caught here ONLY because normal operation in this dataset never writes; in a
+  plant where operators write routinely it would be invisible
+- low-rate floods are weakly visible in Zeek (dataset technical notes, item 9)
+- benign episodes are slices of the second half of one 12-hour baseline

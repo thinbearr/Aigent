@@ -20,6 +20,12 @@ def main(a):
     cases = Path(a.cases) if a.cases else out / "cases"
     systems = list(a.systems) + [k for k in ABLATIONS if "D" in a.systems and k not in a.systems]
     t0 = time.time()
+    if getattr(a, "bundle", None):
+        rows, meta = runner.run_bundle(a.bundle, systems)
+        extra = dict(bundle=str(a.bundle), bundle_meta=meta, wall_seconds=round(time.time() - t0, 1))
+        report.write_all(rows, out, "cyberarena bench " + " ".join(shlex.quote(x) for x in sys.argv[2:]), [1], systems, extra)
+        print(f"done in {time.time() - t0:.0f}s: {len(rows)} episodes from bundle {meta.get('name')}. See {out}/tables.md")
+        return 0
     if not a.cases:
         print(f"generating cases for seeds {a.seeds} (fixed seeds, range reset for every case)...")
         generate.generate(cases, seeds=a.seeds, progress=lambda m: None, family_set=a.set)

@@ -75,8 +75,11 @@ Lead with the **clean held-out** table (section 2), not set 1:
 
 * **"Isn't this a fake environment?"** Yes, the plant is simulated, and we say so. The tool reads exported logs and tickets, the same files a real plant
   can give it; we tested the adapters on real-format files and one public dataset (HAI). The next step is a pilot on a month of a plant's historical alerts.
-* **"Why not just ask ChatGPT?"** We tested exactly that: systems B and E give one strong LLM the same events (and, for E, the same tickets and accounts).
-  Show the table. Our verdicts are deterministic, explainable, cost no tokens and work offline.
+* **"Why not just ask ChatGPT?"** We tested exactly that (gpt-oss-120b, given the same events, tickets and accounts): on our clean held-out set it
+  **ties** our agents. We do not claim to beat it. Our verdicts cost no tokens (vs ~1,200 per alert), take ~1 ms (vs ~13 s), work offline, are
+  deterministic, and every conclusion cites its evidence and its read-only tool calls.
+* **"Does it work on real data?"** On a public lab dataset (HyGrid-ICS, Zeek logs) the same pipeline ran unchanged with a new site file: 26 of 29
+  attacks found, no false alarms. Say why it was easy (normal traffic there is pure polling) and that it has no tickets, so it does not test the Critic.
 * **"Your weights are hand-tuned."** Yes. We report a sensitivity test with every weight shaken by ±50 %: the Critic still wins in 100 % / 99 % of draws on
   two sets and only 63 % on the hardest set. We also report where it fails.
 * **"Who wrote the scenarios?"** We did, and we say so. We froze each set with a hash before running it (paper/scenario_freeze.txt) and kept

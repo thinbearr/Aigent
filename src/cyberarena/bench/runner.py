@@ -43,5 +43,36 @@ def run(cases_dir: str | Path, system_keys: list[str], seeds: list[int], llm_see
                 except Exception as exc:       # an LLM reply that cannot be parsed counts as "no valid answer"
                     row["results"][sk] = dict(error=f"{type(exc).__name__}: {exc}"[:200], incident=False, tool_calls=0, seconds=0.0, tokens=0, llm_calls=0)
             rows.append(row)
+            if any(systems.SYSTEMS[k]["llm"] for k in row["results"]):
+                progress(f"  seed {sd} {row['family']}: " + ", ".join(f"{k}={'ERR' if 'error' in v else v['incident']}"
+                                                              for k, v in row["results"].items() if systems.SYSTEMS[k]["llm"]))
         progress(f"seed {sd}: {len([r for r in rows if r['seed'] == sd])} cases done")
     return rows
+
+
+def run_bundle(bundle_dir: str | Path, system_keys: list[str], progress=print) -> tuple[list[dict], dict]:
+    """Run every system on each episode of a benchmark bundle (see cyberarena/bundle.py)."""
+    from .. import bundle as bundlemod
+    problems = bundlemod.validate(bundle_dir)
+    if problems:
+        raise ValueError("invalid bundle: " + "; ".join(problems))
+    llm.set_narration(False)
+    rows, meta = [], {}
+    for ep, events, tickets, site, meta in bundlemod.cases(bundle_dir):
+        alert = engine.build_alert(events) if events else dict(t=ep["start"], asset="", kind="other", text="No events in this window", triggered=False)
+        row = dict(seed=1, family=str(ep["id"]), name=ep.get("name", str(ep["id"])), attack=ep["label"] == "attack",
+                   hard=bool(ep.get("hard", False)), events=len(events), alert=alert["text"], alert_triggered=alert["triggered"], results={})
+        for sk in system_keys:
+            s = systems.SYSTEMS[sk]
+            if s["llm"] and not systems.available(sk):
+                continue
+            if not events:                       # nothing was logged in the window: every system sees nothing and raises nothing
+                row["results"][sk] = dict(incident=False, confidence=None, tool_calls=0, seconds=0.0, tokens=0, llm_calls=0, empty=True)
+                continue
+            try:
+                row["results"][sk] = s["fn"](site, tickets, events, alert)
+            except Exception as exc:
+                row["results"][sk] = dict(error=f"{type(exc).__name__}: {exc}"[:200], incident=False, tool_calls=0, seconds=0.0, tokens=0, llm_calls=0)
+        rows.append(row)
+    progress(f"bundle {meta.get('name')}: {len(rows)} episodes")
+    return rows, meta
