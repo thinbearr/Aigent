@@ -490,16 +490,39 @@ function Thinking({ steps, cursor, onSkip, critic }: any) {
     </div>
   );
 }
+function ConfidenceMeter({ confidence, threshold }: { confidence: number; threshold?: number }) {
+  const thr = threshold ?? 0.6;
+  const pct = Math.round(confidence * 100);
+  const incident = confidence >= thr;
+  const fill = incident ? "#D8381C" : "#1f7a5c";
+  return (
+    <div className="mt-1.5">
+      <div className="relative h-2 rounded-full bg-line/60 overflow-visible">
+        <div className="h-2 rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: fill }} />
+        <div className="absolute top-[-3px] h-[14px] w-[2px] bg-ink/50" style={{ left: `${Math.round(thr * 100)}%` }} title={`threshold ${thr}`} />
+      </div>
+      <div className="flex justify-between mt-0.5 text-[10px] font-bold tracking-wide" style={{ color: fill }}>
+        <span>confidence {pct}%</span>
+        <span className="text-faint font-medium">{incident ? "above" : "below"} threshold {Math.round(thr * 100)}%</span>
+      </div>
+    </div>
+  );
+}
 function StepRow({ s, last }: { s: any; last: boolean }) {
   const a = AGENTS[s.agent] || AGENTS.System;
-  const kindTone: Record<string, string> = { tool: "slate", challenge: "amber", evidence: "sky", verdict: "iris", report: "iris" };
+  const kindTone: Record<string, string> = { tool: "slate", challenge: "amber", evidence: "sky", hypothesis: "iris", verdict: "iris", report: "iris" };
+  const isHyp = s.kind === "hypothesis" && typeof s.confidence === "number";
+  const w = typeof s.weight === "number" ? s.weight : null;
   return (
-    <div className={`flex gap-3 px-3 py-2 rounded-2xl ${last ? "animate-pop bg-iris/[0.05]" : ""}`}>
+    <div className={`flex gap-3 px-3 py-2 rounded-2xl ${last ? "animate-pop bg-iris/[0.05]" : ""} ${s.kind === "challenge" ? "bg-amber/[0.06]" : ""} ${isHyp ? "bg-iris/[0.04]" : ""}`}>
       <Avatar agent={s.agent} sm />
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2"><span className="text-xs font-bold" style={{ color: a.color }}>{s.agent}</span>
-          {s.kind !== "message" && <Chip tone={kindTone[s.kind] || "slate"}>{s.kind}</Chip>}</div>
+          {s.kind !== "message" && <Chip tone={kindTone[s.kind] || "slate"}>{s.kind === "hypothesis" ? "hypothesis ⟳" : s.kind === "challenge" ? "Critic challenges" : s.kind}</Chip>}
+          {w != null && <span className="text-[10px] font-bold mono" style={{ color: w < 0 ? "#1f7a5c" : "#D8381C" }}>{w > 0 ? "+" : ""}{w.toFixed(1)}</span>}
+          {s.overturned && <Chip tone="iris">verdict overturned</Chip>}</div>
         <div className="text-sm text-ink mt-0.5 break-words">{s.text}</div>
+        {isHyp && <ConfidenceMeter confidence={s.confidence} threshold={s.threshold} />}
         {s.why && <div className="text-xs text-faint mt-0.5 italic">{s.why}</div>}
       </div>
     </div>
@@ -645,6 +668,15 @@ function Report({ r, idx, setIdx, onAgain, critic, red }: any) {
           </div>
           {http && <p className="text-xs text-faint mt-3">The Critic ruled out {redFlaws.length - matched.length || "no"} candidate(s) as false positives or context-appropriate.</p>}
         </div>)}
+
+      {a.steps?.length > 0 && (
+        <details className="card p-5" open>
+          <summary className="label cursor-pointer select-none">how the agent reasoned — {a.steps.length} steps · Blue gathers evidence, forms a hypothesis, the Critic challenges it, the confidence moves</summary>
+          <div className="mt-3 space-y-0.5 max-h-[560px] overflow-y-auto pr-1">
+            {a.steps.map((s: any, i: number) => <StepRow key={i} s={s} last={false} />)}
+          </div>
+        </details>
+      )}
 
       <Flaws flaws={r.flaws} http={http} />
       <ExportBar />

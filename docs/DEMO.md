@@ -31,7 +31,9 @@ Say up front: **this is a simulated plant. The tool reads exported logs and tick
 
 1. Agent console, **Connect** (preset `http://localhost:8000`, the ICS plant).
 2. **Launch attack** (Full sweep). The Red agent tries 62 MITRE ATT&CK for ICS techniques blind; only open breach points succeed.
-3. **Investigate** (Critic on). Point at the live reasoning: Blue gathers evidence, the confidence rises, the Critic challenges, Forensics builds the timeline.
+3. **Investigate** (Critic on). The reasoning trace streams and stays on screen after the verdict ("how the agent reasoned"): each
+   **hypothesis** step shows a confidence meter that climbs (green→red) as weighted evidence lands, and the **Critic challenges** each
+   alternative. This is the exact engine the benchmark measures. Point at the live reasoning: Blue gathers evidence, the confidence rises, the Critic challenges, Forensics builds the timeline.
 4. Say: "The agent never saw what Red did or what is open. It only read the plant's logs and tickets."
 
 ## 3. The key contrast: approved change vs attack (4 min, plant console then agent console)

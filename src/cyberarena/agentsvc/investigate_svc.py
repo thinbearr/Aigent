@@ -90,7 +90,9 @@ def investigate(since_id: int = 0, critic: bool = True) -> dict:
                 timeline=[dict(t=tl["t"], asset=tl["asset"], text=tl["text"], evidence=tl["evidence"]) for tl in r["timeline"]],
                 mitre=[dict(id=m["id"], name=m["name"], evidence=m.get("evidence", [])) for m in r["mitre"]],
                 impact=r["impact"], actions=r["actions"], checklist=r.get("checklist", []),
-                steps=[dict(n=st["n"], agent=st["agent"], kind=st["kind"], text=st["text"], why=st.get("why")) for st in run.steps],
+                steps=[dict(n=st["n"], agent=st["agent"], kind=st["kind"], text=st["text"], why=st.get("why"),
+                            confidence=st["data"].get("confidence"), threshold=st["data"].get("threshold"),
+                            overturned=st["data"].get("overturned"), weight=(st["data"].get("evidence") or {}).get("weight")) for st in run.steps],
                 audit=[dict(n=a["n"], agent=a["agent"], tool=a["tool"], status=a["status"], summary=a["summary"]) for a in run.gw.audit],
                 audit_seal=r.get("audit"),
             ))
