@@ -18,8 +18,9 @@ services:
       EVIDENCE_TOKEN: ${EVIDENCE_TOKEN:-arena-evidence-token}
       DEV_TOKEN: ${DEV_TOKEN:-arena-dev-token}
       ATTACK_TOKEN: ${ATTACK_TOKEN:-arena-red-token}
+      MODBUS_HOST: 0.0.0.0        # inside the container only; the ports below are published on this machine's loopback
     volumes: ["plant-data:/data"]
-    ports: ["8000:8000", "8100:8100", "5020:5020"]
+    ports: ["127.0.0.1:8000:8000", "127.0.0.1:8100:8100", "127.0.0.1:5020:5020"]
     networks: [arena]
 
   agent-api:
@@ -34,19 +35,20 @@ services:
       DEV_URL: http://plant-api:8100/dev        # range-control fallback for the Red agent, inside the compose network
       ATTACK_TOKEN: ${ATTACK_TOKEN:-arena-red-token}
       EVIDENCE_TOKEN: ${EVIDENCE_TOKEN:-arena-evidence-token}
-    ports: ["8200:8200"]
+      AGENT_HOST: 0.0.0.0         # inside the container only
+    ports: ["127.0.0.1:8200:8200"]
     networks: [arena]
 
   plant-web:
     build: ./web-plant
     depends_on: [plant-api]
-    ports: ["5191:80"]
+    ports: ["127.0.0.1:5191:80"]
     networks: [arena]
 
   agent-web:
     build: ./web-agent
     depends_on: [agent-api]
-    ports: ["5192:80"]
+    ports: ["127.0.0.1:5192:80"]
     networks: [arena]
 
 volumes:

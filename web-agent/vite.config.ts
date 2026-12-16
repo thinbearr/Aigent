@@ -5,11 +5,11 @@ export default defineConfig({
   server: {
     host: "127.0.0.1",
     port: 5192,
-    proxy: { "^/agent/": "http://127.0.0.1:8200" },
+    proxy: { "^/agent/": "http://localhost:8200" },
   },
   preview: {
     host: "127.0.0.1",
     port: 5192,
-    proxy: { "^/agent/": "http://127.0.0.1:8200" },
+    proxy: { "^/agent/": "http://localhost:8200" },
   },
 });

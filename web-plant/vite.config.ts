@@ -6,18 +6,18 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5191,
     proxy: {
-      "/api": "http://127.0.0.1:8000",
-      "^/evidence/": "http://127.0.0.1:8000",
-      "^/dev/": "http://127.0.0.1:8100",
+      "/api": "http://localhost:8000",
+      "^/evidence/": "http://localhost:8000",
+      "^/dev/": "http://localhost:8100",
     },
   },
   preview: {
     host: "127.0.0.1",
     port: 5191,
     proxy: {
-      "/api": "http://127.0.0.1:8000",
-      "^/evidence/": "http://127.0.0.1:8000",
-      "^/dev/": "http://127.0.0.1:8100",
+      "/api": "http://localhost:8000",
+      "^/evidence/": "http://localhost:8000",
+      "^/dev/": "http://localhost:8100",
     },
   },
 });

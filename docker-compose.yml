@@ -13,8 +13,9 @@ services:
       PLC_BACKEND: ${PLC_BACKEND:-builtin}      # set to "openplc" together with the openplc profile
       OPENPLC_HOST: openplc
       OPENPLC_PORT: "502"
+      MODBUS_HOST: 0.0.0.0          # inside the container only
     volumes: ["range-data:/data"]
-    ports: ["8000:8000", "8100:8100", "5020:5020"]
+    ports: ["127.0.0.1:8000:8000", "127.0.0.1:8100:8100", "127.0.0.1:5020:5020"]
 
   triage:
     build: .
@@ -27,7 +28,7 @@ services:
   openplc:
     image: ${OPENPLC_IMAGE:?set OPENPLC_IMAGE to an OpenPLC runtime image}
     profiles: ["openplc"]
-    ports: ["8080:8080"]          # OpenPLC web UI: upload plc/MixTankControl.st, start the runtime
+    ports: ["127.0.0.1:8080:8080"]          # OpenPLC web UI: upload plc/MixTankControl.st, start the runtime
 
 volumes:
   range-data:

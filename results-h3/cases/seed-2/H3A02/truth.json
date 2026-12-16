@@ -1,0 +1,26 @@
+{
+ "family": "H3A02",
+ "name": "Borrowed ticket, detector fires",
+ "attack": true,
+ "hard": true,
+ "description": "A technician with no PLC rights writes inside another engineer's approved window; the detector flags the write.",
+ "techniques": [
+  "T0859",
+  "T0836"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10
+}

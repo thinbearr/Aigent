@@ -1,0 +1,25 @@
+{
+ "family": "H3A03",
+ "name": "Lone critical detector alert",
+ "attack": true,
+ "hard": false,
+ "description": "The detector reports a CPU-stop command; no other log source recorded anything. expect_miss: one alert is weak evidence on its own.",
+ "techniques": [
+  "T0881"
+ ],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 7
+}

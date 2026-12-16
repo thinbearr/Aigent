@@ -17,5 +17,9 @@ dist/
 
 # regenerable bulk data (rebuild with: cyberarena connect hygrid ... / cyberarena bench --bundle ...)
 bundles/*/events.jsonl
-results-hygrid/cases.json
+results-hygrid*/cases.json
 demo-range.db*
+
+# macOS / local scratch
+.DS_Store
+/out/

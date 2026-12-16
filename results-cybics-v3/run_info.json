@@ -1,0 +1,65 @@
+{
+ "when": "2026-12-16T17:41:01+05:30",
+ "command": "cyberarena bench --bundle bundles/cybics --out results-cybics-v3 --systems A C D --engine v3",
+ "python": "3.14.3",
+ "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+ "packages": {
+  "pyyaml": "6.0.5",
+  "matplotlib": "3.11.2",
+  "openpyxl": "3.1.5",
+  "fastapi": "0.168.1",
+  "sqlalchemy": "2.1.10",
+  "uvicorn": "0.57.0"
+ },
+ "cyberarena": "0.1.0",
+ "engine": "v3",
+ "seeds": [
+  1
+ ],
+ "systems": [
+  "A",
+  "C",
+  "D",
+  "D-maint",
+  "D-auth",
+  "D-scope"
+ ],
+ "llm": {
+  "mode": "off",
+  "model": null
+ },
+ "file_sha256": {
+  "range/families.py": "22295dbc5f8a2c033ee6a441a3f236ac5bad7b6821fc800c4f225ef9e1a7e038",
+  "core/evidence.py": "f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227",
+  "core/investigate.py": "692a7465635737f011e330f6c5413285edc35a0e7f403c6868fb6a85813bd5b9",
+  "core/gateway.py": "efd9e71b4948123a737b3822528d644fc139dd3c998afe874a165c02ffd09d39",
+  "core/normalise.py": "54d173bf40407af5f40f59d0436dd3346f8f5c2150ac72f70c75a34a139f02a1",
+  "core/systems.py": "1a6b165b5655e5686e49ff3d3a0d6ee287658bcf57e52ee1424badb8b3b1301e"
+ },
+ "bundle": "bundles/cybics",
+ "bundle_meta": {
+  "name": "CybICS virtual testbed run 2026-12-10",
+  "source": "https://github.com/mniedermaier/CybICS (independent third-party testbed; attacks from its training modules)",
+  "licence": "CybICS: MIT. This recording: same terms as this repository.",
+  "provenance": {
+   "campaign": {
+    "started_utc": "2026-12-10T15:36:25Z",
+    "ids_url": "http://127.0.0.1:8443 (docker host network)",
+    "host": "MINGW64_NT-10.0-26300 3.6.5-22c95533.x86_64"
+   },
+   "clock": "no marker found: clocks assumed equal (both UTC)",
+   "alerts": 14,
+   "modbus_writes": 3834,
+   "records": 107
+  },
+  "synthetic_parts": [
+   "tickets.csv: synthetic change tickets written by the campaign script (CybICS has no ticketing system)"
+  ],
+  "limits": [
+   "simulated gas-pressure process, not a real plant",
+   "Modbus carries no user identity, so the Critic's authorisation check has no user to check on this source",
+   "ground truth = the campaign's own timeline of what it ran"
+  ]
+ },
+ "wall_seconds": 0.0
+}

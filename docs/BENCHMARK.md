@@ -17,12 +17,13 @@ dated log of everything that was seen before each run, are in `paper/scenario_fr
 | set 1 | 32 (16 / 16) | before engine v0 was frozen | development set; v0 result pre-registered |
 | set H | 24 (12 / 12) | after v1, before any system ran on it | clean test of v0 and v1 |
 | set H2 | 16 (8 / 8) | after v2, before any system ran on it | clean test of v0, v1 and v2 |
+| set H3 | 8 (4 / 4) | after the v3 defect was diagnosed, before any system ran on it | **targeted**, not a clean generalisation test: all cases carry third-party detector alerts; sets 1, H, H2 have none |
 
   Every family runs with 5 seeds (values, actors, ticket limits and background noise vary): 360 cases in total. Families marked `expect_miss` /
   `expect_fp` are failures the authors expected and included on purpose. All sets were written by the project's authors (not blind).
 * **Systems.** A rule-based detector; B one LLM given the events; E one LLM given the events plus the same tickets and accounts the agents can
   query; C agents without the Critic; D agents with the Critic; D-maint / D-auth / D-scope = D with one Critic check switched off.
-* **Engine versions** v0, v1, v2 (docs/CHANGELOG-ENGINE.md). A version's score on a set is **clean** only if the set was frozen before that
+* **Engine versions** v0, v1, v2, v3 (docs/CHANGELOG-ENGINE.md); v3 is the default. A version's score on a set is **clean** only if the set was frozen before that
   version ran and the version was never changed because of it.
 * **Statistics.** 95 % Wilson intervals; exact McNemar on paired correctness, Holm-adjusted; reported per case and at family level (majority
   outcome per family), because cases of the same family are correlated and the family level is the conservative reading.

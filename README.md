@@ -16,7 +16,7 @@
 * **How to run:** see "Quick start" below. `pip install -e ".[all]"`, `pytest` (25 pass), `cyberarena triage ...`, `cyberarena bench ...`.
 * **Rules you must keep (set by the user):** do not claim agents beat a strong single LLM given the same records unless data shows it (earlier exploratory runs
   showed a tie); do not claim live-plant validation; report failures and unflattering numbers; the evidence weights are hand-tuned and the scenarios were written by
-  the authors (say so in the paper); HAI is sensor data only and cannot test the Critic; the Docker image and the four-container compose are verified, OpenPLC is untested; the licence and IP/publication rules are an open
+  the authors (say so in the paper); HAI is sensor data only and cannot test the Critic; the Docker image and the four-container compose are verified, the OpenPLC control loop is verified but the benchmark was run only on the built-in PLC; the licence and IP/publication rules are an open
   decision for the user and their mentor (remind them). Commit as the user, with no AI co-author trailer.
 * **Most valuable next steps:** run systems B and E (single LLM) with a stronger model; fix the two documented engine defects as a versioned change with before/after
   results; add scenarios written blind by someone else; pilot on real exported logs + tickets. Full list: `docs/HANDOFF.md`.
@@ -55,11 +55,32 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
   recorder + guide ready in [docs/CYBICS.md](docs/CYBICS.md), not yet run). New `ids_alert` event type accepts third-party detector alerts.
 * **Single strong LLM vs our agents:** tie on the clean held-out set (gpt-oss-120b given the same records, p = 1.0); our agents use no tokens.
 
+## Run the demo (3 steps)
+
+```bash
+scripts/openplc_testbed.sh up   # optional, a real OpenPLC controller in Docker
+cyberarena demo up              # plant + agent + website; picks OpenPLC automatically if it is running
+# open http://localhost:5192 and press 'Run on the plant'. Script: docs/DEMO.md
+```
+
+## Update 2026-12-16 (what changed after phase 3)
+
+* **Engine v3 (default):** one fix, found from the CybICS miss: Blue never read third-party detector alerts (`alert` events were missing from its source lists).
+  v2 and v3 give identical verdicts on sets 1, H and H2 (they contain no detector alerts). New set H3 (40 cases) was written to exercise the fix, so it shows the fix works,
+  not that the engine generalises. See [docs/CHANGELOG-ENGINE.md](docs/CHANGELOG-ENGINE.md).
+* **The website was rebuilt for non-specialists** (http://localhost:5192, four pages in plain English): **See it work** (pick one of 18 scenarios, run it on the live plant from the browser, watch the plant react, see the agent's verdict next to the answer key; or replay a window of a real recorded lab log live), **Check your logs** (upload your own logs and work orders), **Proof** (replays of recorded real-system data, the real-controller comparison, links to the full results and the digital twin) and **How it works**. The old 'probe any backend' screens (web-scanner catalogue, history, Red-agent flow) were removed from the website; their API endpoints remain.
+* **Real OpenPLC controller**, switchable **live from the website** (`scripts/openplc_testbed.sh up`; `cyberarena demo up` uses it automatically when it is running, `--plc builtin|openplc` forces one). **Controller comparison** (`scripts/compare_plc.py`):
+  live physics, six scenarios, built-in PLC vs OpenPLC. Why it exists: the benchmark generator does not run the physics, so no benchmark case contains an alarm or trip.
+* **Negative results, kept on purpose:** learned evidence weights did worse than the hand-tuned ones on held-out data (70 % vs 80 %, `results-learned/`); the KIT S7
+  dataset (real PLC data) was tried and judged a poor fit (about 10 minutes of clean data, subtle attacks, no tickets), so no connector was written.
+* **Hybrid triage (LangGraph + OpenAI, opt-in):** the deterministic engine plus a bounded, redacted, guard-railed LLM second opinion used only when the engine is unsure; Triage screen has an Engine selector. **Measured: it did not improve accuracy** (clean set H2: 75 % -> 71 %, false alarms 25 % -> 38 %), though it fixes one error family the engine has. Details and the next experiment: [docs/HYBRID.md](docs/HYBRID.md).
+* **Not done:** baseline comparison against IDS rules / a plain LLM, standards export (STIX, IEC 62443 mapping), a real-plant pilot, a blind scenario set.
+
 ## What has been executed (verified by running)
 
 | item | status |
 |---|---|
-| `pytest` | **84 passed** (adapters, statistics, read-only gateway, no ground truth in evidence, range twins, PLC bridge client, audit log, signed tickets, web scanner, engine versions) |
+| `pytest` | **89 passed** (adapters, statistics, read-only gateway, no ground truth in evidence, range twins, PLC bridge client, audit log, signed tickets, web scanner, engine versions, engine v3, upload-triage service) |
 | `cyberarena demo up` + `demo check` | **passed** on the dev laptop: plant, Red attack (62 techniques, 11 breaches), Blue/Critic investigation, both consoles |
 | Live contrast through the services | scenario 7 and 9 (approved) cleared; 4, 6, 12 (beyond ticket), 13 (borrowed ticket) flagged |
 | Set 1 (32 families x 5 seeds) | A, C, D + ablations under engine v0, v1, v2 |
@@ -71,7 +92,9 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
 | HAI (one public file, process anomaly only) | all 5 attack segments found, 1-2 % point precision; does not test the Critic |
 | Docker image (`Dockerfile`) | **built and run** (verified 2026-12-10 on Docker Desktop 29.10 (Windows 11)): `version` and `triage` on the examples give the same verdicts as the laptop |
 | Four-container setup (`docker-compose.sites.yml`: plant API, agent API, both consoles) | **built and run**; `cyberarena demo check --agent-plant-url http://plant-api:8000` passes every step |
-| `docker-compose.yml` OpenPLC profile, `plc/MixTankControl.st`, the PLC bridge against a real OpenPLC | **still untested** |
+| `plc/MixTankControl.st` + the PLC bridge against a **real OpenPLC v3 runtime** (`scripts/openplc_testbed.sh`) | **verified 2026-12-16**: compiles, controls the plant, `demo check` passes with `--plc openplc`. Scenarios compared on both controllers (6, live physics): same verdicts, one divergence (A16). The benchmark itself was run only on the built-in PLC |
+| `docker-compose.yml` OpenPLC profile | still untested (use `scripts/openplc_testbed.sh` instead) |
+| Engine v3 (Blue reads detector alerts) | **fixes the CybICS miss**; identical verdicts to v2 on all 360 older cases; set H3 (written to exercise the fix, not blind) 80 % -> 100 % |
 | Live plant / real SOC logs | **never run** |
 
 Continuing this work (e.g. with Claude)? Start with [docs/HANDOFF.md](docs/HANDOFF.md).
@@ -82,7 +105,7 @@ Continuing this work (e.g. with Claude)? Start with [docs/HANDOFF.md](docs/HANDO
 * **Not validated on a live plant.** The honest status is *ready for a pilot*, not *proven in production*.
 * The evidence weights are hand-tuned and the scenarios were written by the same people. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
   and the numbers in [docs/BENCHMARK.md](docs/BENCHMARK.md).
-* The Docker image and the four-container compose are verified; the OpenPLC parts are still **untested**.
+* The Docker image and the four-container compose are verified. The OpenPLC control loop is verified; the OpenPLC compose profile is not.
 * **Licence: placeholder.** Decide a licence and check IP / publication rules with your mentor or institution before publishing anything.
 
 ## Quick start (no Docker)
@@ -133,18 +156,25 @@ cyberarena demo check --agent-plant-url http://plant-api:8000  # pre-flight agai
 ```
 
 verified 2026-12-10 on Docker Desktop 29.10 (Windows 11). In the agent console, connect to `http://plant-api:8000` (the plant's name inside the Docker network). The OpenPLC profile in
-`docker-compose.yml` is still untested; see [docs/OPENPLC.md](docs/OPENPLC.md).
+`docker-compose.yml` is still untested; the verified route is `scripts/openplc_testbed.sh` (see [docs/OPENPLC.md](docs/OPENPLC.md)).
 
 ## Layout
 
+Full map with ports and "where do I find X": [docs/INDEX.md](docs/INDEX.md).
+
 ```
-src/cyberarena/core      schema, site, normalise, gateway, evidence, investigate, systems, engine, report, llm
-src/cyberarena/adapters  csvjson, syslog, tickets
-src/cyberarena/range     families.py (the frozen scenario set), generate.py, kaveri/ (the plant)
-src/cyberarena/bench     runner, stats, report (tables/figures), hai, cli
-config/                  site.example.yaml     examples/  events.csv, tickets.csv
-docs/                    ADAPTERS, CONFIG, BENCHMARK, LIMITATIONS, OPENPLC, PAPER_OUTLINE
-paper/                   scenario_freeze.txt (hashes recorded BEFORE the benchmark was run)
+src/cyberarena/core        schema, site, normalise, gateway, evidence, investigate, systems, engine (v0-v3), report, llm
+src/cyberarena/adapters    csvjson, syslog, zeek, tickets
+src/cyberarena/range       families*.py (frozen scenario sets 1, H, H2, H3), generate.py, kaveri/ (the plant)
+src/cyberarena/bench       runner, stats, report, summary, robustness, learned, hai, cli
+src/cyberarena/agentsvc    agent API (:8200): Red agent, investigate, triage upload, replay/sources, web scanner
+src/cyberarena/integrity   signed audit log, signed tickets
+src/cyberarena/connectors  CybICS, HyGrid-ICS -> benchmark bundles (bundles/)
+web-plant, web-agent       the two React consoles (web-agent/public/ holds the static twin and results pages)
+plc/ + scripts/            OpenPLC controller program; openplc_testbed.sh, compare_plc.py, export_twin_data.py, reproduce_all.ps1
+config/ examples/          site.example.yaml, example logs and tickets
+docs/ paper/               documentation; scenario_freeze.txt (hashes recorded BEFORE each run)
+results*/ bundles/         published evidence, kept in place (each folder records the command that made it); RESULTS.md collects it
 ```
 
 ## Verifiable triage: tamper-evident audit log and signed tickets

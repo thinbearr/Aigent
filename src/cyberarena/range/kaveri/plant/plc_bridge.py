@@ -135,3 +135,44 @@ def start():
 
 def stop():
     _stop.set()
+
+
+def status() -> dict:
+    """Which controller is driving the plant right now (for the UI)."""
+    return dict(backend=settings.PLC_BACKEND, host=settings.OPENPLC_HOST, port=settings.OPENPLC_PORT, connected=bool(STATE.get("connected")),
+                cycles=STATE.get("cycles", 0), last_error=STATE.get("last_error"),
+                label="Real OpenPLC controller" if settings.PLC_BACKEND == "openplc" else "Built-in controller (Python)")
+
+
+def reachable(timeout: float = 1.0) -> tuple[bool, str]:
+    """Is an OpenPLC runtime answering Modbus at the configured address?"""
+    try:
+        ModbusClient(settings.OPENPLC_HOST, settings.OPENPLC_PORT, timeout=timeout).read_holding(20, 1)
+        return True, ""
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+
+def switch(backend: str) -> dict:
+    """Change the controller while the plant runs. Raises ValueError for an unknown backend, RuntimeError if OpenPLC is asked for but not reachable."""
+    global _thread
+    if backend not in ("builtin", "openplc"):
+        raise ValueError("backend must be 'builtin' or 'openplc'")
+    if backend == "openplc":
+        ok, why = reachable()
+        if not ok:
+            raise RuntimeError(f"OpenPLC is not reachable at {settings.OPENPLC_HOST}:{settings.OPENPLC_PORT} ({why}). Start it with scripts/openplc_testbed.sh up")
+    if settings.PLC_BACKEND == backend and (backend == "builtin" or (_thread and _thread.is_alive())):
+        return status()
+    stop()
+    if _thread and _thread.is_alive():
+        _thread.join(timeout=2.0)
+    _thread = None
+    from .sim import plant
+    plant.external_control = False                   # the Python controller takes over (or the bridge sets it again below)
+    settings.PLC_BACKEND = backend
+    STATE.update(backend=backend, connected=False, cycles=0, last_error=None)
+    if backend == "openplc":
+        start()
+    return status()
+

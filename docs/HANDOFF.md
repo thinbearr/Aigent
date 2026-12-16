@@ -81,3 +81,32 @@ If you fix them: make it a **new version**, keep the old results, report before/
   Never chain several runs in background loops: killed runs restarted the next loop iteration and jammed the rate limit.
 * Candidate datasets checked so far: KIT "S7 Data Modification Attacks" (Zenodo 15373938, CC BY 4.0, 202 MB, PLC syslog with old/new values; needs
   pyarrow) is the next best fit. Not downloaded.
+
+
+## Update 2026-12-16 (read this first)
+
+Added since the notes above were written: engine v3 and set H3; Triage, Sources/Replay and controller-comparison screens in the agent console; the static Digital twin
+and Results pages (served by the agent console under /twin and /results); a verified OpenPLC controller source; `scripts/compare_plc.py`; learned-weights experiment
+(negative). Full list and numbers: README "Update 2026-12-16", docs/CHANGELOG-ENGINE.md (v3), docs/OPENPLC.md. Repo map: docs/INDEX.md.
+
+Things that will bite you:
+
+* **Python 3.14:** an editable install may not import (`No module named cyberarena` with `python -m`). Use `PYTHONPATH=src`, or a 3.12/3.13 venv. `run.sh setup` does a copied
+  install, so re-run it after editing `src/` or you will run stale code.
+* **Stopping the demo:** `cyberarena demo up` leaves children (plant, agent, two `vite preview`) running if the parent is killed. Check `lsof -iTCP -sTCP:LISTEN` for ports
+  5191, 5192, 8000, 8100, 8200 before restarting, or the new servers fail with "address already in use" while the old code keeps serving.
+* **One bridge per PLC:** never run two plants against the same OpenPLC container (they overwrite each other's registers). Stop `demo up` before `compare_plc.py run --backend openplc`.
+* **Ports:** the OpenPLC container is on 127.0.0.1:1503 (Modbus) and :8081 (UI) so it does not clash with the CybICS testbed's containers (8080, 1502).
+* **Frozen files:** families*.py, connectors, evidence.py, investigate.py etc. are hash-recorded in paper/scenario_freeze.txt. Change them only as a new engine version with a new addendum.
+* **Large data kept out of git:** `external/` (KIT S7 parquet 202 MB, OpenPLC source clone 76 MB), `bundles/*/events.jsonl`, `results-hygrid/cases.json`.
+* The twin page is generated: edit `scripts/twin/template.html`, run `python scripts/export_twin_data.py`, rebuild `web-agent`.
+* Results page: `cyberarena summary` regenerates RESULTS.md and results-dashboard/index.html; copy the latter to `web-agent/public/results/index.html`.
+
+* **Data restored 2026-12-16:** `external/hygrid-ics/` (3 files) and `external/hai-21.03/test1.csv.gz` are back (user-supplied; bundle and HAI hashes match the freeze log). `bundles/hygrid-ics/events.jsonl` and `results-hygrid/cases.json` regenerated. HyGrid replays again on the Sources page; `cyberarena summary` shows it computed rather than copied.
+
+* **Hybrid / LLM key:** `OPENAI_API_KEY` is in the git-ignored `.env` (loaded by `cyberarena.envfile` at CLI start; only the agent process gets it). The key was pasted into a chat session: **rotate it** and set a spend limit on the OpenAI project. Real calls cost about 1,000 tokens each; the 440 calls used for results-hybrid/ were a small fraction of a dollar at gpt-4.1-mini rates (prices not assumed in code).
+* **Hybrid result:** it did not beat the deterministic engine (docs/HYBRID.md). H2 is burned for the hybrid; a redesign needs a fresh held-out set (write it, hash it in paper/scenario_freeze.txt, then run).
+
+* **Website (rebuilt 2026-12-16):** `web-agent/src/pages/{Demo,Logs,Proof,About}.tsx`, shared bits in `ui.tsx`, `lib.ts`, `components.tsx`. Hash routing (`#/try`, `#/logs`, `#/proof`, `#/about`). The old landing / threats / history / Red-agent screens were deleted (they are in git history); their endpoints still exist. The demo page talks only to `/agent/demo/*`, which holds the plant's developer token server-side (`DEV_TOKEN`, default `arena-dev-token`).
+* **A demo run** (`agentsvc/demo_svc.py`): reset the plant -> note the newest log id -> run the plant's own scenario -> watch 9 s -> the agent reads only logs and tickets after that id. The answer key is attached to the result after the verdict.
+* **Replay of real recordings on the See it work page:** `GET /agent/demo/recordings`, `POST /agent/demo/replay` (same job store and one-at-a-time lock as scenario runs). It plays one episode of a benchmark bundle (`bundles/*`) back as a scrolling log feed, then runs the normal engine on the whole episode and shows the verdict next to the episode's label. HyGrid needs `bundles/hygrid-ics/events.jsonl` (rebuilt from `external/hygrid-ics`); the most recently used bundle is cached in memory (HyGrid is ~50 MB of log lines).

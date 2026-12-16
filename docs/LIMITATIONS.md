@@ -14,7 +14,11 @@
 | The process-anomaly layer works on public data | **Weak**: one HAI file, all 5 attack segments found, 1-2 % point precision. HAI cannot test the Critic. |
 | Signed tickets defeat forged tickets | **Measured on the range**: recall 33 % with a forged ticket → 94 % with signatures required; a stolen issuer key defeats it. |
 | Docker | **Verified**: image built and run; the four-container compose passes the demo pre-flight. |
-| OpenPLC integration | **Untested.** See docs/OPENPLC.md. |
+| OpenPLC integration | **Control loop verified (2026-12-16)**: compiles, runs, drives the plant; same verdicts as the built-in PLC on 6 live-physics scenarios, one divergence (A16, external coil write). The benchmark sets were run only on the built-in PLC; logic-download scenarios are not covered. See docs/OPENPLC.md. |
+| Engine v3 (detector alerts) | **Fixes the CybICS ticketed-window miss.** Set H3 (written to exercise exactly this fix) 80 % -> 100 %; sets 1, H, H2 unchanged. Not a generalisation result. Detector-alert weights are hand-set; one critical alert alone now crosses the threshold, untested on a noisy real detector. |
+| Hybrid (LLM second opinion) | **Built; not shown to help.** Clean set H2: accuracy 75 % -> 71 %, false alarms 25 % -> 38 %; 99 % -> 94 % on set 1. Fixes one family (documentation ticket stretched to a PLC), breaks another (routine operator nudge) because it is not told site policy. ~1 s/alert at a 36 % call rate. Sends redacted evidence to a cloud LLM when used. See docs/HYBRID.md. |
+| Learned evidence weights | **Worse than hand-tuned** on held-out data (70 % vs 80 % accuracy, 35 % vs 15 % false alarms): too little independent data (32 scenarios x 5 near-identical seeds). |
+| Real PLC dataset (KIT S7) | **Judged a poor fit, not run through the engine**: ~10 minutes of clean data, subtle in-range value changes, no tickets; a naive jump detector gave about one false flag per second. |
 
 ## Threats to validity (put these in the paper)
 

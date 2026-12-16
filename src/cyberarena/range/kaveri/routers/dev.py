@@ -14,6 +14,7 @@ from .. import flags, scenarios, seed, settings
 from ..auth import MFA_INBOX
 from ..db import get_db
 from ..models import Case, Event
+from ..plant import plc_bridge
 from ..plant.sim import plant
 
 router = APIRouter(prefix="/dev", tags=["developer-mode"])
@@ -139,6 +140,36 @@ def dev_status(db: Session = Depends(get_db), _: bool = D):
             "event_count": db.query(Event).count(), "case_count": db.query(Case).count(),
             "process": {k: round(s[k], 2) for k in ("temperature", "pressure", "level")},
             "sis_tripped": s["sis_tripped"], "program_version": s["program_version"]}
+
+
+@router.get("/telemetry")
+def telemetry(db: Session = Depends(get_db), _: bool = D):
+    """Live process values + which controller is driving them + the newest event id (the demo uses it as a 'start here' marker)."""
+    from sqlalchemy import func
+    s = plant.snapshot()
+    return {"temperature": round(s["temperature"], 2), "pressure": round(s["pressure"], 3), "level": round(s["level"], 1),
+            "heater_out": round(s["heater_out"], 1), "temp_sp": round(s["temp_sp"], 1), "sis_tripped": bool(s["sis_tripped"]),
+            "conveyor_speed": round(s["conveyor_speed"], 2), "conveyor_sp": round(s["conveyor_sp"], 2), "motor_current": round(s["motor_current"], 1),
+            "pump_run": bool(s["pump_run"]), "pump_speed_sp": round(s["pump_speed_sp"], 0),
+            "sis_bypass": bool(s["sis_bypass"]), "bottles": s["bottles"], "rejects": s["rejects"],
+            "last_event_id": int(db.query(func.max(Event.id)).scalar() or 0), "controller": plc_bridge.status(),
+            "openplc_reachable": plc_bridge.reachable()[0], "scenario_running": scenarios.status()}
+
+
+class ControllerIn(BaseModel):
+    backend: str          # builtin | openplc
+
+
+@router.post("/controller")
+def set_controller(body: ControllerIn, _: bool = D):
+    if scenarios.status():
+        raise HTTPException(409, "A scenario is running; wait for it to finish before switching the controller.")
+    try:
+        return plc_bridge.switch(body.backend)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
 
 
 @router.post("/reset")

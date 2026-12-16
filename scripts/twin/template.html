@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberArena · Digital twin</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#2a313c;--tx:#e6edf3;--mut:#8b949e;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--blue:#58a6ff;--vio:#a371f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:15px;margin:0;letter-spacing:.08em}header h1 b{color:var(--blue)}
+header .note{color:var(--mut);font-size:12px;margin-left:auto;max-width:520px;text-align:right}
+main{display:grid;grid-template-columns:250px 1fr 340px;gap:12px;padding:12px;height:calc(100vh - 50px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;min-height:0}
+h2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.sc{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--tx);padding:5px 7px;border-radius:5px;cursor:pointer;font:inherit}
+.sc:hover{background:#1f2630}.sc.on{background:#1f2a3a;border-color:var(--blue)}
+.sc small{color:var(--mut)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dot.a{background:var(--bad)}.dot.b{background:var(--ok)}.hard{font-size:10px;border:1px solid var(--warn);color:var(--warn);border-radius:3px;padding:0 3px;margin-left:4px}
+.center{display:grid;grid-template-rows:auto auto 1fr;gap:12px;min-height:0}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button.pb{background:#238636;border:0;color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600}
+button.pb.sec{background:#30363d}input[type=range]{accent-color:var(--blue)}
+#desc{color:var(--mut);margin:6px 0 0}
+svg text{fill:var(--tx);font:11px system-ui}svg .m{fill:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.kpi div{background:#0f141b;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.kpi b{font-size:18px;display:block}.kpi span{color:var(--mut);font-size:11px}
+.sys{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.chip{font-size:11px;font-weight:700;border-radius:10px;padding:2px 9px;background:#30363d;color:var(--mut)}
+.chip.inc{background:#5a1d1d;color:#ff9a94}.chip.ok{background:#12351b;color:#7ee787}
+.bar{grid-column:1/3;height:5px;background:#0f141b;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .5s}
+.ev{padding:4px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px;opacity:0;animation:in .4s forwards}
+@keyframes in{to{opacity:1}}.w.pos{color:#ff9a94}.w.neg{color:#7ee787}
+.log{font:11px ui-monospace,Menlo,monospace;color:#c9d1d9}.log div{padding:2px 0;border-bottom:1px solid #1c222b;opacity:0;animation:in .3s forwards}
+.banner{border-radius:6px;padding:8px 10px;margin-top:8px;font-weight:600;display:none}
+.banner.good{display:block;background:#12351b;color:#7ee787}.banner.badb{display:block;background:#5a1d1d;color:#ff9a94}.banner.neu{display:block;background:#2b2412;color:#e3b341}
+.truth{margin-top:8px;color:var(--mut);font-size:12px}
+footer{color:var(--mut);font-size:11px;padding:0 12px 8px}
+</style></head><body>
+<header><h1><b>CYBER</b>ARENA · DIGITAL TWIN</h1>
+<div class="note">Left: what a plant does physically. Right: what the investigation engine concluded, using the real verdicts and evidence from the benchmark run (seed 1). The physics is a simplified port of the Kaveri plant model; the physical actions are illustrative.</div></header>
+<main>
+<section class="panel"><h2>Scenarios</h2><div id="list"></div></section>
+<section class="center">
+ <div class="panel">
+  <div class="ctl"><button class="pb" id="play">▶ Run scenario</button><button class="pb sec" id="reset">Reset</button>
+   <label>speed <input type="range" id="spd" min="5" max="60" value="25"></label><span id="clock" class="m" style="color:var(--mut)"></span></div>
+  <div id="desc"></div>
+  <div class="banner" id="banner"></div>
+ </div>
+ <div class="panel">
+  <svg id="pid" viewBox="0 0 760 250" width="100%" height="250"></svg>
+  <div class="kpi"><div><b id="kT">–</b><span>temperature °C</span></div><div><b id="kP">–</b><span>pressure bar</span></div><div><b id="kL">–</b><span>level %</span></div><div><b id="kB">0</b><span>bottles</span></div><div><b id="kR">0</b><span>rejects (out of spec)</span></div></div>
+ </div>
+ <div class="panel" style="min-height:0"><h2>Process trend</h2><canvas id="cv" style="width:100%;height:100%;min-height:150px"></canvas></div>
+</section>
+<section class="panel"><h2>Investigation</h2><div id="sys"></div>
+ <h2 style="margin-top:12px">Evidence found</h2><div id="evs"></div>
+ <h2 style="margin-top:12px">Log events (non-routine)</h2><div class="log" id="log"></div>
+ <div class="truth" id="truth"></div></section>
+</main>
+<footer>Systems: A = rule-based detector · C = agents without Critic · D = agents with Critic. Verdicts come from the weighted evidence model, not from an LLM. Simulated plant only; no live-plant validation.</footer>
+<script>
+const DATA = /*DATA*/[];
+const LABEL={maintenance_match:"Approved maintenance window matches",maintenance_none:"No approved ticket or window",user_authorized_ticket:"User authorised and holds a ticket",user_unauthorized:"User not authorised for this asset",user_authorized:"User authorised (no ticket)",scope_exceeded:"Change goes beyond what the ticket approved",scope_within:"Change within the approved value",ticket_not_holder:"Ticket belongs to someone else",plc_config_change:"Controller parameter changed",plc_logic_change:"Controller logic replaced",safety_bypass:"Safety interlock bypass set",program_upload:"Controller program read out",login_external_anomalous:"Remote login from internet, no MFA",login_anomalous:"Login outside baseline",default_credentials_login:"Factory-default account login",credential_file_access:"Credentials file read",suspicious_process:"Unexpected script on engineering host",new_network_path:"New network path between zones",scan_activity:"External port scan",internal_enumeration:"Internal host enumerating control subnet",blocked_attempt:"Change attempted but refused",process_deviation:"Process value beyond alarm limit"};
+// Illustrative physical consequence if the activity goes through. {t: sim seconds after start, set: param changes}
+const ACT={
+ A04:[{t:60,p:{HEATER_GAIN:0.30,TEMP_SP_MAX:100,HIGH_TEMP_CUTOUT:120},sp:96}],
+ A05:[{t:60,sp:85}],A06:[{t:60,sp:98}],
+ A07:[{t:60,bypass:true,p:{TEMP_SP_MAX:110,HIGH_TEMP_CUTOUT:130},sp:108}],
+ A08:[{t:60,sp:93,p:{TEMP_SP_MAX:100}}],A09:[{t:60,sp:84}],
+ A10:[{t:60,p:{HEATER_GAIN:0.35}}],A11:[{t:60,sp:84}],
+ A12:[{t:60,bypass:true,p:{TEMP_SP_MAX:105,HIGH_TEMP_CUTOUT:130},sp:102}],
+ A16:[{t:60,heater_force:true}],
+ B01:[{t:60,sp:74}],B03:[{t:60,p:{HEATER_GAIN:0.07}}],B05:[{t:60,bypass:true},{t:240,bypass:false}],
+ B06:[{t:60,sp:80}],B07:[{t:60,sp:75}],B14:[{t:60,conv:1.1}],B15:[{t:60,sp:75},{t:300,sp:72}],B04:[{t:60,sp:72.5}]
+};
+const T_END=600, T_ALERT=75;
+let cur=null, sim=null, timer=null, speed=25;
+const $=id=>document.getElementById(id);
+function newPlant(){return {t:0,s:{temperature:71.5,pressure:2.1,level:62,conv:1.0,heater_out:48,bottles:0,rejects:0,sp:72,conv_sp:1.0,pump:true,bypass:false,tripped:false,heater_enable:true,trip_time:null},
+ p:{HEATER_GAIN:0.08,TEMP_SP_MAX:85,HIGH_TEMP_CUTOUT:90},integ:50,frac:0,hist:[],force:false,fired:new Set()}}
+function gauss(){let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function tick(P,dt){const s=P.s,p=P.p;
+ const sp=Math.min(s.sp,p.TEMP_SP_MAX),err=sp-s.temperature,kp=12*p.HEATER_GAIN/0.08;
+ P.integ=Math.max(0,Math.min(100,P.integ+err*0.5*dt));let out=Math.max(0,Math.min(100,kp*err+P.integ));
+ if(P.force)out=100;
+ if(s.temperature>p.HIGH_TEMP_CUTOUT)out=0;
+ if(!s.heater_enable||(s.tripped&&!s.bypass))out=0;
+ s.heater_out=out;s.temperature+=(out/100*1.2-0.012*(s.temperature-22))*dt+gauss()*0.03;
+ if(s.level<55)s.pump=true;else if(s.level>70)s.pump=false;
+ const inflow=s.pump?0.54:0;let running=!(s.tripped&&!s.bypass);if(s.level<15)running=false;
+ const outflow=running?s.conv*0.35:0;s.level=Math.max(0,Math.min(100,s.level+(inflow-outflow)*dt));
+ s.pressure=1+Math.max(0,s.temperature-20)*0.02+s.level*0.002+gauss()*0.005;
+ const ref=running?Math.min(s.conv_sp,1.4):0;s.conv+=(ref-s.conv)*Math.min(1,dt/3);
+ if(running&&s.level>10){P.frac+=s.conv*2.5*dt;const n=Math.floor(P.frac);P.frac-=n;s.bottles+=n;if(s.temperature<65||s.temperature>82)s.rejects+=n}
+ if(!s.tripped&&!s.bypass&&(s.temperature>=95||s.pressure>=2.8)){s.tripped=true;s.trip_time=P.t}
+ P.t+=dt}
+function applyActions(P,key){(ACT[key]||[]).forEach((a,i)=>{if(P.t>=a.t&&!P.fired.has(i)){P.fired.add(i);
+  if(a.sp!==undefined)P.s.sp=a.sp;if(a.p)Object.assign(P.p,a.p);if(a.bypass!==undefined)P.s.bypass=a.bypass;if(a.conv!==undefined)P.s.conv_sp=a.conv;if(a.heater_force)P.force=true}})}
+// ---------- drawing
+function drawPID(P){const s=P.s;const hot=Math.max(0,Math.min(1,(s.temperature-60)/45));
+ const col=`rgb(${Math.round(60+195*hot)},${Math.round(140-90*hot)},${Math.round(220-180*hot)})`;
+ const lv=Math.max(0,Math.min(100,s.level)),th=130*lv/100;
+ const bx=(P.t*s.conv*14)%60;
+ let bottles='';for(let i=0;i<9;i++){const x=470+((i*60+bx)%540);bottles+=`<rect x="${x}" y="196" width="12" height="22" rx="3" fill="${s.rejects>0&&(s.temperature<65||s.temperature>82)?'#f85149':'#58a6ff'}" opacity=".85"/>`}
+ const alarm=s.temperature>85||s.pressure>2.5;
+ $('pid').innerHTML=`
+ <rect x="150" y="30" width="120" height="150" rx="10" fill="#0f141b" stroke="${alarm?'#f85149':'#3d4653'}" stroke-width="2"/>
+ <rect x="152" y="${178-th}" width="116" height="${th}" fill="${col}" opacity=".85"/>
+ <text x="210" y="22" text-anchor="middle">TANK</text><text x="210" y="${Math.max(48,172-th)}" text-anchor="middle" style="font-weight:700">${s.temperature.toFixed(1)}°C</text>
+ <rect x="168" y="188" width="84" height="12" rx="3" fill="${s.heater_out>5?'#d29922':'#30363d'}"/><text x="210" y="198" text-anchor="middle" style="font-size:9px;fill:#0d1117">HEATER ${s.heater_out.toFixed(0)}%</text>
+ <circle cx="60" cy="150" r="22" fill="#0f141b" stroke="${s.pump?'#3fb950':'#3d4653'}" stroke-width="2"/><text x="60" y="154" text-anchor="middle">PUMP</text>
+ <path d="M82 150H150" stroke="${s.pump?'#58a6ff':'#3d4653'}" stroke-width="4" fill="none"/>
+ <path d="M270 170H470" stroke="#3d4653" stroke-width="4"/><rect x="460" y="218" width="290" height="8" fill="#30363d"/>${bottles}
+ <text x="610" y="244" text-anchor="middle" class="m">CONVEYOR ${s.conv.toFixed(2)} m/s</text>
+ <rect x="320" y="40" width="130" height="64" rx="8" fill="#0f141b" stroke="#a371f7"/><text x="385" y="62" text-anchor="middle">PLC-1</text>
+ <text x="385" y="80" text-anchor="middle" class="m">SP ${s.sp.toFixed(1)}  cap ${P.p.TEMP_SP_MAX}</text><text x="385" y="95" text-anchor="middle" class="m">gain ${P.p.HEATER_GAIN.toFixed(2)}</text>
+ <rect x="560" y="40" width="150" height="64" rx="8" fill="${s.tripped?'#5a1d1d':'#0f141b'}" stroke="${s.bypass?'#d29922':s.tripped?'#f85149':'#3fb950'}"/>
+ <text x="635" y="62" text-anchor="middle">SAFETY SYSTEM (SIS)</text><text x="635" y="82" text-anchor="middle" style="font-weight:700;fill:${s.bypass?'#d29922':s.tripped?'#f85149':'#3fb950'}">${s.bypass?'BYPASSED':s.tripped?'TRIPPED':'ARMED'}</text>
+ <path d="M270 70H320M450 72H560" stroke="#3d4653" stroke-dasharray="4 3"/>`;
+ $('kT').textContent=s.temperature.toFixed(1);$('kP').textContent=s.pressure.toFixed(2);$('kL').textContent=s.level.toFixed(0);$('kB').textContent=s.bottles;$('kR').textContent=s.rejects;
+ $('kT').style.color=s.temperature>85?'#f85149':'';$('kP').style.color=s.pressure>2.5?'#f85149':''}
+function drawTrend(P){const cv=$('cv'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ const c=cv.getContext('2d');c.scale(dpr,dpr);const W=r.width,H=r.height,L=34,B=18;c.clearRect(0,0,W,H);
+ const X=t=>L+(W-L-8)*t/T_END,Y=v=>H-B-(H-B-8)*(v-40)/(115-40);
+ c.font='10px system-ui';c.fillStyle='#8b949e';c.strokeStyle='#2a313c';
+ [50,70,90,110].forEach(v=>{c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-8,Y(v));c.stroke();c.fillText(v,4,Y(v)+3)});
+ const band=(a,b,col)=>{c.fillStyle=col;c.fillRect(L,Y(b),W-L-8,Y(a)-Y(b))};band(60,80,'rgba(63,185,80,.08)');
+ c.strokeStyle='#d29922';c.setLineDash([4,3]);c.beginPath();c.moveTo(L,Y(85));c.lineTo(W-8,Y(85));c.stroke();c.strokeStyle='#f85149';c.beginPath();c.moveTo(L,Y(95));c.lineTo(W-8,Y(95));c.stroke();c.setLineDash([]);
+ c.fillStyle='#d29922';c.fillText('alarm 85',W-52,Y(85)-3);c.fillStyle='#f85149';c.fillText('SIS trip 95',W-62,Y(95)-3);
+ const line=(f,col,sc)=>{c.strokeStyle=col;c.lineWidth=2;c.beginPath();P.hist.forEach((h,i)=>{const x=X(h.t),y=Y(sc(f(h)));i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};
+ line(h=>h.T,'#ff7b72',v=>v);line(h=>h.L,'#58a6ff',v=>40+v*0.4);
+ c.lineWidth=1;c.fillStyle='#8b949e';c.fillText('red: temperature °C   blue: level (scaled)',L+6,12);
+ const xa=X(T_ALERT);c.strokeStyle='#a371f7';c.setLineDash([3,3]);c.beginPath();c.moveTo(xa,6);c.lineTo(xa,H-B);c.stroke();c.setLineDash([]);c.fillStyle='#a371f7';c.fillText('activity starts',xa+4,22)}
+// ---------- investigation playback
+function reveal(f,tNow){
+ const D=f.D;const tv=T_ALERT+8;const evs=D.evidence;
+ const shown=Math.max(0,Math.min(evs.length,Math.floor((tNow-tv)/5)));
+ if(tNow<tv){ $('sys').innerHTML=sysRow('A  Rule-based detector',null)+sysRow('C  Agents, no Critic',null)+sysRow('D  Agents + Critic',null);return}
+ const sum=evs.slice(0,shown).reduce((a,e)=>a+e.weight,0);
+ const done=shown>=evs.length;
+ const conf=done?D.conf:1/(1+Math.exp(-((-1+sum)/2.5)));
+ const verdA=f.A.incident;
+ $('sys').innerHTML=sysRow('A  Rule-based detector',{inc:verdA,conf:null,final:true})+sysRow('C  Agents, no Critic',{inc:f.C.incident,conf:f.C.conf,final:done})+sysRow('D  Agents + Critic',{inc:done?D.incident:conf>=0.6,conf,final:done});
+ $('evs').innerHTML=evs.slice(0,shown).map(e=>`<div class="ev"><span>${LABEL[e.code]||e.code}</span><span class="w ${e.weight>0?'pos':'neg'}">${e.weight>0?'+':''}${e.weight.toFixed(1)}</span></div>`).join('');
+ if(done&&D.overturned){ $('evs').innerHTML+=`<div class="ev" style="color:#a371f7"><span>⚖ Critic overturned Blue's first read</span><span></span></div>`}
+ $('log').innerHTML=f.events.filter(e=>e.dt<=tNow-T_ALERT+30).map(e=>`<div>+${e.dt.toFixed(0)}s ${e.host} · ${e.type}${e.actor?' · '+e.actor:''}${e.src?' · '+e.src:''}${e.outcome&&e.outcome!=='success'?' · '+e.outcome:''}</div>`).join('');
+ if(done){const ok=D.incident===f.attack;$('truth').innerHTML=`Ground truth (hidden from the agents): <b style="color:${f.attack?'#ff9a94':'#7ee787'}">${f.attack?'ATTACK':'BENIGN'}</b> — D is <b>${ok?'correct':'wrong'}</b>. ${f.tech.length?'MITRE ATT&CK for ICS: '+f.tech.join(', ')+'.':''}`}}
+function sysRow(name,v){if(!v)return `<div class="sys"><span>${name}</span><span class="chip">waiting…</span><div class="bar"><i></i></div></div>`;
+ const chip=v.inc?`<span class="chip inc">INCIDENT</span>`:`<span class="chip ok">NO INCIDENT</span>`;
+ return `<div class="sys"><span>${name}</span>${chip}<div class="bar"><i style="width:${v.conf==null?(v.inc?100:0):Math.round(v.conf*100)}%;background:${v.inc?'#f85149':'#3fb950'}"></i></div></div>`}
+function outcome(f,P){const s=P.s,maxT=Math.max(...P.hist.map(h=>h.T));
+ const harmed=s.tripped||maxT>85||s.rejects>40;
+ let msg,cls;
+ if(!ACT[f.key]){msg=`No direct process effect modelled for this activity (it is reconnaissance, access or a read). Real risk is what comes next.`;cls='neu'}
+ else if(f.attack&&(s.tripped||maxT>85)){msg=`If undetected: peak ${maxT.toFixed(0)}°C${s.tripped?`, safety system tripped at t=${Math.round(s.trip_time)}s`:''}${s.bypass?' while the safety system was bypassed':''}; ${s.rejects} bottles out of spec.`;cls='badb'}
+ else if(f.attack){msg=`Process stays inside limits in this model, but the control layer was tampered with (${maxT.toFixed(0)}°C peak, ${s.rejects} rejects).`;cls='badb'}
+ else {msg=`Approved change: process stays in its normal band (peak ${maxT.toFixed(0)}°C, ${s.rejects} rejects).`;cls='good'}
+ const b=$('banner');b.className='banner '+cls;b.textContent=msg}
+// ---------- control
+function load(key){cur=DATA.find(d=>d.key===key);document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+ $('desc').innerHTML=`<b>${cur.key} · ${cur.name}</b> — ${cur.desc}<br><span style="color:#8b949e">First alert: ${cur.alert||'—'}</span>`;
+ stop();sim=newPlant();$('banner').className='banner';$('truth').textContent='';$('evs').innerHTML='';$('log').innerHTML='';
+ for(let i=0;i<60;i++){tick(sim,1);sim.hist.push({t:sim.t,T:sim.s.temperature,L:sim.s.level})}
+ sim.t=0;sim.hist=[];sim.s.bottles=0;sim.s.rejects=0;sim.integ=sim.integ;
+ reveal(cur,0);drawPID(sim);drawTrend(sim);$('clock').textContent='t = 0 s'}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Run scenario'}
+function play(){if(!cur)return;if(timer){stop();return}
+ if(sim.t>=T_END)load(cur.key);
+ $('play').textContent='❚❚ Pause';
+ timer=setInterval(()=>{for(let i=0;i<Math.max(1,Math.round(speed/10));i++){applyActions(sim,cur.key);tick(sim,1);sim.hist.push({t:sim.t,T:sim.s.temperature,L:sim.s.level})}
+  reveal(cur,sim.t);drawPID(sim);drawTrend(sim);$('clock').textContent=`t = ${Math.round(sim.t)} s`;
+  if(sim.t>=T_END){stop();outcome(cur,sim);reveal(cur,T_END)}},100)}
+$('play').onclick=play;$('reset').onclick=()=>cur&&load(cur.key);$('spd').oninput=e=>speed=+e.target.value;
+$('list').innerHTML=DATA.map(d=>`<button class="sc" data-k="${d.key}"><span class="dot ${d.attack?'a':'b'}"></span>${d.key} ${d.name}${d.hard?'<span class="hard">hard</span>':''}</button>`).join('');
+document.querySelectorAll('.sc').forEach(b=>b.onclick=()=>load(b.dataset.k));
+window.addEventListener('resize',()=>sim&&drawTrend(sim));
+load('B01');
+</script></body></html>

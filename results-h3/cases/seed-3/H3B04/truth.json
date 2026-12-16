@@ -1,0 +1,23 @@
+{
+ "family": "H3B04",
+ "name": "Ticketed inventory scan, scan alert",
+ "attack": false,
+ "hard": true,
+ "description": "IT runs a scheduled inventory scan under an approved ticket; the detector reports a medium port-scan alert.",
+ "techniques": [],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

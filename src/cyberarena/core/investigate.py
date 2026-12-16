@@ -112,6 +112,8 @@ def blue_investigate(run):
     summary = run.call("Blue", "get_log_summary")
     order = PRIORITY.get(alert["kind"], GENERIC_PRIORITY)
     kinds = [k for k in order if k in summary]
+    if version.v3() and "alert" in summary and "alert" not in kinds:
+        kinds.append("alert")           # v3: a third-party detector's alerts are evidence too (v0-v2 never read them)
     run.emit("Blue", "message",
              f"Starting from the alert, I will read the {len(kinds)} log sources that contain events and score anything unusual.",
              why="Blue behaves like a single-pass analyst: it hunts for signs of an attack and does not ask whether the activity could be legitimate.")

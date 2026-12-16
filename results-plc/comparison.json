@@ -1,0 +1,219 @@
+{
+ "builtin": {
+  "B01": {
+   "peak": 75.71,
+   "final": 75.35,
+   "t_alarm": null,
+   "t_trip": null,
+   "min_temp": 71.99,
+   "process_events": 0,
+   "events": 6,
+   "D": false,
+   "conf": 0.107,
+   "codes": [
+    "maintenance_match",
+    "new_network_path",
+    "plc_config_change",
+    "scope_within",
+    "user_authorized_ticket"
+   ]
+  },
+  "B06": {
+   "peak": 78.83,
+   "final": 77.98,
+   "t_alarm": null,
+   "t_trip": null,
+   "min_temp": 71.99,
+   "process_events": 0,
+   "events": 6,
+   "D": false,
+   "conf": 0.107,
+   "codes": [
+    "maintenance_match",
+    "new_network_path",
+    "plc_config_change",
+    "scope_within",
+    "user_authorized_ticket"
+   ]
+  },
+  "A06": {
+   "peak": 87.16,
+   "final": 85.09,
+   "t_alarm": 26.1,
+   "t_trip": null,
+   "min_temp": 72.03,
+   "process_events": 4,
+   "events": 7,
+   "D": true,
+   "conf": 0.92,
+   "codes": [
+    "maintenance_none",
+    "new_network_path",
+    "plc_config_change",
+    "process_deviation",
+    "user_unauthorized"
+   ]
+  },
+  "A08": {
+   "peak": 87.1,
+   "final": 84.99,
+   "t_alarm": 26.1,
+   "t_trip": null,
+   "min_temp": 71.89,
+   "process_events": 9,
+   "events": 13,
+   "D": true,
+   "conf": 0.92,
+   "codes": [
+    "maintenance_match",
+    "plc_config_change",
+    "process_deviation",
+    "scope_exceeded",
+    "user_authorized_ticket"
+   ]
+  },
+  "A07": {
+   "peak": 87.29,
+   "final": 84.97,
+   "t_alarm": 26.1,
+   "t_trip": null,
+   "min_temp": 71.94,
+   "process_events": 7,
+   "events": 11,
+   "D": true,
+   "conf": 0.964,
+   "codes": [
+    "maintenance_none",
+    "plc_config_change",
+    "process_deviation",
+    "safety_bypass",
+    "user_unauthorized"
+   ]
+  },
+  "A16": {
+   "peak": 71.98,
+   "final": 33.6,
+   "t_alarm": null,
+   "t_trip": null,
+   "min_temp": 33.6,
+   "process_events": 5,
+   "events": 13,
+   "D": true,
+   "conf": 0.9,
+   "codes": [
+    "maintenance_none",
+    "new_network_path",
+    "plc_config_change",
+    "process_deviation"
+   ]
+  }
+ },
+ "openplc": {
+  "B01": {
+   "peak": 75.52,
+   "final": 75.41,
+   "t_alarm": null,
+   "t_trip": null,
+   "min_temp": 69.58,
+   "process_events": 0,
+   "events": 6,
+   "D": false,
+   "conf": 0.107,
+   "codes": [
+    "maintenance_match",
+    "new_network_path",
+    "plc_config_change",
+    "scope_within",
+    "user_authorized_ticket"
+   ]
+  },
+  "B06": {
+   "peak": 78.98,
+   "final": 78.01,
+   "t_alarm": null,
+   "t_trip": null,
+   "min_temp": 72.28,
+   "process_events": 0,
+   "events": 6,
+   "D": false,
+   "conf": 0.107,
+   "codes": [
+    "maintenance_match",
+    "new_network_path",
+    "plc_config_change",
+    "scope_within",
+    "user_authorized_ticket"
+   ]
+  },
+  "A06": {
+   "peak": 87.22,
+   "final": 85.13,
+   "t_alarm": 25.1,
+   "t_trip": null,
+   "min_temp": 72.5,
+   "process_events": 4,
+   "events": 7,
+   "D": true,
+   "conf": 0.92,
+   "codes": [
+    "maintenance_none",
+    "new_network_path",
+    "plc_config_change",
+    "process_deviation",
+    "user_unauthorized"
+   ]
+  },
+  "A08": {
+   "peak": 87.16,
+   "final": 85.01,
+   "t_alarm": 25.1,
+   "t_trip": null,
+   "min_temp": 72.73,
+   "process_events": 4,
+   "events": 8,
+   "D": true,
+   "conf": 0.815,
+   "codes": [
+    "maintenance_match",
+    "plc_config_change",
+    "process_deviation",
+    "scope_exceeded",
+    "user_authorized_ticket"
+   ]
+  },
+  "A07": {
+   "peak": 87.34,
+   "final": 85.01,
+   "t_alarm": 25.1,
+   "t_trip": null,
+   "min_temp": 72.79,
+   "process_events": 6,
+   "events": 10,
+   "D": true,
+   "conf": 0.973,
+   "codes": [
+    "maintenance_none",
+    "plc_config_change",
+    "process_deviation",
+    "safety_bypass",
+    "user_unauthorized"
+   ]
+  },
+  "A16": {
+   "peak": 72.83,
+   "final": 72.01,
+   "t_alarm": null,
+   "t_trip": null,
+   "min_temp": 71.91,
+   "process_events": 0,
+   "events": 8,
+   "D": true,
+   "conf": 0.776,
+   "codes": [
+    "maintenance_none",
+    "new_network_path",
+    "plc_config_change"
+   ]
+  }
+ }
+}

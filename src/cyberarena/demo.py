@@ -22,8 +22,9 @@ from pathlib import Path
 
 print = functools.partial(print, flush=True)      # output shows up immediately even when redirected
 ROOT = Path(__file__).resolve().parents[2]
-URLS = dict(plant="http://127.0.0.1:8000", dev="http://127.0.0.1:8100", agent="http://127.0.0.1:8200",
-            plant_ui="http://127.0.0.1:5191", agent_ui="http://127.0.0.1:5192")
+# Everything is addressed as localhost. The servers themselves bind the IPv4 loopback (127.0.0.1) only: not reachable from other machines.
+URLS = dict(plant="http://localhost:8000", dev="http://localhost:8100", agent="http://localhost:8200",
+            plant_ui="http://localhost:5191", agent_ui="http://localhost:5192")
 DEV_TOKEN = os.getenv("DEV_TOKEN", "arena-dev-token")
 
 
@@ -52,11 +53,28 @@ def up(a):
     npm = shutil.which("npm") or shutil.which("npm.cmd")
     exe = [sys.executable, "-m", "cyberarena.cli"]
     env = dict(os.environ, PLANT_URL=URLS["plant"], CYBERARENA_RANGE_DB=str(ROOT / "demo-range.db"))
+    port = int(getattr(a, "openplc_port", 1503))
+    env.update(OPENPLC_HOST="127.0.0.1", OPENPLC_PORT=str(port))          # always set, so the UI can switch controllers while running
+    want = getattr(a, "plc", "auto")
+    if want == "auto":
+        import socket
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=0.6).close()
+            want = "openplc"
+        except OSError:
+            want = "builtin"
+    if want == "openplc":
+        env.update(PLC_BACKEND="openplc")
+        print(f"  controller: REAL OpenPLC runtime at 127.0.0.1:{port} (the bridge plays the field I/O)")
+    else:
+        print("  controller: built-in Python PLC (start OpenPLC with scripts/openplc_testbed.sh up, then switch in the UI)")
     procs = []
 
     def spawn(name, cmd, cwd=ROOT):
         print(f"  starting {name}: {' '.join(cmd)}")
-        p = subprocess.Popen(cmd, cwd=cwd, env=env, creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+        # least privilege: only the agent service gets the LLM key; the plant and the consoles never see it
+        penv = env if name.startswith("agent (") else {k: v for k, v in env.items() if k != "OPENAI_API_KEY"}
+        p = subprocess.Popen(cmd, cwd=cwd, env=penv, creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
         procs.append((name, p))
 
     print("CyberArena demo")

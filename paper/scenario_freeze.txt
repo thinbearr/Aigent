@@ -134,3 +134,64 @@ are declared synthetic in the bundle. Result: A 92/100/20, C 67/57/20, D 67/43/0
 T01, agents under-weight lone scan alerts) was written AFTER seeing these 12 outcomes; n is tiny.
 bundle events sha256 (LF): 9f82897aaa82bc37576a24287f835478cd9fd2592a9019df3d180fa413712667  bundles/cybics/events.jsonl
 episodes sha256 (LF): 905c571536f6c82c2053b19c1778eaac2a6897bb7cda2b37ea2a8dcaa19759a8  bundles/cybics/episodes.json
+
+ADDENDUM 10 - 2026-12-16T16:10:56+0530
+Set H3 (8 families x 5 seeds = 40 cases: 4 attack, 4 benign, all with third-party detector alerts) written and its cases generated; NO system has been run on
+it yet. Motivation: while examining the CybICS miss (T01, attack inside a ticketed window) it was found that Blue never reads events of kind 'alert'
+(they are absent from the source priority lists in core/investigate.py), so a detector's critical flood alert was not evidence and the change ticket
+cancelled the writes. Engine v3 will fix only that (Blue also reads detector alerts). Sets 1, H and H2 contain no detector alerts, so v3 must leave
+them unchanged; H3 is the test of the fix. H3 was written by the project's authors after diagnosing the defect, to exercise it: it is NOT blind and
+NOT a general test. The CybICS T01 result for v3 is post hoc (the defect was found from it). Planned order: run v2 on H3 (before), implement v3, run v3
+on H3 (after), re-run v2 and v3 on set H2 and the CybICS bundle.
+Hashes (LF-normalised):
+70717f4b4eafdc82ffd402a1a0f8edc5f42222ffc5a70f0c5241cc0fae605fc6  src/cyberarena/range/families_h3.py
+
+ADDENDUM 11 - 2026-12-16T16:11:59+0530
+Engine v3 implemented (one change: Blue also reads 'alert' events) and run. Order was as planned in addendum 10: v2 on H3 first (D 80/60/0 acc/recall/FPR %),
+then v3 on H3 (D 100/100/0). v2 and v3 give identical verdicts on all 360 cases of sets 1, H, H2. On the CybICS bundle (post hoc) D recall 3/7 -> 7/7,
+0/5 false alarms before and after. H3 was written by the authors after the defect was diagnosed, so the H3 result shows the fix works but is not evidence
+of generalisation. No H3 scenario or weight was changed after the first run.
+
+ADDENDUM 12 - 2026-12-16T17:42:38+0530
+Housekeeping, no benchmark number changed. src/cyberarena/bench/summary.py edited: (1) two RUNS rows for set H3 under v2 and v3, labelled 'targeted'; (2) external-bundle
+sections now show the engine version; (3) a bundle whose cases.json is absent (git-ignored bulk data, e.g. results-hygrid) reuses its published tables.md instead of crashing
+(this crash was found on a fresh checkout). results-cybics-v3/ added: the CybICS bundle re-run with engine v3 (post hoc; the defect was found from this bundle).
+RESULTS.md and results-dashboard/index.html regenerated; the only differences are the added rows/sections. README, CLAUDE.md, docs/HANDOFF.md, LIMITATIONS.md, BENCHMARK.md
+updated to the current state; docs/INDEX.md added.
+Hashes (LF-normalised):
+43f0784605a0b82e65c5994e9eb4373f8a833ba0255ee32a675aca9686c386cc  src/cyberarena/bench/summary.py
+
+ADDENDUM 13 - 2026-12-16T18:07:57+0530
+HyGrid-ICS raw files (zeek_modbus.log, zeek_conn.log, attack_labels.csv) and HAI 21.03 test1.csv.gz re-supplied by the user from their own download (not fetched by the assistant).
+Verification: HAI file size 6,149,549 and sha256 prefix 532de41bed372206 equal the values recorded in results/hai.md. Rebuilding the HyGrid bundle with the committed connector
+reproduced events.jsonl (ea75a299...), episodes.json (abb2bb61...) and bundle.yaml (6c420ec7...) byte for byte against addenda 7-8. bundles/hygrid-ics/events.jsonl restored
+(git-ignored). Re-running engine v2 reproduces results-hygrid/tables.md exactly (A = C = D: 93 % accuracy, 90 % recall, 0 % false alarms, n = 43); results-hygrid/cases.json restored
+from that re-run (git-ignored). Engine v3 on the same bundle (results-hygrid-v3/): identical per-episode verdicts for A, C and D (no detector alerts in this data).
+
+ADDENDUM 14 - 2026-12-16T18:21:06+0530
+Hybrid engine (LangGraph + OpenAI gpt-4.1-mini, src/cyberarena/hybrid/) built and tested with a fake LLM. Primary analysis PRE-REGISTERED here, BEFORE any result on sets H, H2 or H3 was
+seen: policy H1 (escalate when engine confidence is in [0.40, 0.70], or a lone detector alert, or a ticket covers the change but states no checkable value), the system prompt and
+guardrails exactly as in the hashed files below, LLM weight low/medium/high = 0.5/1.0/1.5, no tuning afterwards. All other policies printed by scripts/hybrid_analyze.py are EXPLORATORY and
+post hoc.
+What was seen before this freeze: (a) two live smoke-test calls on H3 cases (H3B03, H3A03) before the prompt's domain-guidance sentence was added; (b) the complete set 1 result with the final
+prompt: D (deterministic) 99 % acc / 99 % recall / 0 % false alarms, because the engine was developed on set 1 (post hoc, saturated); LLM verdict alone 93 / 100 / 14; hybrid with the LLM on
+every case 94 / 100 / 11; hybrid under H1 94 / 100 / 11 with the LLM called on 43 % of cases. Set 1 therefore cannot be used to tune the hybrid and was not. LLM answers for set 1:
+results-hybrid/set1.json (160 real calls, 172,593 tokens in, 20,070 out). No ground truth is ever sent to the LLM; payloads are redacted structured evidence.
+Hashes (LF-normalised):
+f82f182a18153fa37d444590147aa9c7db52e3bf38bad772b198b3963b385fd1  src/cyberarena/hybrid/adjudicator.py
+8933bf88ab79ad5b8c4de551e71e053a25329a6e81c4b3ef26bfc74975a453ea  src/cyberarena/hybrid/policy.py
+86577e7aa8b0f8a632fa71aa0decc0cf2d53a7cb94cf3cd83f8fd88d03bc854a  src/cyberarena/hybrid/config.py
+85459894aa044da8ad8d3832701d6f2f5b777fc791ff4bab18cd4abddba344e5  src/cyberarena/hybrid/graph.py
+9a1c755a0ab4ac95c5c474e13fc94fbee010b8e1c84689033e9c02ddf38aa211  src/cyberarena/hybrid/redact.py
+2f7c02591f69cd7355518094d5f75f0e92d848b38c3ea77c8d211e0762cc3315  scripts/hybrid_collect.py
+fd75ad8c48719d8fb02f1d5e88fef1b92b560045b28c2d9e7bc5bb126bc25615  scripts/hybrid_analyze.py
+
+ADDENDUM 15 - 2026-12-16T18:24:11+0530
+Hybrid results, collected AFTER addendum 14 with no change to any hashed file (240 further real calls on H, H2, H3; no errors; ~273k tokens in, ~30k out in total with set 1).
+Primary policy H1 vs the deterministic engine D (accuracy / recall / false alarms %): set 1 (post hoc) D 99/99/0, H1 94/100/11; set H (post hoc for v3) D 100/100/0, H1 100/100/0;
+set H2 (the only clean test) D 75/75/25, H1 71/80/38 with the LLM called on 51 % of cases; set H3 (targeted) D 100/100/0, H1 88/100/25. Conclusion: the hybrid as specified does NOT
+improve accuracy over the deterministic engine on any set, and raises false alarms. It cost about 1.0 s/alert on average (vs ~0.01 s) at a 36 % call rate over H+H2.
+Diagnosis on H2 (descriptive only, not used for tuning): the LLM fixes H2A04 (a ticket for documentation work stretched to a PLC change; engine 0/5, LLM 5/5) and breaks H2B03 (a routine
+operator setpoint nudge that needs no ticket under site policy; engine 5/5, LLM 0/5) because it is not told the site's policy; both fail H2A05, H2B05, H2B08 (known engine defects).
+Because H2 has now been seen for the hybrid, any redesigned hybrid (e.g. site policy in the prompt, another model) needs a NEW held-out set before any claim. LLM answers: results-hybrid/;
+analysis: results-hybrid/analysis.md.

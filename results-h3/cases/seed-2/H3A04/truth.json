@@ -1,0 +1,26 @@
+{
+ "family": "H3A04",
+ "name": "Scan then detector-only write alert",
+ "attack": true,
+ "hard": false,
+ "description": "An unauthorised host scans the controller and the detector raises scan and write alerts; no change ticket exists.",
+ "techniques": [
+  "T0846",
+  "T0836"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10
+}

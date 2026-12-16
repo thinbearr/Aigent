@@ -1,0 +1,26 @@
+{
+ "family": "H3A01",
+ "name": "Write flood inside the ticketed window",
+ "attack": true,
+ "hard": true,
+ "description": "The engineer holds a valid ticket for a setpoint trim; a burst of repeated writes follows and the detector raises flood and unauthorised-write alerts. The ticket covers one change, not a flood.",
+ "techniques": [
+  "T0836",
+  "T0814"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 17
+}

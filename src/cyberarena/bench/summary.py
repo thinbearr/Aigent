@@ -25,6 +25,9 @@ RUNS = [
     ("set H2 (16 families)", "H2", "v0", "results-h2/v0", "held-out"),
     ("set H2 (16 families)", "H2", "v1", "results-h2/v1", "held-out"),
     ("set H2 (16 families)", "H2", "v2", "results-h2/v2", "held-out"),
+    # set H3 (detector alerts) was written AFTER the defect behind v3 was diagnosed, to exercise it: not a clean generalisation test
+    ("set H3 (8 families, detector alerts)", "H3", "v2", "results-h3/v2", "targeted"),
+    ("set H3 (8 families, detector alerts)", "H3", "v3", "results-h3/v3", "targeted"),
 ]
 CLEAN = [("H", "v1", "results-h/v1"), ("H2", "v2", "results-h2/v2")]      # each set paired with the newest engine it was frozen against
 
@@ -182,7 +185,18 @@ def external_table(root: Path) -> str:
         if by.exists():                                  # the bundle's own, current description
             import yaml
             meta = yaml.safe_load(by.read_text(encoding="utf8")) or meta
-        L += [f"### {meta.get('name', d.name)}", "", f"Source: {meta.get('source', '?')}. Licence: {meta.get('licence', '?').rstrip('.')}.", "",
+        head = [f"### {meta.get('name', d.name)} (engine {info.get('engine', '?')})", "",
+                f"Source: {meta.get('source', '?')}. Licence: {meta.get('licence', '?').rstrip('.')}.", ""]
+        tail = ["Limits declared in the bundle:"] + [f"* {x}" for x in meta.get("limits", [])] + [""]
+        if meta.get("method"):
+            tail += [f"Method: {meta['method']}.", ""]
+        if rows is None:                  # cases.json is git-ignored bulk data: reuse the published table rather than crash or drop the result
+            t = d / "tables.md"
+            main = t.read_text(encoding="utf8").split("## Main table (all cases)", 1)[-1].split("\n## ", 1)[0].strip() if t.exists() else ""
+            if main:
+                L += head + [f"cases.json is not present on this machine; the table below is copied from {d.name}/tables.md.", "", main, ""] + tail
+            continue
+        L += head + [
               "| System | episodes | Accuracy (95% CI) | Recall | False-alarm rate |", "|---|---|---|---|---|"]
         for k in ("A", "C", "D"):
             m = _m(rows, k)
@@ -192,9 +206,7 @@ def external_table(root: Path) -> str:
         empty_a = [r["name"] for r in rows if r["attack"] and r["events"] == 0]
         L += ["", f"Benign windows with no evidence at all: {empty_b} of {sum(1 for r in rows if not r['attack'])}. "
                   f"Attack windows with no evidence: {len(empty_a)} ({', '.join(empty_a) or 'none'}).", ""]
-        L += ["Limits declared in the bundle:"] + [f"* {x}" for x in meta.get("limits", [])] + [""]
-        if meta.get("method"):
-            L += [f"Method: {meta['method']}.", ""]
+        L += tail
     return "\n".join(L) if L else "None benchmarked yet."
 
 

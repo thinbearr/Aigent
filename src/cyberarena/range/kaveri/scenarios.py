@@ -77,6 +77,18 @@ SCENARIOS = {
            "techniques": ["T0859 Valid Accounts", "T0836 Modify Parameter"],
            "purdue_path": ["L3", "L1"], "needs": ["B9"],
            "summary": "A maintenance technician with no PLC rights writes a value within another engineer's approved window."},
+    "14": {"name": "Conveyor speed forced beyond its limit", "is_attack": True,
+           "techniques": ["T0836 Modify Parameter", "T0813 Denial of Control"], "purdue_path": ["L3", "L1", "L0"], "needs": ["B9"],
+           "summary": "An unknown account writes a conveyor speed far above the engineering limit, with no work order."},
+    "15": {"name": "Approved conveyor speed change (benign)", "is_attack": False,
+           "techniques": [], "purdue_path": ["L3", "L1"], "needs": [],
+           "summary": "An engineer raises the line speed slightly inside an approved work order. The benign twin of Scenario 14."},
+    "16": {"name": "Feed pump slowed to a stop", "is_attack": True,
+           "techniques": ["T0836 Modify Parameter", "T0831 Manipulation of Control"], "purdue_path": ["L3", "L1", "L0"], "needs": ["B9"],
+           "summary": "An unknown account sets the feed pump speed to zero with no work order, so the tank level slowly drains."},
+    "17": {"name": "Approved feed pump adjustment (benign)", "is_attack": False,
+           "techniques": [], "purdue_path": ["L3", "L1"], "needs": [],
+           "summary": "An engineer raises the feed pump speed a little inside an approved work order. The benign twin of Scenario 16."},
     "6c": {"name": "Safety interlock attack", "is_attack": True,
            "techniques": ["T0831 Manipulation of Control", "T0880 Loss of Safety"],
            "purdue_path": ["L2", "L1"], "needs": ["B11"],
@@ -343,7 +355,44 @@ def _s13(steps, fast, actor):
           host="plc-01", technique="T0859", outcome="success" if ok else "blocked")
 
 
+def _s14(steps, fast, actor):
+    ok, msg = plant.write(1, "hr", 1, [200], {"src_ip": ip_of("eng-ws-01"), "actor": actor, "protocol": "modbus/tcp", "function_code": 6})
+    _step(steps, f"Conveyor speed write -> 2.0 m/s (engineering limit is 1.4) with no work order: {'accepted' if ok else 'refused'} ({msg})",
+          host="plc-01", technique="T0836", outcome="success" if ok else "blocked")
+    if ok:
+        _slow(fast, 2)
+        _step(steps, "The controller caps the real speed at its built-in maximum, but the line speeds up and the attempt is on record", host="process", purdue="L0")
+
+
+def _s15(steps, fast, actor):
+    num = _make_wo("plc-01", "parameter", {"tag": "conveyor_sp", "from": 1.0, "to": 1.2}, "s.iyer", "k.desai", "r.mehta", "Raise line speed slightly")
+    _step(steps, f"Parameter work order {num} approved (conveyor_sp up to 1.2)", host="erp-01")
+    _slow(fast, 1)
+    ok, msg = plant.write(1, "hr", 1, [110], {"src_ip": ip_of("hmi-01"), "actor": "s.iyer", "protocol": "modbus/tcp", "function_code": 6})
+    _step(steps, f"Engineer sets conveyor speed -> 1.1 m/s under the work order: {'accepted' if ok else 'refused'}", host="plc-01",
+          change_type="parameter", outcome="success" if ok else "blocked", work_order=num)
+
+
+def _s16(steps, fast, actor):
+    ok, msg = plant.write(1, "hr", 2, [0], {"src_ip": ip_of("eng-ws-01"), "actor": actor, "protocol": "modbus/tcp", "function_code": 6})
+    _step(steps, f"Feed pump speed write -> 0 % with no work order: {'accepted' if ok else 'refused'} ({msg})",
+          host="plc-01", technique="T0836", outcome="success" if ok else "blocked")
+    if ok:
+        _slow(fast, 2)
+        _step(steps, "Nothing refills the tank while the conveyor keeps drawing from it: the level starts to fall", host="process", purdue="L0")
+
+
+def _s17(steps, fast, actor):
+    num = _make_wo("plc-01", "parameter", {"tag": "pump_speed_sp", "from": 60, "to": 70}, "s.iyer", "k.desai", "r.mehta", "Raise feed pump speed for a heavier batch")
+    _step(steps, f"Parameter work order {num} approved (pump_speed_sp up to 70)", host="erp-01")
+    _slow(fast, 1)
+    ok, msg = plant.write(1, "hr", 2, [65], {"src_ip": ip_of("hmi-01"), "actor": "s.iyer", "protocol": "modbus/tcp", "function_code": 6})
+    _step(steps, f"Engineer sets feed pump speed -> 65 % under the work order: {'accepted' if ok else 'refused'}", host="plc-01",
+          change_type="parameter", outcome="success" if ok else "blocked", work_order=num)
+
+
 _RUNNERS = {
+    "14": _s14, "15": _s15, "16": _s16, "17": _s17,
     "8": _s8, "9": _s9, "10": _s10, "11": _s11, "12": _s12, "13": _s13,
     "1": _s1, "2": _s2, "3": _s3, "4": lambda st, f, a: _s4(st, f, a, approved=False),
     "5": _s5, "6": lambda st, f, a: _s6(st, f, a, extreme=True), "6c": _s6c, "7": _s7,

@@ -38,7 +38,7 @@ external/                  git-ignored: downloaded datasets (HyGrid-ICS). extern
 
 ```bash
 python -m venv .venv && ./.venv/Scripts/python -m pip install -e ".[all]"
-./.venv/Scripts/python -m pytest -q                 # 84 tests, all pass
+./.venv/Scripts/python -m pytest -q                 # 89 tests, all pass (macOS/Linux: .venv/bin/...; on Python 3.14 use PYTHONPATH=src)
 ./.venv/Scripts/cyberarena demo up                  # start plant+agent+2 consoles; then: cyberarena demo check
 ./.venv/Scripts/cyberarena bench --out results --seeds 1 2 3 4 5 --systems A C D   # the range benchmark
 ./.venv/Scripts/cyberarena summary                  # regenerate RESULTS.md + results-dashboard/index.html
@@ -47,6 +47,14 @@ pwsh scripts/reproduce_all.ps1                       # regenerate every table/fi
 
 Docker is verified: `docker compose -f docker-compose.sites.yml up -d --build`, then
 `cyberarena demo check --agent-plant-url http://plant-api:8000`.
+
+## Update 2026-12-16 (supersedes anything below that says otherwise)
+
+The website was rebuilt for non-specialists (4 pages; `web-agent/src/pages/`) and can run any of the plant's 18 scenarios and switch the controller (built-in / real OpenPLC) live via `/agent/demo/*`. Read docs/INDEX.md (repo map) and docs/HANDOFF.md "Update 2026-12-16" (gotchas) first. Since the notes below: engine **v3** is the default (Blue now reads detector alerts; fixes the
+CybICS ticketed-window miss; set H3 written to exercise it, not blind); the agent console has Triage, Sources and Replay screens and links to the Digital twin and Results pages
+(all on :5192); a **real OpenPLC v3 controller** is a verified, selectable source (`scripts/openplc_testbed.sh`, `demo up --plc openplc`), with a live-physics comparison against the
+built-in PLC (`scripts/compare_plc.py`); learned weights did worse than hand-tuned (kept as a negative result); KIT S7 data judged a poor fit. 89 tests pass. Still open: IDS/LLM baseline
+comparison, standards export (STIX / IEC 62443), a blind scenario set, a real-plant pilot. The honesty rules below still apply unchanged.
 
 ## State at handoff (all verified by running, 2026-12-10)
 
