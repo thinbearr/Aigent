@@ -85,6 +85,14 @@ def up(a):
     print("CyberArena demo")
     spawn("plant (simulated range)", exe + ["range", "serve"])
     spawn("agent (investigation service)", exe + ["agent", "serve"])
+    try:                                                  # keep the website's results page current: rebuild it from the run folders on every start
+        from .bench import summary
+        summary.write(ROOT)
+        print("  results page refreshed from the run folders.")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "export_twin_data.py")], check=True, capture_output=True, timeout=120, env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
+        print("  digital twin refreshed with the current engine.")
+    except Exception as exc:
+        print(f"  (results page / digital twin not refreshed: {type(exc).__name__}: {exc})")
     if npm and not a.no_ui:
         for ui in ("web-plant", "web-agent"):
             if not (ROOT / ui / "dist" / "index.html").exists():

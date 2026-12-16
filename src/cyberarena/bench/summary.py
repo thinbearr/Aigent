@@ -210,6 +210,15 @@ def external_table(root: Path) -> str:
     return "\n".join(L) if L else "None benchmarked yet."
 
 
+def _section(root: Path, rel: str, drop: int = 2) -> str:
+    """Body of a generated report (its first `drop` lines, the title, are skipped), with its headings demoted one level."""
+    p = root / rel
+    if not p.exists():
+        return f"Not generated yet ({rel})."
+    lines = p.read_text(encoding="utf8").split("\n")[drop:]
+    return "\n".join(("#" + l if l.startswith("## ") else l) for l in lines)
+
+
 def write(root: Path):
     root = Path(root)
     main = main_table(root)
@@ -229,7 +238,9 @@ def write(root: Path):
           "HyGrid-ICS has no tickets (Critic not exercised). The CybICS run adds SYNTHETIC tickets for its maintenance windows, so the "
           "Critic is exercised there: it correctly clears the authorised maintenance change that A and C false-alarm on (M01), and it is "
           "fooled by the attack hidden inside a ticketed window (T01) — the honest ticket-abuse failure. n is tiny (12 windows).", "",
-          external_table(root), ""]
+          external_table(root), "",
+          "## 7. After merging the critic-v6 branch: every engine on every set", "", _section(root, "results-merge/comparison.md"), "",
+          "## 8. Dual mode (LangGraph, AI helper off and on) against real-world style baselines", "", _section(root, "results-dual/report.md"), ""]
     (root / "RESULTS.md").write_text("\n".join(md), encoding="utf8")
     _dashboard(root, "\n".join(md))
     return root / "RESULTS.md"
@@ -252,6 +263,8 @@ def _md_to_html(md: str) -> str:
         flush()
         if line.startswith("# "):
             out.append(f"<h1>{html.escape(line[2:])}</h1>")
+        elif line.startswith("### "):
+            out.append(f"<h3>{html.escape(line[4:])}</h3>")
         elif line.startswith("## "):
             out.append(f"<h2>{html.escape(line[3:])}</h2>")
         elif line.strip():
@@ -276,7 +289,7 @@ def _dashboard(root: Path, md: str):
 @media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{--bg:#16181b;--fg:#e8e6e1;--mut:#a3a8b0;--line:#2c3036;--acc:#4fc79c}}}}
 body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}}
 main{{max-width:1080px;margin:0 auto;padding:24px 16px 64px}}
-h1{{font-size:28px;margin:8px 0 4px}} h2{{font-size:19px;margin:36px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}}
+h1{{font-size:28px;margin:8px 0 4px}} h3{{font-size:16px;margin:22px 0 6px}} h2{{font-size:19px;margin:36px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}}
 p{{color:var(--mut);margin:6px 0}} .tw{{overflow-x:auto;margin:10px 0}}
 table{{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}}
 th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}} th{{color:var(--mut);font-weight:600}}
@@ -292,3 +305,7 @@ figcaption{{font-size:12.5px;color:#5c6370;margin-top:6px}}
     d = root / "results-dashboard"
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(page, encoding="utf8")
+    for site_dir in (root / "web-agent" / "public" / "results", root / "web-agent" / "dist" / "results"):      # the copies the website serves
+        if site_dir.parent.exists():
+            site_dir.mkdir(exist_ok=True)
+            (site_dir / "index.html").write_text(page, encoding="utf8")
