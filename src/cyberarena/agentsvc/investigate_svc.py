@@ -83,8 +83,8 @@ def investigate(since_id: int = 0, critic: bool = True, read_tickets: bool = Fal
         alerts = []
         trail = audit_trail()
         for i, w in enumerate(windows, 1):
-            run = engine.investigate_case(site, tickets, w["events"], critic=critic,
-                                          alert=w["alert"], run_id=f"L{i:02d}", trail=trail)
+            from cyberarena.hybrid import investigate_run
+            run = investigate_run(site, tickets, w["events"], critic=critic, alert=w["alert"], run_id=f"L{i:02d}", trail=trail)
             r = run.report
             alerts.append(dict(
                 alert=w["alert"]["text"], asset=w["alert"]["asset"], t=w["alert"]["t"],

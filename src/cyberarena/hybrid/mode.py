@@ -19,6 +19,11 @@ def set(mode: str) -> str:
     return get()
 
 
+def graph_mode() -> str:
+    """What the LangGraph run is told: 'hybrid' (AI nodes may run) or 'deterministic' (same graph, AI nodes skipped)."""
+    return "hybrid" if get() == "hybrid" else "deterministic"
+
+
 def describe() -> dict:
     from .config import HybridConfig
     cfg = HybridConfig.from_env()

@@ -54,6 +54,30 @@ def run_case(site, tickets, window: dict, *, index: int = 1, mode: str = "hybrid
     return result
 
 
+def investigate_run(site, tickets, events: list[dict], *, alert: dict | None = None, critic: bool = True, run_id: str = "R01", trail=None,
+                    mode: str | None = None, cfg: HybridConfig | None = None, budget: dict | None = None):
+    """The ONE way every investigation runs: through the LangGraph graph, in either mode. Returns the finished investigate.Run (the same object the
+    plain engine returns), so callers that read run.report keep working. mode None = follow the dual-mode switch (hybrid | off).
+    With mode 'deterministic' the same graph runs with its AI nodes skipped; the verdict equals core.engine.investigate_case (tested)."""
+    from ..core import engine
+    from ..integrity import tickets as ticket_sigs
+    from . import mode as modemod
+    cfg = cfg or HybridConfig.from_env()
+    mode = mode or modemod.graph_mode()
+    ticket_sigs.enforce(site, tickets)
+    alert = alert or engine.build_alert(events)
+    key = uuid.uuid4().hex
+    run = investigate.Run(run_id, events, alert, site, tickets, critic=critic, delay=0, trail=trail)
+    graphmod.register(key, run=run, window=dict(alert=alert, events=events, hits=1), cfg=cfg, index=1, budget=budget if budget is not None else {"calls": 0})
+    try:
+        get_graph().invoke({"key": key, "mode": mode, "review": False, "trace": []}, config={"configurable": {"thread_id": key}})
+    finally:
+        with graphmod._REG_LOCK:
+            graphmod.REGISTRY.pop(key, None)
+    run.graph_mode = mode
+    return run
+
+
 def resume(thread_id: str, decision: str, note: str = "") -> dict:
     """Resume a case paused for human review. decision: approve | reopen."""
     if decision not in ("approve", "reopen"):

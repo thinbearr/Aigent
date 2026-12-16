@@ -318,7 +318,8 @@ def _work_replay(job: dict):
         stage("investigate", "The agent is reading the recorded logs")
         if events:
             alert = engine.build_alert(events)
-            run = engine.investigate_case(site, tickets, events, critic=job["critic"], alert=alert, run_id="R01")
+            from ..hybrid import investigate_run
+            run = investigate_run(site, tickets, events, critic=job["critic"], alert=alert, run_id="R01")
             from ..hybrid import assist
             from ..hybrid.config import HybridConfig
             al = _alert_dict(run, alert)

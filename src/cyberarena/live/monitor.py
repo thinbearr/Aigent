@@ -200,7 +200,8 @@ class LiveMonitor:
             self._n += 1
             n = self._n
         aid = f"L-{n:04d}"
-        run = engine.investigate_case(self.site, tickets, win, critic=self.cfg.critic, alert=al, run_id=aid)
+        from ..hybrid import investigate_run                 # LangGraph, in whichever mode the dual-mode switch says
+        run = investigate_run(self.site, tickets, win, critic=self.cfg.critic, alert=al, run_id=aid, cfg=self.ai_cfg)
         a = shape(run, n, dict(alert=al, events=win, hits=len(cluster)))
         has_text = any(t.valid and t.description for t in tickets.tickets)
         unread = bool(reading) and any(not r["applied"] and r["skipped"] != "already has structured values" and ticket_reader._has_number(r["text"]) for r in reading)

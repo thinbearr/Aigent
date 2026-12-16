@@ -58,6 +58,9 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
 ## Live monitoring and owner alerts
 The agent can watch the plant's log stream all the time: quiet while things are normal, an automatic investigation when a trigger fires, and a signed message to the owner through n8n (website: the **Live** page). `python scripts/fake_n8n.py` is a no-Docker stand-in for n8n; the real n8n files exist but are untested. See [docs/LIVE.md](docs/LIVE.md).
 
+## Dual mode, benchmarks and standards
+Every investigation runs through LangGraph in one of two modes, switched from the top-right button on the website: **AI helper on** (hybrid) or **off** (no API calls; same verdicts on the structured test sets). Results against real-world style baselines: `results-dual/report.md`; how the rules line up with MITRE ATT&CK for ICS, IEC 62443 and NIST 800-82 (and what is not yet done): [docs/STANDARDS.md](docs/STANDARDS.md). Reproduce: `CYBERARENA_ENGINE=v7 python scripts/dual_mode_bench.py --llm-baseline`.
+
 ## Run the demo (3 steps)
 
 ```bash

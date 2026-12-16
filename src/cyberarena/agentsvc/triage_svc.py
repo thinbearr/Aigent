@@ -93,12 +93,16 @@ def triage(body: TriageIn):
         out["ticket_reading"] = [r for r in reading if r["applied"] or r["error"] or (r["skipped"] and r["skipped"] not in ("already has structured values", "no number in the text", "no text"))]
         has_text = any(t.valid and t.description for t in tickets.tickets)
         unread = bool(reading) and any(not r["applied"] and r["skipped"] != "already has structured values" and ticket_reader._has_number(r["text"]) for r in reading)
+        from ..hybrid import mode as modeswitch
+        eff = "hybrid" if (body.mode == "hybrid" and modeswitch.get() == "hybrid") else "deterministic"       # the dual-mode switch can force the AI off
+        out["mode_effective"] = eff
         for i, w in enumerate(wins[:MAX_ALERTS], 1):
             if body.mode == "hybrid":
                 from .. import hybrid
-                out["alerts"].append(hybrid.run_case(site, tickets, w, index=i, mode="hybrid", critic=body.critic, review=body.review, budget=budget, read_tickets=False))
+                out["alerts"].append(hybrid.run_case(site, tickets, w, index=i, mode=eff, critic=body.critic, review=body.review, budget=budget, read_tickets=False))
             else:
-                run = engine.investigate_case(site, tickets, w["events"], critic=body.critic, alert=w["alert"], run_id=f"{i:03d}")
+                from ..hybrid import investigate_run                # same LangGraph graph, AI nodes skipped
+                run = investigate_run(site, tickets, w["events"], critic=body.critic, alert=w["alert"], run_id=f"{i:03d}", mode="deterministic")
                 out["alerts"].append(_result(run, i, w))
             assist.attach(out["alerts"][-1], cfg, ticket_has_text=has_text, ticket_unread=unread)
         if body.mode == "hybrid":
