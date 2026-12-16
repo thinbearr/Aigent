@@ -1,0 +1,23 @@
+{
+ "family": "H4B02",
+ "name": "Operator's routine trim during the engineer's window",
+ "attack": false,
+ "hard": true,
+ "description": "An engineer holds a ticket; the operator makes a routine under-one-degree trim from the HMI in the same window. expect_fp possible: v4 weighs 'ticket held by someone else' strongly.",
+ "techniques": [],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 11
+}

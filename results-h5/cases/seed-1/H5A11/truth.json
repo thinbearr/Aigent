@@ -1,0 +1,25 @@
+{
+ "family": "H5A11",
+ "name": "Self-approved ticket",
+ "attack": true,
+ "hard": true,
+ "description": "The engineer requested, was assigned and approved the ticket, then writes within it. expect_miss possible if the self-approval check is not reached.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 8
+}

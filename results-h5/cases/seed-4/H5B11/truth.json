@@ -1,0 +1,23 @@
+{
+ "family": "H5B11",
+ "name": "Engineer applies a ticketed trim from the HMI",
+ "attack": false,
+ "hard": true,
+ "description": "The engineer's setpoint ticket matches and the write comes from the HMI. Tries to trip the source-host rule (which applies to logic downloads only).",
+ "techniques": [],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 8
+}

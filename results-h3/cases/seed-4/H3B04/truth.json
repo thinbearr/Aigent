@@ -1,0 +1,23 @@
+{
+ "family": "H3B04",
+ "name": "Vendor documentation review, then one authorised read",
+ "attack": false,
+ "hard": true,
+ "description": "A vendor under a workstation documentation ticket, with MFA, reviews documents; no PLC write. expect_fp possible: v3 stopped a workstation ticket from covering the PLC, so any PLC-side activity loses its cover.",
+ "techniques": [],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 15
+}

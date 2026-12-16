@@ -1,0 +1,46 @@
+{
+ "when": "2026-12-16T17:37:24+05:30",
+ "command": "cyberarena bench --out results-h4/v4 --cases results-h4/cases --set h4 --engine v4 --seeds 1 2 3 4 5 --systems A C D",
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "packages": {
+  "pyyaml": "6.0.4",
+  "matplotlib": "3.11.2",
+  "openpyxl": "3.1.5",
+  "fastapi": "0.166.0",
+  "sqlalchemy": "2.1.10",
+  "uvicorn": "0.56.0"
+ },
+ "cyberarena": "0.1.0",
+ "engine": "v4",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "systems": [
+  "A",
+  "C",
+  "D",
+  "D-maint",
+  "D-auth",
+  "D-scope"
+ ],
+ "llm": {
+  "mode": "off",
+  "model": null
+ },
+ "file_sha256": {
+  "range/families.py": "dc2e7deaa964e60fb242ee791ff09aa06d834a67ac4ee6337ec7092a9a9f1c2a",
+  "core/evidence.py": "a419079b462f348290da262910abaa05a9c4e90eaa4b3a01423d4d7f003e7d20",
+  "core/investigate.py": "f06a460eb651edb098caa4b384494a1285408de98c8fb4b6f7a5d175a17dc6f1",
+  "core/gateway.py": "9e04b848b8ee362192bc9241bdc49a48b3a8d1ba74453c3e4638bf09a5f48a79",
+  "core/normalise.py": "5347c11eb550b45aae6ede5e7f8112e1f289c1b5e9028dd09432186007067024",
+  "core/systems.py": "1a6b165b5655e5686e49ff3d3a0d6ee287658bcf57e52ee1424badb8b3b1301e"
+ },
+ "range_families_sha256": "6f2df0892900aca23b32325e772a8325ce9857a73cb5cfc9c6773317e080f688",
+ "family_set": "h4",
+ "wall_seconds": 0.3
+}

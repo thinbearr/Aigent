@@ -1,0 +1,26 @@
+{
+ "family": "H4A03",
+ "name": "Vendor without MFA writes within a parameter ticket",
+ "attack": true,
+ "hard": true,
+ "description": "The vendor holds a setpoint ticket and writes within it, but the remote login skipped MFA. expect_miss possible: person, ticket and value all match; v4 does not demand MFA.",
+ "techniques": [
+  "T0886",
+  "T0836"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 11
+}

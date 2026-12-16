@@ -271,7 +271,7 @@ def main(argv=None):
     r.add_argument("--out", default="cases")
     r.add_argument("--scenarios", nargs="*")
     r.add_argument("--preset", default="all_vulnerable")
-    r.add_argument("--set", choices=["main", "h", "h2"], default="main", help="scenario set to generate")
+    r.add_argument("--set", choices=["main", "h", "h2", "h3", "h4", "h5"], default="main", help="scenario set to generate")
     r.add_argument("--host", default="127.0.0.1", help="bind address for `range serve` (use 0.0.0.0 inside Docker)")
     r.set_defaults(fn=cmd_range)
 
@@ -281,9 +281,9 @@ def main(argv=None):
     b.add_argument("--systems", nargs="*", default=["A", "C", "D"], help="A B C D E (B and E need an LLM)")
     b.add_argument("--cases", help="use previously generated cases instead of regenerating them")
     b.add_argument("--llm-seeds", type=int, nargs="*", help="restrict LLM systems (B, E) to these seeds (they are slow)")
-    b.add_argument("--engine", choices=["v0", "v1", "v2"], default="v2", help="v0 = engine as frozen for the first benchmark, v1 = with the two post-freeze fixes")
+    b.add_argument("--engine", choices=["v0", "v1", "v2", "v3", "v4", "v5"], default="v2", help="v0 = engine as frozen for the first benchmark, v1 = with the two post-freeze fixes")
     b.add_argument("--bundle", help="benchmark an external source converted to a bundle folder (see cyberarena/bundle.py) instead of the range")
-    b.add_argument("--set", choices=["main", "h", "h2"], default="main", help="scenario set: main (32 families), h (24 held-out), h2 (16 held-out, written after engine v2)")
+    b.add_argument("--set", choices=["main", "h", "h2", "h3", "h4", "h5"], default="main", help="scenario set: main (32 families), h (24 held-out), h2 (16 held-out, written after engine v2)")
     b.add_argument("--hai", help="folder with the extracted HAI file for the process-anomaly experiment")
     b.set_defaults(fn=cmd_bench)
 
@@ -306,7 +306,7 @@ def main(argv=None):
     rb.add_argument("--seeds", type=int, nargs="*", default=[1, 2, 3, 4, 5])
     rb.add_argument("--draws", type=int, default=100)
     rb.add_argument("--spread", type=float, default=0.5)
-    rb.add_argument("--engine", choices=["v0", "v1", "v2"], default="v2")
+    rb.add_argument("--engine", choices=["v0", "v1", "v2", "v3", "v4", "v5"], default="v2")
     rb.set_defaults(fn=lambda a: __import__("cyberarena.bench.robustness", fromlist=["main"]).main(a))
 
     dm = sub.add_parser("demo", help="one-command demo: start everything (up) or run the pre-flight check (check)")

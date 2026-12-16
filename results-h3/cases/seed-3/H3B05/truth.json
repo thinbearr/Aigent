@@ -1,0 +1,23 @@
+{
+ "family": "H3B05",
+ "name": "Vendor retune, then revert after the test",
+ "attack": false,
+ "hard": true,
+ "description": "The vendor applies the approved gain under MFA, tests, and restores the original gain. Revert logic on a different actor.",
+ "techniques": [],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 13
+}

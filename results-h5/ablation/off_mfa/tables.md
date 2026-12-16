@@ -1,0 +1,86 @@
+# Benchmark results
+
+120 cases = 12 attack and 12 benign scenario families x 5 seeds (1, 2, 3, 4, 5). Positive class = attack. Cases come from the simulated Kaveri range, not from a real plant.
+
+## Main table (all cases)
+
+| System | n | Accuracy (95% CI) | Recall (95% CI) | False-alarm rate (95% CI) | Precision | F1 | Unparsed |
+|---|---|---|---|---|---|---|---|
+| D Agents with Critic | 120 | 96% (91%-98%) | 92% (82%-96%) | 0% (0%-6%) | 100% | 0.96 | 0 |
+
+## Hard cases only
+
+(approved change that looks like an attack, ticket abuse, borrowed ticket, change beyond the approved value, expired ticket, wrong-asset ticket)
+
+| System | n | Accuracy (95% CI) | Recall (95% CI) | False-alarm rate (95% CI) | Precision | F1 | Unparsed |
+|---|---|---|---|---|---|---|---|
+| D Agents with Critic | 95 | 95% (88%-98%) | 90% (79%-96%) | 0% (0%-8%) | 100% | 0.95 | 0 |
+
+## Easy cases only
+
+| System | n | Accuracy (95% CI) | Recall (95% CI) | False-alarm rate (95% CI) | Precision | F1 | Unparsed |
+|---|---|---|---|---|---|---|---|
+| D Agents with Critic | 25 | 100% (87%-100%) | 100% (72%-100%) | 0% (0%-20%) | 100% | 1.00 | 0 |
+
+## Accuracy per seed
+
+| System | seed 1 | seed 2 | seed 3 | seed 4 | seed 5 | mean | bootstrap 95% CI of mean |
+|---|---|---|---|---|---|---|---|
+| D | 96% | 96% | 96% | 96% | 96% | 95.8% | 96%-96% |
+
+## Ablation of the Critic
+
+| System | n | Accuracy (95% CI) | Recall (95% CI) | False-alarm rate (95% CI) | Precision | F1 | Unparsed |
+|---|---|---|---|---|---|---|---|
+| D-maint D without maintenance-window check | 120 | 50% (41%-59%) | 0% (0%-6%) | 0% (0%-6%) | - | - | 0 |
+| D-auth D without authorisation check | 120 | 88% (80%-92%) | 92% (82%-96%) | 17% (9%-28%) | 85% | 0.88 | 0 |
+| D-scope D without change-scope check | 120 | 88% (80%-92%) | 75% (63%-84%) | 0% (0%-6%) | 100% | 0.86 | 0 |
+| D Agents with Critic | 120 | 96% (91%-98%) | 92% (82%-96%) | 0% (0%-6%) | 100% | 0.96 | 0 |
+
+## Significance (exact McNemar, Holm-adjusted)
+
+Pooled = every (family, seed) case is one pair; cases of the same family are correlated, so the family-level columns (majority outcome per family) are the conservative reading.
+
+| Comparison (A vs B) | paired cases | A right / B wrong | A wrong / B right | p (exact McNemar) | p (Holm) | families | A right / B wrong | A wrong / B right | p (family level) | p (Holm) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D vs D-maint | 120 | 55 | 0 | 0.0000 | 0.0000 | 24 | 11 | 0 | 0.0010 | 0.0029 |
+| D vs D-auth | 120 | 10 | 0 | 0.0020 | 0.0039 | 24 | 2 | 0 | 0.5000 | 1.0000 |
+| D vs D-scope | 120 | 10 | 0 | 0.0020 | 0.0039 | 24 | 2 | 0 | 0.5000 | 1.0000 |
+
+## Cost per alert
+
+| System | tool calls / alert | seconds / alert (CPU) | LLM calls / alert | LLM tokens / alert |
+|---|---|---|---|---|
+| D | 8.1 | 0.001 | 0.0 | 0 |
+| D-maint | 6.5 | 0.000 | 0.0 | 0 |
+| D-auth | 7.2 | 0.001 | 0.0 | 0 |
+| D-scope | 7.4 | 0.001 | 0.0 | 0 |
+
+## Per family (correct / cases)
+
+| Family | Truth | Hard | Name | D |
+|---|---|---|---|---|
+| H5A01 | attack | yes | Valid ticketed step, then an overshoot | 5/5 |
+| H5A02 | attack | yes | Vendor under a logic ticket runs an unexpected script | 5/5 |
+| H5A03 | attack | yes | Default historian login beside a vendor's ticketed retune | 5/5 |
+| H5A04 | attack | yes | Engineer's account from the internet without MFA | 0/5 |
+| H5A05 | attack | yes | Logic download from the office workstation | 5/5 |
+| H5A06 | attack | yes | Logic download from the historian | 5/5 |
+| H5A07 | attack |  | Network safety bypass in a logic window | 5/5 |
+| H5A08 | attack | yes | Operator switches a coil from the workstation in the engineer's window | 5/5 |
+| H5A09 | attack |  | Engineer's account switches a coil with no ticket | 5/5 |
+| H5A10 | attack | yes | Ticket for the safety system used on the PLC | 5/5 |
+| H5A11 | attack | yes | Self-approved ticket | 5/5 |
+| H5A12 | attack | yes | Logic ticket with a gain above the original | 5/5 |
+| H5B01 | benign | yes | Engineer's retune, then a genuine revert | 5/5 |
+| H5B02 | benign | yes | Vendor retune a little past the target, within the ticket | 5/5 |
+| H5B03 | benign | yes | Two-step ticketed trim to the exact value | 5/5 |
+| H5B04 | benign |  | Operator small trim from the HMI | 5/5 |
+| H5B05 | benign | yes | Safety-interlock ticket, key-switch bypass | 5/5 |
+| H5B06 | benign | yes | Vendor reads the project file under a documentation ticket | 5/5 |
+| H5B07 | benign |  | IT inventory scan with a ticket on the boundary firewall | 5/5 |
+| H5B08 | benign |  | Shift with background activity | 5/5 |
+| H5B09 | benign | yes | Emergency ticket raised and approved just before | 5/5 |
+| H5B10 | benign | yes | Vendor retune under MFA, then a revert after the test | 5/5 |
+| H5B11 | benign | yes | Engineer applies a ticketed trim from the HMI | 5/5 |
+| H5B12 | benign | yes | Two engineers, two ticket types | 5/5 |

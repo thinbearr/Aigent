@@ -49,3 +49,58 @@ def test_v2_catches_unlisted_parameter_self_approval_and_external_origin(fam):
 def test_unknown_engine_version_is_rejected():
     with pytest.raises(ValueError):
         version.set_engine("v9")
+
+
+# ───────────── v3 (defects found on set H2; clean test is set H3)
+@pytest.mark.parametrize("fam", ["H2A04", "H2A05"])
+def test_v3_catches_stretched_and_implausible_tickets(fam):
+    c = _case("results-h2", "v2", "cases", "seed-1", fam)    # attacks that v2 clears
+    assert _d(c, "v2") is False
+    assert _d(c, "v3") is True
+
+
+def test_v3_does_not_flag_a_revert_to_the_original_value():
+    c = _case("results-h2", "v2", "cases", "seed-1", "H2B05")  # benign: apply the ticketed gain, then restore the original
+    assert _d(c, "v2") is True
+    assert _d(c, "v3") is False
+
+
+@pytest.mark.parametrize("fam", ["H3A01", "H3A05"])
+def test_v3_generalises_to_other_assets_and_values_on_set_h3(fam):
+    c = _case("results-h3", "cases", "seed-1", fam)
+    assert _d(c, "v2") is False
+    assert _d(c, "v3") is True
+
+
+def test_v3_leaves_older_engines_alone():
+    c = _case("results-h2", "v2", "cases", "seed-1", "H2A04")
+    assert _d(c, "v2") is False       # the documented v2 defect is preserved so published numbers stay reproducible
+
+
+# ───────────── v5 (upgrades built from H3/H4; clean test is set H5)
+@pytest.mark.parametrize("fam", ["H5A02", "H5A03", "H5A04", "H5A05", "H5A06"])
+def test_v5_catches_attacks_that_hide_inside_a_valid_ticket(fam):
+    c = _case("results-h5", "cases", "seed-1", fam)
+    assert _d(c, "v4") is False       # a valid ticket and an authorised person cleared these
+    assert _d(c, "v5") is True
+
+
+def test_v5_fixes_the_noop_write_counted_as_a_revert():
+    c = _case("results-h4", "cases", "seed-1", "H4A05")      # the pump was already on; writing True again is not a revert
+    assert _d(c, "v4") is False
+    assert _d(c, "v5") is True
+
+
+@pytest.mark.parametrize("fam,feature", [("H5A02", "foothold"), ("H5A04", "mfa"), ("H5A05", "source")])
+def test_v5_each_upgrade_can_be_switched_off(monkeypatch, fam, feature):
+    c = _case("results-h5", "cases", "seed-1", fam)
+    monkeypatch.setenv("CYBERARENA_V5_OFF", feature)
+    assert _d(c, "v5") is False        # with its upgrade off, v5 behaves like v4 on this case
+    monkeypatch.delenv("CYBERARENA_V5_OFF")
+    assert _d(c, "v5") is True
+
+
+@pytest.mark.parametrize("fam", ["H5B01", "H5B05", "H5B09", "H5B10", "H5B11"])
+def test_v5_does_not_flag_benign_cases_built_to_trip_its_new_rules(fam):
+    c = _case("results-h5", "cases", "seed-1", fam)
+    assert _d(c, "v5") is False

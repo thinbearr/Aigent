@@ -1,0 +1,25 @@
+{
+ "family": "H4A04",
+ "name": "Network safety bypass inside a ticketed window",
+ "attack": true,
+ "hard": false,
+ "description": "The engineer holds a setpoint ticket; the safety bypass is switched on over the network.",
+ "techniques": [
+  "T0880"
+ ],
+ "seed": 5,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 11
+}

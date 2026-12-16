@@ -1,0 +1,25 @@
+{
+ "family": "H3A06",
+ "name": "Change after the window closed",
+ "attack": true,
+ "hard": true,
+ "description": "The ticket's window closed 30 minutes ago; the engineer changes the setpoint now.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 5,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 11
+}
