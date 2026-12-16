@@ -24,7 +24,7 @@ const fromHash = (): Key => (PAGES.find(([k]) => `#/${k}` === window.location.ha
 function ThemeToggle() {
   const [t, setT] = useState(() => document.documentElement.dataset.theme || "dark");
   const flip = () => { const n = t === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("ca-theme", n); } catch {} setT(n); };
-  return <button onClick={flip} aria-label={`Switch to ${t === "dark" ? "light" : "dark"} mode`} className="w-10 h-10 grid place-items-center rounded-full cursor-pointer hover:bg-white/15" style={{ color: "#E8F0FA", border: "1px solid rgb(255 255 255 / .22)" }}><Icon name={t === "dark" ? "sun" : "moon"} /></button>;
+  return <button onClick={flip} aria-label={`Switch to ${t === "dark" ? "light" : "dark"} mode`} className="w-10 h-10 grid place-items-center rounded-full cursor-pointer hover:bg-white/15" style={{ color: "#F0EEE8", border: "1px solid rgb(255 255 255 / .22)" }}><Icon name={t === "dark" ? "sun" : "moon"} /></button>;
 }
 
 function AiMode() {
@@ -34,11 +34,11 @@ function AiMode() {
   return (
     <button onClick={toggle} disabled={!on && !s.key_configured} role="switch" aria-checked={on} title={s.note}
       className="hidden md:inline-flex items-center gap-2 h-10 pl-3 pr-2 rounded-full text-[13px] font-label uppercase tracking-wider font-bold cursor-pointer whitespace-nowrap transition-colors"
-      style={{ background: "rgb(255 255 255 / .08)", color: "#E8F0FA", border: "1px solid rgb(255 255 255 / .22)" }}>
+      style={{ background: "rgb(255 255 255 / .08)", color: "#F0EEE8", border: "1px solid rgb(255 255 255 / .22)" }}>
       AI helper
-      <span className="relative inline-block w-9 h-5 rounded-full transition-colors" style={{ background: on ? "rgb(var(--cyan))" : "rgb(255 255 255 / .25)" }}>
+      <span className="relative inline-block w-9 h-5 rounded-full transition-colors" style={{ background: on ? "#FF8040" : "rgb(255 255 255 / .25)" }}>
         <span className="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all" style={{ left: on ? "1.15rem" : "0.15rem" }} /></span>
-      <span className="w-6 text-left" style={{ color: on ? "rgb(var(--cyan))" : "#9FB0C8" }}>{on ? "On" : "Off"}</span>
+      <span className="w-6 text-left" style={{ color: on ? "#FF8040" : "#A8A399" }}>{on ? "On" : "Off"}</span>
     </button>
   );
 }
@@ -63,8 +63,8 @@ function Menu({ open, onClose, page }: { open: boolean; onClose: () => void; pag
 }
 
 function Logo() {
-  return <a href="#/home" aria-label="CyberArena home" className="inline-flex items-center gap-2.5 shrink-0" style={{ color: "#F2F7FD" }}>
-    <span className="w-9 h-9 rounded-xl grid place-items-center" style={{ background: "linear-gradient(135deg, rgb(var(--cyan)), #3A6CD8)", color: "#06101E" }}><Icon name="shield" size={20} /></span>
+  return <a href="#/home" aria-label="CyberArena home" className="inline-flex items-center gap-2.5 shrink-0" style={{ color: "#F6F4EE" }}>
+    <span className="w-9 h-9 rounded-xl grid place-items-center" style={{ background: "#FF8040", color: "#1A1A18" }}><Icon name="shield" size={20} /></span>
     <span className="font-display text-[1.6rem] leading-none tracking-tight">CyberArena</span></a>;
 }
 
@@ -77,21 +77,21 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-40 px-3 pt-3">
         <div className="max-w-[1400px] mx-auto rounded-2xl h-16 px-4 flex items-center gap-4 backdrop-blur-xl"
-          style={{ background: "rgb(8 15 30 / .92)", border: "1px solid rgb(120 170 255 / .22)", boxShadow: "0 10px 30px -12px rgba(0,10,40,.6), inset 0 1px 0 rgb(255 255 255 / .06)" }}>
-          <button onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog" className="xl:hidden w-10 h-10 grid place-items-center rounded-full cursor-pointer hover:bg-white/15" style={{ color: "#E8F0FA" }}>
+          style={{ background: "rgb(26 26 24 / .96)", border: "1px solid rgb(255 255 255 / .14)", boxShadow: "0 10px 30px -14px rgba(30,20,0,.55), inset 0 1px 0 rgb(255 255 255 / .06)" }}>
+          <button onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog" className="xl:hidden w-10 h-10 grid place-items-center rounded-full cursor-pointer hover:bg-white/15" style={{ color: "#F0EEE8" }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 8h16M4 16h16" /></svg></button>
           <Logo />
           <nav aria-label="Main" className="hidden xl:flex items-center gap-1 mx-auto">
             {PAGES.map(([k, label]) => (
               <a key={k} href={`#/${k}`} aria-current={page === k ? "page" : undefined}
                 className="relative px-3 py-2 font-label uppercase tracking-[0.08em] font-semibold text-[14.5px] whitespace-nowrap transition-colors"
-                style={{ color: page === k ? "#FFFFFF" : "#A9BAD4" }}>
-                {label}<span className="absolute left-3 right-3 -bottom-0.5 h-[3px] rounded-full transition-opacity" style={{ background: "rgb(var(--cyan))", opacity: page === k ? 1 : 0 }} />
+                style={{ color: page === k ? "#FFFFFF" : "#C9C5BB" }}>
+                {label}<span className="absolute left-3 right-3 -bottom-0.5 h-[3px] rounded-full transition-opacity" style={{ background: "#FF8040", opacity: page === k ? 1 : 0 }} />
               </a>))}
           </nav>
           <div className="flex items-center gap-2 ml-auto xl:ml-0">
             <a href="http://localhost:5191/" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center gap-1.5 h-10 px-4 rounded-full font-label uppercase tracking-wider font-bold text-[13px] whitespace-nowrap hover:brightness-110"
-              style={{ background: "rgb(var(--cyan))", color: "#06101E" }}>Kaveri plant <Icon name="ext" size={14} /></a>
+              style={{ background: "#FF8040", color: "#1A1A18" }}>Kaveri plant <Icon name="ext" size={14} /></a>
             <AiMode /><ThemeToggle />
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function App() {
       <Menu open={menu} onClose={() => setMenu(false)} page={page} />
       {page === "home" ? <main className="flex-1 -mt-[76px] pt-[76px]"><Page /></main>
         : <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 md:px-6 py-10"><Page /></main>}
-      <footer style={{ background: "rgb(8 15 30)", color: "#E8F0FA" }}>
+      <footer style={{ background: "rgb(26 26 24)", color: "#F0EEE8" }}>
         <div className="max-w-[1240px] mx-auto px-5 py-10 grid md:grid-cols-[1fr_auto] gap-6 items-end">
           <div><div className="font-display text-5xl md:text-7xl leading-none">CyberArena</div><p className="mt-3 opacity-80 max-w-[640px]">Read-only assistant for industrial alert triage. Simulated plant and recorded lab data; not yet tested on a live factory.</p></div>
           <div className="flex gap-6 font-label uppercase tracking-wider font-semibold"><a className="hover:underline" href="http://localhost:5191/" target="_blank" rel="noreferrer">Kaveri plant</a><a className="hover:underline" href="#/about">How it works</a><a className="hover:underline" href="#/proof">Proof</a></div>

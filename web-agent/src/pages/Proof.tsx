@@ -108,7 +108,7 @@ function BigPicture() {
         <div className="card p-6"><h3 className="font-display text-2xl">False alarms on the two clean tests</h3><p className="text-sub text-sm">Share of harmless alerts wrongly called an attack. Lower is better.</p>
           <div className="mt-2"><GroupedBars groups={fa} /></div><Legend keys={["A", "C", "D", "E"]} /></div>
         <div className="card p-6"><h3 className="font-display text-2xl">Outcome of 300 alerts (FZ2)</h3><p className="text-sub text-sm mb-3">What the full engine did with every alert in the biggest clean test.</p>
-          <Donut center={`${Math.round(((t.tp + t.tn) / (t.tp + t.fp + t.tn + t.fn)) * 100)}%`} sub="correct" parts={[{ label: "attacks caught", value: t.tp, color: "#2E7D78" }, { label: "normal left alone", value: t.tn, color: "#3A5C8C" }, { label: "false alarms", value: t.fp, color: "#E6A12B" }, { label: "attacks missed", value: t.fn, color: "#D93A2B" }]} />
+          <Donut center={`${Math.round(((t.tp + t.tn) / (t.tp + t.fp + t.tn + t.fn)) * 100)}%`} sub="correct" parts={[{ label: "attacks caught", value: t.tp, color: "#2E7D78" }, { label: "normal left alone", value: t.tn, color: "#6B7A3A" }, { label: "false alarms", value: t.fp, color: "#E6A12B" }, { label: "attacks missed", value: t.fn, color: "#D93A2B" }]} />
           <p className="tech">Technically: a consistency check against our own written policy (P1 to P9), not accuracy on unseen real attacks.</p></div>
       </div>
     </div>

@@ -61,4 +61,4 @@ option, optgroup { background: rgb(var(--surface)); color: rgb(var(--ink)); }
 
 .sweep { transform-origin: 260px 260px; animation: orbit 7s linear infinite; }
 .blip { animation: breathe 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.band .marquee { border-color: rgb(120 170 255 / .35); color: #BFD0E8; }
+.band .marquee { border-color: rgb(var(--ink)); color: rgb(var(--ink)); }

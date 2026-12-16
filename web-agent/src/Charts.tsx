@@ -5,7 +5,7 @@ export const SERIES: Record<string, { name: string; color: string; note: string 
   A: { name: "Rule detector", color: "#8C7F79", note: "what a typical alarm rule set gives you" },
   C: { name: "Agents, no Critic", color: "#E6A12B", note: "evidence only, no paperwork check" },
   D: { name: "Agents + Critic", color: "#2E7D78", note: "the full engine" },
-  "G-off": { name: "LangGraph, AI off", color: "#3A5C8C", note: "same engine, no API calls" },
+  "G-off": { name: "LangGraph, AI off", color: "#6B7A3A", note: "same engine, no API calls" },
   "G-hyb": { name: "LangGraph, AI on", color: "#68364F", note: "AI reads free-text work orders" },
   E: { name: "One LLM + records", color: "#E86A21", note: "a chatbot given the same records" },
 };
@@ -87,7 +87,7 @@ export function Timeline({ points }: { points: { t: string; conf: number; incide
 /** Four tiles that make a confusion matrix readable: what was caught, missed, falsely raised, correctly left alone. */
 export function Confusion({ tp, fp, tn, fn }: { tp: number; fp: number; tn: number; fn: number }) {
   const T = ({ n, l, c, h }: { n: number; l: string; c: string; h: string }) => <div className="rounded-2xl p-4 border-2 border-ink" style={{ background: c }} title={h}><div className="font-display text-4xl leading-none" style={{ color: "#1C1B1B" }}>{n}</div><div className="font-label uppercase tracking-wider text-xs font-bold mt-1" style={{ color: "#1C1B1B" }}>{l}</div></div>;
-  return <div className="grid grid-cols-2 gap-3 max-w-[360px]"><T n={tp} l="attacks caught" c="#9FD6B8" h="true positives" /><T n={fp} l="false alarms" c="#F2B07A" h="false positives" /><T n={fn} l="attacks missed" c="#EE9A90" h="false negatives" /><T n={tn} l="normal left alone" c="#CFE0F2" h="true negatives" /></div>;
+  return <div className="grid grid-cols-2 gap-3 max-w-[360px]"><T n={tp} l="attacks caught" c="#9FD6B8" h="true positives" /><T n={fp} l="false alarms" c="#F2B07A" h="false positives" /><T n={fn} l="attacks missed" c="#EE9A90" h="false negatives" /><T n={tn} l="normal left alone" c="#E8DFC9" h="true negatives" /></div>;
 }
 
 export function CountUp({ to, suffix = "", decimals = 0 }: { to: number; suffix?: string; decimals?: number }) {
