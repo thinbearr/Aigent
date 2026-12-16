@@ -18,6 +18,22 @@ def _hybrid():
         raise HTTPException(503, f"Hybrid dependencies are not installed ({exc.name}). Install with: pip install 'cyberarena[hybrid]'")
 
 
+@router.get("/agent/hybrid/mode")
+def get_mode():
+    from ..hybrid import mode
+    return mode.describe()
+
+
+@router.post("/agent/hybrid/mode")
+def set_mode(body: dict):
+    from ..hybrid import mode
+    try:
+        mode.set(str(body.get("mode", "")))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return mode.describe()
+
+
 @router.get("/agent/hybrid/status")
 def hybrid_status():
     return _hybrid().status()

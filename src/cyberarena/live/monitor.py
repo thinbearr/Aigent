@@ -20,6 +20,7 @@ from ..core import engine, investigate
 from ..core.result_shape import shape
 from ..core.schema import RawEvent, parse_ts
 from ..core.tickets import TicketStore
+from ..hybrid.config import HybridConfig
 from . import notify
 
 
@@ -90,7 +91,7 @@ class LiveMonitor:
         self.notifier = notifier or notify.Notifier()
         self.cfg, self.pause_when, self.clock, self.async_notify, self.engine_name = cfg or MonitorConfig.from_env(), pause_when, clock, async_notify, engine_name
         from ..hybrid.config import HybridConfig
-        self.ai_cfg = ai_cfg or HybridConfig.from_env()
+        self._ai_cfg = ai_cfg                                   # None = follow the dual-mode switch (read the environment on every use)
         self.lock = threading.RLock()
         self._stop, self._thread = threading.Event(), None
         self.cursor, self._count = 0, 0
@@ -240,6 +241,10 @@ class LiveMonitor:
         self.log("notify" if res["status"] == "sent" else "warn", f"{rec['id']}: " + ("sent to n8n." if res["status"] == "sent" else f"not delivered ({res.get('error')})."))
 
     # ------------------------------------------------------------------ thread
+    @property
+    def ai_cfg(self):
+        return self._ai_cfg or HybridConfig.from_env()
+
     def start(self, from_now: bool = True):
         if self._thread and self._thread.is_alive():
             return
