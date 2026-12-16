@@ -33,3 +33,16 @@ export function useJson<T = any>(url: string): T | null {
   useEffect(() => { let on = true; fetch(url).then(r => r.ok ? r.json() : null).then(j => on && setD(j)).catch(() => {}); return () => { on = false; }; }, [url]);
   return d;
 }
+
+/* One shared copy of the AI-helper mode, so the header button, the home page and any other reader change together the moment it is switched. */
+type AiState = { mode: "hybrid" | "off"; key_configured: boolean; will_call_ai: boolean; note: string } | null;
+let aiState: AiState = null; const aiSubs = new Set<(s: AiState) => void>(); let aiStarted = false;
+const aiPush = (s: AiState) => { aiState = s; aiSubs.forEach(f => f(s)); };
+const aiLoad = () => api("/agent/hybrid/mode").then(aiPush).catch(() => {});
+export function useAiMode() {
+  const [s, set] = useState<AiState>(aiState);
+  useEffect(() => { aiSubs.add(set); if (!aiStarted) { aiStarted = true; aiLoad(); setInterval(aiLoad, 6000); } else set(aiState); return () => { aiSubs.delete(set); }; }, []);
+  const toggle = async () => { if (!aiState) return; const next = aiState.mode === "off" ? "hybrid" : "off"; aiPush({ ...aiState, mode: next, will_call_ai: next === "hybrid" && aiState.key_configured });
+    try { aiPush(await api("/agent/hybrid/mode", { method: "POST", body: { mode: next } })); } catch { aiLoad(); } };
+  return { s, toggle };
+}

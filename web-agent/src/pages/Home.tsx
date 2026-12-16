@@ -5,7 +5,7 @@ import { Obj } from "../Objects";
 import { Mascot } from "../Figure";
 import LogRain from "../LogRain";
 import { Icon } from "../Icons";
-import { usePoll, api, useJson } from "../lib";
+import { usePoll, api, useJson, useAiMode } from "../lib";
 import { Dot } from "../ui";
 
 const go = (k: string) => (window.location.hash = `#/${k}`);
@@ -55,18 +55,40 @@ function Numbers() {
 
 export default function Home() {
   const { data: live } = usePoll(() => api("/agent/live/status"), 4000);
-  const { data: mode } = usePoll(() => api("/agent/hybrid/mode"), 8000);
+  const { s: ai } = useAiMode();
   return (
     <div>
-      <section className="band" style={{ background: "rgb(var(--band-blush))" }}>
-        <div className="max-w-[1240px] mx-auto px-4 md:px-8 pt-12 pb-6 text-center">
-          <h1 className="text-[#1C1B1B] text-[15vw] md:text-[10.5vw] xl:text-[9.6rem] leading-[.9] animate-rise">Attack, or<br />just maintenance?</h1>
-        </div>
-        <div className="relative flex justify-center -mb-1">
-          <div className="absolute inset-x-0 top-10 bottom-0 flex items-end justify-between px-[6%] opacity-95 pointer-events-none hidden md:flex" aria-hidden="true">
-            <Obj name="ticket" size={190} tilt={-10} float /><Obj name="lock" size={170} tilt={8} float className="self-center" /></div>
-          <Mascot size={360} className="relative animate-bob" />
-          <div className="absolute right-[7%] bottom-6 hidden md:block" aria-hidden="true"><Obj name="shield" size={170} tilt={10} float /></div>
+      <section className="band" style={{ background: "rgb(var(--band-blush))", color: "#E8F0FA" }}>
+        <div className="absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" style={{ backgroundImage: "linear-gradient(rgb(120 170 255 / .10) 1px, transparent 1px), linear-gradient(90deg, rgb(120 170 255 / .10) 1px, transparent 1px)", backgroundSize: "44px 44px", maskImage: "radial-gradient(ellipse at 70% 45%, #000 20%, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse at 70% 45%, #000 20%, transparent 75%)" }} />
+        <div className="absolute -right-40 top-10 w-[720px] h-[720px] rounded-full pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(circle, rgb(var(--cyan) / .22), transparent 65%)" }} />
+        <div className="relative max-w-[1300px] mx-auto px-5 md:px-8 pt-28 pb-14 grid lg:grid-cols-[1.05fr_.95fr] gap-6 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[12px] tracking-wide" style={{ background: "rgb(var(--cyan) / .12)", border: "1px solid rgb(var(--cyan) / .45)", color: "rgb(var(--cyan))" }}>
+              <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: live?.stats?.running ? "#3DDC97" : "#8A9BB8" }} />{live?.stats?.running ? "MONITORING · OT NETWORK" : "READY · OT ALERT TRIAGE"}</div>
+            <h1 className="text-[#F4F8FD] text-[15vw] md:text-[7.4vw] xl:text-[7.4rem] leading-[.92] mt-5 animate-rise">Attack, or<br /><span style={{ color: "rgb(var(--cyan))" }}>just maintenance?</span></h1>
+            <p className="mt-6 text-xl max-w-[600px] leading-relaxed" style={{ color: "#BFD0E8" }}>Industrial plants raise hundreds of security alerts, and most are engineers doing approved work. CyberArena reads the logs <i>and</i> the work orders, then tells a person which few really matter.</p>
+            <p className="mono text-[12px] mt-4 max-w-[600px] leading-relaxed" style={{ color: "#7F93B3" }}>// technically: read-only three-agent triage (Blue · Critic · Forensics) over a weighted-evidence model, orchestrated with LangGraph.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button className="inline-flex items-center gap-2 h-12 px-7 rounded-xl font-label uppercase tracking-wider font-bold cursor-pointer hover:brightness-110" style={{ background: "rgb(var(--cyan))", color: "#06101E" }} onClick={() => go("try")}>See it work <Icon name="arrow" size={18} /></button>
+              <button className="inline-flex items-center h-12 px-7 rounded-xl font-label uppercase tracking-wider font-bold cursor-pointer hover:bg-white/10" style={{ border: "1.5px solid rgb(255 255 255 / .35)", color: "#E8F0FA" }} onClick={() => go("about")}>How it works</button>
+            </div>
+            <dl className="mt-10 grid grid-cols-3 gap-4 max-w-[560px]">
+              {[["0", "changes made to the plant"], ["L0–L4", "Purdue levels understood"], ["ICS", "MITRE ATT&CK mapped"]].map(([n, l]) => (
+                <div key={l} className="pl-3" style={{ borderLeft: "2px solid rgb(var(--cyan) / .6)" }}><dt className="font-display text-3xl leading-none">{n}</dt><dd className="text-[13px] mt-1" style={{ color: "#9FB2CF" }}>{l}</dd></div>))}
+            </dl>
+          </div>
+          <div className="relative justify-self-center w-full max-w-[560px] aspect-square">
+            <svg viewBox="0 0 520 520" className="absolute inset-0 w-full h-full" aria-hidden="true">
+              <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="rgb(56,189,248)" stopOpacity="0" /><stop offset="1" stopColor="rgb(56,189,248)" stopOpacity=".55" /></linearGradient></defs>
+              {[70, 130, 190, 250].map(r => <circle key={r} cx="260" cy="260" r={r} fill="none" stroke="rgb(120 170 255)" strokeOpacity=".28" strokeDasharray={r === 250 ? "0" : "3 7"} />)}
+              <path d="M260 10V510M10 260H510" stroke="rgb(120 170 255)" strokeOpacity=".2" />
+              <g className="sweep"><path d="M260 260 L260 10 A250 250 0 0 1 436 83 Z" fill="url(#sw)" /></g>
+              {[[400, 170, "#FF5C5C"], [130, 150, "#3DDC97"], [370, 380, "#3DDC97"], [160, 400, "#FFC440"], [450, 270, "#3DDC97"]].map(([x, y, c], i) => <g key={i}><circle cx={x as number} cy={y as number} r="14" fill={c as string} opacity=".18" className="blip" style={{ animationDelay: `${i * .7}s` }} /><circle cx={x as number} cy={y as number} r="5" fill={c as string} /></g>)}
+            </svg>
+            <div className="absolute inset-0 grid place-items-center"><Mascot size={250} className="animate-bob" /></div>
+            {([["top-[10%] right-[2%]", "#FF5C5C", "setpoint=98 · no work order"], ["top-[22%] left-[-2%]", "#3DDC97", "WO-1042 approved ✓"], ["bottom-[16%] right-[4%]", "#3DDC97", "login ok · operator"], ["bottom-[8%] left-[2%]", "#FFC440", "new IP 203.0.113.7"]] as const).map(([pos, c, txt]) => (
+              <div key={txt} className={`absolute ${pos} font-mono text-[12px] px-3 py-1.5 rounded-lg backdrop-blur animate-bob`} style={{ background: "rgb(8 15 30 / .85)", border: `1px solid ${c}`, color: "#E8F0FA" }}><span style={{ color: c }}>●</span> {txt}</div>))}
+          </div>
         </div>
         <Marquee items={TICKER} />
       </section>
@@ -81,7 +103,7 @@ export default function Home() {
             <a className="btn-soft px-6" href="http://localhost:5191/" target="_blank" rel="noreferrer">Visit the Kaveri plant <Icon name="ext" size={16} /></a></div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm justify-center">
             <span className="inline-flex items-center gap-2"><Dot tone={live?.stats?.running ? "ok" : "idle"} />{live?.stats?.running ? "Watching the demo plant now" : "Demo plant ready"}</span>
-            <span><b>Read-only:</b> never changes the plant</span><span><b>AI helper:</b> {mode ? (mode.mode === "off" ? "off" : "on") : "…"}</span></div>
+            <span><b>Read-only:</b> never changes the plant</span><span><b>AI helper:</b> {ai ? (ai.mode === "off" ? "off" : "on") : "…"}</span></div>
         </div>
       </section>
 

@@ -7,7 +7,7 @@ import Home from "./pages/Home";
 import Live from "./pages/Live";
 import Logs from "./pages/Logs";
 import Proof from "./pages/Proof";
-import { api, usePoll } from "./lib";
+import { useAiMode } from "./lib";
 
 const Twin = () => <Frame src="/twin/index.html" kicker="Digital twin" title="Replay the plant's test scenarios"
   sub="A replica of the Kaveri plant's network. Pick a scenario, press play, and see the log lines it creates and what each system decided."
@@ -24,19 +24,21 @@ const fromHash = (): Key => (PAGES.find(([k]) => `#/${k}` === window.location.ha
 function ThemeToggle() {
   const [t, setT] = useState(() => document.documentElement.dataset.theme || "dark");
   const flip = () => { const n = t === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("ca-theme", n); } catch {} setT(n); };
-  return <button onClick={flip} aria-label={`Switch to ${t === "dark" ? "light" : "dark"} mode`} className="w-10 h-10 grid place-items-center text-ink rounded-[10px] cursor-pointer hover:bg-ink/10" style={{ border: "2px solid rgb(var(--ink))" }}><Icon name={t === "dark" ? "sun" : "moon"} /></button>;
+  return <button onClick={flip} aria-label={`Switch to ${t === "dark" ? "light" : "dark"} mode`} className="w-10 h-10 grid place-items-center rounded-full cursor-pointer hover:bg-white/15" style={{ color: "#E8F0FA", border: "1px solid rgb(255 255 255 / .22)" }}><Icon name={t === "dark" ? "sun" : "moon"} /></button>;
 }
 
 function AiMode() {
-  const { data, error } = usePoll(() => api("/agent/hybrid/mode"), 5000);
-  const [busy, setBusy] = useState(false);
-  if (!data || error) return null;
-  const off = data.mode === "off";
-  const flip = async () => { setBusy(true); try { await api("/agent/hybrid/mode", { method: "POST", body: { mode: off ? "hybrid" : "off" } }); } finally { setBusy(false); } };
+  const { s, toggle } = useAiMode();
+  if (!s) return null;
+  const on = s.mode !== "off";
   return (
-    <button onClick={flip} disabled={busy || (off && !data.key_configured)} title={data.note} aria-pressed={!off} aria-label={`AI helper is ${off ? "off" : "on"}. Press to switch.`}
-      className="h-10 px-2.5 mx-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider cursor-pointer rounded-[10px] text-ink hover:bg-ink/10" style={{ border: "2px solid rgb(var(--ink))", opacity: off ? .6 : 1 }}>
-      <Icon name="bot" size={18} /><span className="hidden 2xl:inline">AI helper: {off ? "off" : data.will_call_ai ? "on" : "no key"}</span>
+    <button onClick={toggle} disabled={!on && !s.key_configured} role="switch" aria-checked={on} title={s.note}
+      className="hidden md:inline-flex items-center gap-2 h-10 pl-3 pr-2 rounded-full text-[13px] font-label uppercase tracking-wider font-bold cursor-pointer whitespace-nowrap transition-colors"
+      style={{ background: "rgb(255 255 255 / .08)", color: "#E8F0FA", border: "1px solid rgb(255 255 255 / .22)" }}>
+      AI helper
+      <span className="relative inline-block w-9 h-5 rounded-full transition-colors" style={{ background: on ? "rgb(var(--cyan))" : "rgb(255 255 255 / .25)" }}>
+        <span className="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all" style={{ left: on ? "1.15rem" : "0.15rem" }} /></span>
+      <span className="w-6 text-left" style={{ color: on ? "rgb(var(--cyan))" : "#9FB0C8" }}>{on ? "On" : "Off"}</span>
     </button>
   );
 }
@@ -61,9 +63,9 @@ function Menu({ open, onClose, page }: { open: boolean; onClose: () => void; pag
 }
 
 function Logo() {
-  return <a href="#/home" aria-label="CyberArena home" className="inline-flex items-center gap-2 text-ink">
-    <span className="w-9 h-9 rounded-[10px] bg-ink text-canvas grid place-items-center"><Icon name="shield" size={20} /></span>
-    <span className="font-display text-[1.7rem] leading-none tracking-tight">CyberArena<span style={{ color: "rgb(var(--orange))" }}>.</span></span></a>;
+  return <a href="#/home" aria-label="CyberArena home" className="inline-flex items-center gap-2.5 shrink-0" style={{ color: "#F2F7FD" }}>
+    <span className="w-9 h-9 rounded-xl grid place-items-center" style={{ background: "linear-gradient(135deg, rgb(var(--cyan)), #3A6CD8)", color: "#06101E" }}><Icon name="shield" size={20} /></span>
+    <span className="font-display text-[1.6rem] leading-none tracking-tight">CyberArena</span></a>;
 }
 
 export default function App() {
@@ -71,27 +73,33 @@ export default function App() {
   const [menu, setMenu] = useState(false);
   useEffect(() => { const f = () => { setPage(fromHash()); window.scrollTo({ top: 0 }); }; window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
   const Page = PAGES.find(([k]) => k === page)![3];
-  const left = PAGES.slice(0, 4), right = PAGES.slice(4);
-  const link = ([k, label]: any) => <a key={k} href={`#/${k}`} aria-current={page === k ? "page" : undefined} className="topbar-link text-ink">{label}</a>;
   return (
     <div className="min-h-screen flex flex-col">
-      <header className={`sticky top-0 z-40 p-2 ${page === "home" ? "" : "bg-bg"}`}>
-        <div className="max-w-[1500px] mx-auto rounded-[14px] bg-surface shadow-soft px-3 h-[58px] grid grid-cols-[1fr_auto_1fr] items-center" style={{ border: "2px solid rgb(var(--ink))" }}>
-          <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5">{left.map(link)}</nav>
-          <button onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog" className="xl:hidden w-11 h-11 grid place-items-center text-ink cursor-pointer justify-self-start">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 8h16M4 16h16" /></svg></button>
+      <header className="sticky top-0 z-40 px-3 pt-3">
+        <div className="max-w-[1400px] mx-auto rounded-2xl h-16 px-4 flex items-center gap-4 backdrop-blur-xl"
+          style={{ background: "rgb(8 15 30 / .92)", border: "1px solid rgb(120 170 255 / .22)", boxShadow: "0 10px 30px -12px rgba(0,10,40,.6), inset 0 1px 0 rgb(255 255 255 / .06)" }}>
+          <button onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog" className="xl:hidden w-10 h-10 grid place-items-center rounded-full cursor-pointer hover:bg-white/15" style={{ color: "#E8F0FA" }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 8h16M4 16h16" /></svg></button>
           <Logo />
-          <div className="flex items-center gap-1 justify-self-end">
-            <nav aria-label="More" className="hidden xl:flex items-center gap-0.5">{right.map(link)}</nav>
-            <a href="http://localhost:5191/" target="_blank" rel="noreferrer" className="hidden 2xl:inline-flex btn bg-ink text-canvas h-10 px-4 ml-1 hover:opacity-90">Kaveri plant <Icon name="ext" size={15} /></a>
+          <nav aria-label="Main" className="hidden xl:flex items-center gap-1 mx-auto">
+            {PAGES.map(([k, label]) => (
+              <a key={k} href={`#/${k}`} aria-current={page === k ? "page" : undefined}
+                className="relative px-3 py-2 font-label uppercase tracking-[0.08em] font-semibold text-[14.5px] whitespace-nowrap transition-colors"
+                style={{ color: page === k ? "#FFFFFF" : "#A9BAD4" }}>
+                {label}<span className="absolute left-3 right-3 -bottom-0.5 h-[3px] rounded-full transition-opacity" style={{ background: "rgb(var(--cyan))", opacity: page === k ? 1 : 0 }} />
+              </a>))}
+          </nav>
+          <div className="flex items-center gap-2 ml-auto xl:ml-0">
+            <a href="http://localhost:5191/" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center gap-1.5 h-10 px-4 rounded-full font-label uppercase tracking-wider font-bold text-[13px] whitespace-nowrap hover:brightness-110"
+              style={{ background: "rgb(var(--cyan))", color: "#06101E" }}>Kaveri plant <Icon name="ext" size={14} /></a>
             <AiMode /><ThemeToggle />
           </div>
         </div>
       </header>
       <Menu open={menu} onClose={() => setMenu(false)} page={page} />
-      {page === "home" ? <main className="flex-1 -mt-[74px] pt-[74px]"><Page /></main>
+      {page === "home" ? <main className="flex-1 -mt-[76px] pt-[76px]"><Page /></main>
         : <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 md:px-6 py-10"><Page /></main>}
-      <footer style={{ background: "rgb(28 27 27)", color: "#F4EEE9" }}>
+      <footer style={{ background: "rgb(8 15 30)", color: "#E8F0FA" }}>
         <div className="max-w-[1240px] mx-auto px-5 py-10 grid md:grid-cols-[1fr_auto] gap-6 items-end">
           <div><div className="font-display text-5xl md:text-7xl leading-none">CyberArena</div><p className="mt-3 opacity-80 max-w-[640px]">Read-only assistant for industrial alert triage. Simulated plant and recorded lab data; not yet tested on a live factory.</p></div>
           <div className="flex gap-6 font-label uppercase tracking-wider font-semibold"><a className="hover:underline" href="http://localhost:5191/" target="_blank" rel="noreferrer">Kaveri plant</a><a className="hover:underline" href="#/about">How it works</a><a className="hover:underline" href="#/proof">Proof</a></div>

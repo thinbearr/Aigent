@@ -58,3 +58,7 @@ option, optgroup { background: rgb(var(--surface)); color: rgb(var(--ink)); }
   --brand: 244 238 233; --on-brand: 26 23 22; --figure-line: #F4EEE9; --figure-fill: #2C2826; color: rgb(var(--ink)); }
 .topbar-link { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; font-size: 15px; padding: .5rem .55rem; border-radius: 8px; white-space: nowrap; }
 .topbar-link:hover, .topbar-link[aria-current="page"] { background: rgb(var(--ink) / .1); }
+
+.sweep { transform-origin: 260px 260px; animation: orbit 7s linear infinite; }
+.blip { animation: breathe 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.band .marquee { border-color: rgb(120 170 255 / .35); color: #BFD0E8; }

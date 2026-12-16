@@ -8,7 +8,7 @@ export default {
         line: c("line"), line2: c("line2"), ink: c("ink"), sub: c("sub"), faint: c("faint"), slate: c("faint"),
         iris: c("brand"), orange: c("orange"), brand: c("brand"), accent: c("brand"), iris2: c("brand2"), brand2: c("brand2"), accent2: c("brand2"), onbrand: c("on-brand"),
         rose: c("rose"), bad: c("rose"), amber: c("amber"), warn: c("amber"), gold: c("gold"), mint: c("mint"), good: c("mint"), sky: c("sky"), info: c("sky"), crit: c("crit"),
-        shell: c("shell"), shell2: c("shell"),
+        cyan: c("cyan"), shell: c("shell"), shell2: c("shell"),
       },
       fontFamily: {
         display: ["var(--font-display)", "ui-rounded", "system-ui", "sans-serif"],
