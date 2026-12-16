@@ -1,0 +1,470 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CyberArena and Kaveri: the complete guide</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#1b1b19; --sub:#4a4741; --line:#d8d3c8; --acc:#c4501b; --soft:#f6f3ec; --green:#e7f3ea; --gline:#7fb08f; --grey:#eef0f3; }
+* { box-sizing:border-box; }
+body { font: 10.4pt/1.5 "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:0; }
+h1 { font-size:24pt; line-height:1.05; margin:0 0 6mm; letter-spacing:-.01em; page-break-before:always; border-bottom:3px solid var(--ink); padding-bottom:3mm; }
+h1.first { page-break-before:avoid; }
+h2 { font-size:15pt; margin:8mm 0 2.5mm; color:var(--ink); page-break-after:avoid; }
+h3 { font-size:11.5pt; margin:5mm 0 1.5mm; color:var(--acc); page-break-after:avoid; text-transform:uppercase; letter-spacing:.04em; }
+p { margin:0 0 2.6mm; }
+ul,ol { margin:0 0 3mm 5mm; padding-left:4mm; } li { margin-bottom:1mm; }
+code, .mono { font-family: "SF Mono", Menlo, monospace; font-size:8.8pt; background:var(--grey); padding:.3mm 1mm; border-radius:2px; }
+pre { font-family: "SF Mono", Menlo, monospace; font-size:8pt; line-height:1.35; background:#1f1f1d; color:#f2efe6; padding:3mm 4mm; border-radius:3mm; white-space:pre-wrap; word-break:break-word; page-break-inside:avoid; margin:0 0 3mm; }
+table { border-collapse:collapse; width:100%; margin:2mm 0 4mm; font-size:9pt; page-break-inside:auto; }
+th { background:var(--ink); color:#fff; text-align:left; padding:1.6mm 2mm; font-weight:600; }
+td { border-bottom:1px solid var(--line); padding:1.5mm 2mm; vertical-align:top; } tr { page-break-inside:avoid; }
+.box { border-radius:3mm; padding:3mm 4mm; margin:3mm 0 4mm; page-break-inside:avoid; }
+.dumb { background:var(--green); border-left:1.6mm solid var(--gline); }
+.tech { background:var(--grey); border-left:1.6mm solid #6d7685; }
+.warn { background:#fdf0e4; border-left:1.6mm solid var(--acc); }
+.box b.t { display:block; text-transform:uppercase; letter-spacing:.07em; font-size:7.8pt; margin-bottom:1mm; color:var(--sub); }
+.cover { height:255mm; display:flex; flex-direction:column; justify-content:center; }
+.cover .k { color:var(--acc); text-transform:uppercase; letter-spacing:.14em; font-size:9pt; font-weight:700; }
+.cover h1 { font-size:44pt; border:0; margin:4mm 0; } .cover p { font-size:13pt; color:var(--sub); max-width:150mm; }
+.toc li { margin-bottom:.6mm; } .toc { columns:2; column-gap:10mm; font-size:10pt; }
+figure { margin:3mm 0 5mm; page-break-inside:avoid; } figure svg { width:100%; height:auto; } figcaption { font-size:8.6pt; color:var(--sub); text-align:center; margin-top:1mm; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:4mm; } .small { font-size:9pt; color:var(--sub); }
+.num { font-variant-numeric: tabular-nums; }
+</style></head><body>
+<div class="cover">
+<div class="k">Project guide · RVCE Experiential Learning · SDG 9</div>
+<h1 class="first">CyberArena<br>and the Kaveri plant</h1>
+<p>Everything we built and why, explained from zero but with the full technical detail: the problem, the engine, the tests, the AI helper, the live alerts, the websites, the results, the mistakes, and what is still missing.</p>
+<p class="small">Written 17 December 2026 from the actual repository (branch <span class="mono">archit</span>, 259 passing tests). Every number in this document comes from files in the repository; where something is untested or only my estimate, the text says so.</p>
+</div>
+
+<h1>How to read this document</h1>
+<p>The guide has two voices side by side, so you can read it at the level you need:</p>
+<div class="box dumb"><b class="t">In plain words</b>Green boxes explain an idea as if you had never heard of it, with an everyday comparison. Read these first.</div>
+<div class="box tech"><b class="t">Technically</b>Grey boxes give the exact mechanism: file names, numbers, formulas, ports, commands. This is what an expert in the room will ask about.</div>
+<div class="box warn"><b class="t">Honest limit</b>Orange boxes mark a weakness, a mistake we made, or something we did not verify. Examiners respect these more than hidden problems.</div>
+<h2>Contents</h2>
+<ol class="toc">
+<li>The problem in plain words</li><li>What CyberArena is (the 60-second version)</li><li>Words you must know (glossary part 1)</li><li>The whole system on one page</li>
+<li>The engine: Blue, Critic, Forensics</li><li>The maths of a verdict (worked example)</li><li>How the engine grew: versions v0 to v7</li><li>The Kaveri plant</li>
+<li>Test data: scenario sets and fairness rules</li><li>How we measure: metrics explained</li><li>The results, and how far to trust them</li><li>Real datasets and the real controller</li>
+<li>The AI helper and LangGraph</li><li>Dual mode: AI on or off</li><li>Live monitoring and n8n alerts</li><li>The two websites and their design</li>
+<li>Benchmarks against baselines, and standards</li><li>Everything we did, in order</li><li>How to run, test and shut it all down</li><li>Git, branches and secrets</li>
+<li>What is missing and what to do next</li><li>Viva: hard questions with answers</li><li>Glossary (full)</li>
+</ol>
+<h1>1. The problem in plain words</h1>
+<div class="box dumb"><b class="t">In plain words</b>
+Think of a factory as a big machine room, and of its computers as a nervous system. A security system watches that nervous system the way a smoke alarm watches a kitchen. The trouble: the alarm goes off every time someone makes toast. In a factory, "toast" is an engineer legitimately changing a temperature or updating a controller. To a simple alarm, an engineer changing a setting looks exactly like a hacker changing a setting. So security staff get hundreds of alerts a day and almost all are false alarms. People then stop trusting the alarm, and the one real attack gets missed. This is called <b>alert fatigue</b>.</div>
+<p><b>What the factory actually is.</b> Factories, water plants and power stations are run by <b>industrial control systems</b>. A small rugged computer called a <b>PLC</b> (programmable logic controller) reads sensors (temperature, pressure, level) and drives machines (heaters, pumps, conveyor belts). People watch and steer it from a screen called an <b>HMI</b> (human-machine interface) or <b>SCADA</b> console. A separate <b>safety system</b> (SIS) shuts everything down if something gets dangerous. All of that is "OT" (operational technology). The office computers around it are "IT". Attackers often enter through IT and walk down into OT.</p>
+<h2>Why a plain alarm is not enough</h2>
+<table><tr><th>What happened</th><th>What a simple alarm sees</th><th>What is really true</th></tr>
+<tr><td>Engineer Sneha raises tank temperature by 2 degrees at 10:00</td><td>"Setpoint changed on the PLC" - ALERT</td><td>She holds an approved work order for exactly that. Harmless.</td></tr>
+<tr><td>A stranger from the internet changes the same setting at 03:00</td><td>"Setpoint changed on the PLC" - ALERT</td><td>No work order, wrong person, wrong place. An attack.</td></tr>
+<tr><td>An engineer with a valid ticket changes a <i>different</i> setting than the ticket allows</td><td>"Setpoint changed" - ALERT</td><td>Ticket abuse. Looks legitimate, is not.</td></tr></table>
+<p>The three alerts are identical to the alarm. What separates them is <b>context</b>: who did it, from where, and was it approved on paper. CyberArena's whole idea is to bring that context in automatically.</p>
+<div class="box tech"><b class="t">Technically</b>This is alert triage for ICS/OT intrusion detection. Detection (a rule or anomaly model firing) is cheap and has high recall but very high false-positive rate: our rule-based baseline scores 100% recall and 75% to 100% false-alarm rate on our sets. Triage is the decision "is this alert a real compromise?" taken after investigation. Published ICS datasets (HAI, SWaT, KIT S7) carry no change-management records, so almost no prior work uses tickets; that gap is what the <b>Critic</b> agent addresses. We have not done a literature review, so we do not claim novelty.</div>
+
+<h1>2. What CyberArena is (the 60-second version)</h1>
+<div class="box dumb"><b class="t">In plain words</b>
+CyberArena is a <b>read-only assistant</b> that sits beside the plant. When an alert arrives it investigates like a careful human analyst would, using three "helpers" (agents):
+<ul><li><b>Blue</b> reads the logs and scores every suspicious clue.</li><li><b>Critic</b> acts like a sceptical colleague: "was there a work order? is this person allowed? did they stay inside what was approved?" It can clear an alert that Blue is worried about, or refuse to be fooled by a ticket that does not really cover the change.</li><li><b>Forensics</b> writes the story in time order with each sentence tied to evidence.</li></ul>
+Then a human approves the report. The assistant <b>never changes anything</b> in the plant. The decision is made by a transparent points system (like a scorecard), not by a chatbot's opinion.</div>
+<div class="box tech"><b class="t">Technically</b>
+Verdict = logistic function of a weighted evidence sum: <span class="mono">confidence = sigmoid((BIAS + sum(weights)) / TEMP)</span>, <span class="mono">BIAS = -1.0, TEMP = 2.5</span>, incident if confidence ≥ <span class="mono">THRESHOLD = 0.6</span> (<span class="mono">core/evidence.py</span>). Positive weights support "malicious", negative weights support a benign explanation. Weights are hand-set judgement calls, not learned (we tried learning them: it did worse, kept as a negative result). An LLM, when enabled, only reads/flags/explains; a test enforces that no write tool exists (<span class="mono">core/gateway.py</span>, read-only and audited).</div>
+<h2>What we added to the original project</h2>
+<p>The starting point (branch <span class="mono">phase-3</span>) was a working engine, a simulated plant ("Kaveri") and two consoles. Over this project we added: a merge with a friend's stronger Critic (v6), the combined engine v7, a learned-weights experiment, a digital twin, a real OpenPLC controller, real-dataset runs, an AI helper (ticket reader, review flag, plain-English explainer, an LLM judge that did not help), a LangGraph orchestration with a human-review step, a runtime AI on/off switch, a live always-on monitor with signed n8n alerts, an upload-your-own-logs triage API, two redesigned websites, real-data charts, a dual-mode benchmark against baselines, and a standards mapping. Part 18 lists these in order.</p>
+
+<h1>3. Words you must know</h1>
+<table><tr><th>Word</th><th>Plain meaning</th><th>Technical note</th></tr>
+<tr><td>ICS / OT</td><td>The computers that run machines, as opposed to office IT</td><td>Industrial control systems; operational technology</td></tr>
+<tr><td>PLC</td><td>Small rugged computer that runs one machine</td><td>Holds logic (a program) and parameters such as setpoints; speaks Modbus</td></tr>
+<tr><td>HMI / SCADA</td><td>The operator's screen and supervisory system</td><td>Supervisory layer, Purdue level 2</td></tr>
+<tr><td>SIS</td><td>Safety system that forces a shutdown when things get dangerous</td><td>Safety-instrumented system; a "bypass" turns the protection off</td></tr>
+<tr><td>Setpoint</td><td>The value a controller aims for, e.g. 72 °C</td><td>Parameter written to the PLC, e.g. <span class="mono">temp_sp</span></td></tr>
+<tr><td>Work order / ticket</td><td>Written approval to change something: who, what, when, how far</td><td>Change ticket: holder, asset, window, change type, approved values (documented as <b>maxima</b>)</td></tr>
+<tr><td>Alert</td><td>A flag raised by a detection rule</td><td>We build one from a burst of suspicious events</td></tr>
+<tr><td>Triage</td><td>Deciding which alerts matter</td><td>Binary decision: incident or not</td></tr>
+<tr><td>False alarm (FP)</td><td>Harmless thing called an attack</td><td>False positive</td></tr>
+<tr><td>Missed attack (FN)</td><td>Real attack called harmless</td><td>False negative</td></tr>
+<tr><td>Purdue model</td><td>Five layers from office (L4) to machine (L0)</td><td>L4 enterprise, L3 operations, L2 supervisory, L1 control, L0 process</td></tr>
+<tr><td>MITRE ATT&CK for ICS</td><td>Public catalogue of attacker techniques</td><td>We tag evidence with technique IDs (e.g. T0836 Modify Parameter, T0880 Loss of Safety)</td></tr>
+<tr><td>Agent</td><td>A program that performs one role in an investigation</td><td>Blue, Critic, Forensics here; deterministic, not LLMs</td></tr>
+<tr><td>LLM</td><td>A chatbot-style language model</td><td>Used only for reading text, flagging, explaining; never decides</td></tr>
+<tr><td>LangGraph</td><td>A library that runs a workflow as a graph of steps</td><td>Orchestrates prepare, blue, critic, route, adjudicate, forensics, report, review</td></tr>
+<tr><td>Held-out / clean set</td><td>Test written and frozen before the engine ran on it</td><td>Hash recorded in <span class="mono">paper/scenario_freeze.txt</span></td></tr>
+<tr><td>Development / post hoc set</td><td>Test the engine was adjusted after seeing</td><td>Scores flatter the engine; do not quote as generalisation</td></tr></table>
+
+<h1>4. The whole system on one page</h1>
+<figure>
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b19"/></marker></defs>
+<g stroke="#1b1b19" stroke-width="1.6" fill="#fff">
+<rect x="10" y="20" width="150" height="120" rx="10" fill="#f6f3ec"/><rect x="200" y="20" width="150" height="120" rx="10" fill="#e7f3ea"/><rect x="390" y="20" width="170" height="120" rx="10" fill="#fdf0e4"/><rect x="600" y="20" width="150" height="120" rx="10" fill="#eef0f3"/>
+<rect x="200" y="190" width="360" height="130" rx="10" fill="#fdf0e4"/><rect x="10" y="190" width="150" height="130" rx="10" fill="#f6f3ec"/><rect x="600" y="190" width="150" height="130" rx="10" fill="#eef0f3"/>
+<rect x="10" y="360" width="340" height="60" rx="10" fill="#e7f3ea"/><rect x="390" y="360" width="360" height="60" rx="10" fill="#eef0f3"/></g>
+<g stroke="#1b1b19" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M160 80H198"/><path d="M350 80H388"/><path d="M560 80H598"/><path d="M475 142V188"/><path d="M280 142V188"/><path d="M160 255H198"/><path d="M560 255H598"/><path d="M280 322V358"/><path d="M670 142V188"/></g>
+<g font-weight="700"><text x="85" y="42" text-anchor="middle">Kaveri plant</text><text x="275" y="42" text-anchor="middle">Adapters</text><text x="475" y="42" text-anchor="middle">Alert builder</text><text x="675" y="42" text-anchor="middle">Triggers</text>
+<text x="380" y="212" text-anchor="middle">Engine, run through LangGraph</text><text x="85" y="212" text-anchor="middle">Tickets / work orders</text><text x="675" y="212" text-anchor="middle">Verdict + report</text><text x="180" y="382" text-anchor="middle">AI helper (optional)</text><text x="570" y="382" text-anchor="middle">Websites and owner alerts</text></g>
+<g fill="#4a4741"><text x="85" y="64" text-anchor="middle">simulated process</text><text x="85" y="80" text-anchor="middle">+ real OpenPLC option</text><text x="85" y="96" text-anchor="middle">Modbus, logs,</text><text x="85" y="112" text-anchor="middle">staff accounts</text>
+<text x="275" y="64" text-anchor="middle">CSV, JSON, syslog,</text><text x="275" y="80" text-anchor="middle">Zeek, tickets</text><text x="275" y="96" text-anchor="middle">become one</text><text x="275" y="112" text-anchor="middle">event format</text>
+<text x="475" y="64" text-anchor="middle">groups events into</text><text x="475" y="80" text-anchor="middle">bursts; builds the</text><text x="475" y="96" text-anchor="middle">alert and its</text><text x="475" y="112" text-anchor="middle">5-minute context</text>
+<text x="675" y="64" text-anchor="middle">detection rules or</text><text x="675" y="80" text-anchor="middle">process alarms start</text><text x="675" y="96" text-anchor="middle">an investigation</text>
+<text x="380" y="240" text-anchor="middle">prepare, Blue, Critic, route,</text><text x="380" y="258" text-anchor="middle">(optional AI judge), Forensics,</text><text x="380" y="276" text-anchor="middle">report, (human review)</text><text x="380" y="300" text-anchor="middle" font-style="italic">verdict = weighted evidence, not an LLM</text>
+<text x="85" y="238" text-anchor="middle">who may do what,</text><text x="85" y="254" text-anchor="middle">windows, limits</text><text x="85" y="270" text-anchor="middle">(AI can read the</text><text x="85" y="286" text-anchor="middle">free text)</text>
+<text x="675" y="238" text-anchor="middle">attack or cleared,</text><text x="675" y="254" text-anchor="middle">confidence, evidence,</text><text x="675" y="270" text-anchor="middle">timeline, steps</text><text x="180" y="402" text-anchor="middle">reads tickets, flags, explains</text><text x="570" y="402" text-anchor="middle">pages, charts, signed n8n message to the owner</text></g>
+</svg><figcaption>Figure 1. Data flows left to right and top to bottom. Nothing flows back into the plant.</figcaption></figure>
+<h2>The processes and their doors (ports)</h2>
+<table><tr><th>What</th><th>Address</th><th>Job</th></tr>
+<tr><td>Kaveri plant API</td><td>127.0.0.1:8000</td><td>The pretend factory: process state, logs, logins</td></tr>
+<tr><td>Developer / range API</td><td>127.0.0.1:8100 (token <span class="mono">arena-dev-token</span>)</td><td>Switch breach points, run scenarios, reset; the agent never gets this token</td></tr>
+<tr><td>Modbus (built-in PLC)</td><td>127.0.0.1:5020</td><td>Industrial protocol the controller speaks</td></tr>
+<tr><td>Real OpenPLC (optional)</td><td>Modbus 127.0.0.1:1503, web 8081</td><td>Real open-source controller in a Docker container</td></tr>
+<tr><td>Agent API</td><td>127.0.0.1:8200</td><td>The investigation service (FastAPI)</td></tr>
+<tr><td>CyberArena website</td><td>localhost:5192</td><td>Pages for the agent; proxies <span class="mono">/agent/*</span> to 8200</td></tr>
+<tr><td>Kaveri website</td><td>localhost:5191</td><td>The plant's own console and login</td></tr>
+<tr><td>n8n (optional, not installed)</td><td>localhost:5678</td><td>Where owner alerts would go</td></tr></table>
+<div class="box tech"><b class="t">Why localhost and not 127.0.0.1?</b>They are the same machine. We bind servers to <span class="mono">127.0.0.1</span> so they are reachable only from this computer (a server on <span class="mono">0.0.0.0</span> would be visible to the whole network; we found and fixed two such exposures). We show <span class="mono">localhost</span> in URLs because it is friendlier to read. The notifier refuses non-local webhook addresses unless <span class="mono">N8N_ALLOW_REMOTE=1</span>.</div>
+<h1>5. The engine: Blue, Critic, Forensics</h1>
+<div class="box dumb"><b class="t">In plain words</b>Imagine a detective team of three. <b>Blue</b> walks the crime scene and writes down every odd thing with a number for how suspicious it is. The <b>Critic</b> goes through the paperwork: is there a permit, is this person allowed, did they stay inside the permit? Paperwork that explains the odd things <i>reduces</i> suspicion; missing or abused paperwork <i>increases</i> it. <b>Forensics</b> then writes the story in order. Finally the numbers are added up and compared with a bar (0.6). Above the bar it is called an attack; below it, cleared.</div>
+<h2>Step by step (what the code does)</h2>
+<ol>
+<li><b>Normalise.</b> Adapters (<span class="mono">src/cyberarena/adapters/</span>) turn CSV, JSON, syslog and Zeek logs and ticket spreadsheets into one canonical event format: time, host, kind (auth, config, network, scan, file, process, process_state, alert), and attributes (who, from where, which parameter, old and new value...). <span class="mono">core/normalise.py</span>.</li>
+<li><b>Build the alert.</b> <span class="mono">engine.build_alert</span> and <span class="mono">alert_windows</span> pick the suspicious event(s) and cut a window of context (lookback 300 s, tail 60 s). Alerts that occur within a gap (default 300 s) are merged into one incident.</li>
+<li><b>Blue investigates.</b> Each event is passed through <span class="mono">signal_for_event</span> (<span class="mono">core/evidence.py</span>) which returns an evidence code and weight. Examples from the code:</li></ol>
+<table><tr><th>Evidence code</th><th>Weight</th><th>Meaning</th></tr>
+<tr><td>plc_config_change</td><td>+1.5 (+0.6 if beyond engineering limits)</td><td>A controller parameter was changed</td></tr>
+<tr><td>plc_logic_change</td><td>+1.8</td><td>The controller program was replaced</td></tr>
+<tr><td>safety_bypass</td><td>+2.0 over the network, +1.5 otherwise</td><td>Safety interlock was bypassed</td></tr>
+<tr><td>default_credentials_login</td><td>+1.0</td><td>Login with a factory-default account</td></tr>
+<tr><td>login_external_anomalous</td><td>+1.5</td><td>Remote login from the internet without MFA</td></tr>
+<tr><td>suspicious_process</td><td>+1.5</td><td>Unexpected script on an engineering host</td></tr>
+<tr><td>credential_file_access</td><td>+1.0</td><td>A file holding credentials was read</td></tr>
+<tr><td>new_network_path</td><td>+0.4 to +0.7</td><td>A new connection between network zones</td></tr>
+<tr><td>scan_activity / internal_enumeration</td><td>+0.6 / +0.8</td><td>Port scan from outside / inside</td></tr>
+<tr><td>process_deviation</td><td>+0.8</td><td>A process value passed its alarm limit</td></tr>
+<tr><td>ids_alert</td><td>+0.5 to +2.0 by severity</td><td>A third-party detector's alert (engine v7 reads these)</td></tr></table>
+<ol start="4"><li><b>Critic checks the paperwork</b> (<span class="mono">core/investigate.py</span>). It looks up the acting user's ticket and compares. Real codes and weights:</li></ol>
+<table><tr><th>Critic code</th><th>Weight</th><th>Meaning</th></tr>
+<tr><td>maintenance_match</td><td>-3.0</td><td>An approved maintenance window for this asset exists</td></tr>
+<tr><td>user_authorized_ticket</td><td>-3.0</td><td>User is authorised for the asset and holds the ticket</td></tr>
+<tr><td>user_authorized</td><td>-1.0</td><td>Authorised by role but no ticket</td></tr>
+<tr><td>scope_within</td><td>-0.5</td><td>Every changed parameter is within the ticket's approved value</td></tr>
+<tr><td>maintenance_none</td><td>+1.2</td><td>No approved ticket or window</td></tr>
+<tr><td>user_unauthorized</td><td>+1.5</td><td>User is not authorised for the asset</td></tr>
+<tr><td>scope_exceeded</td><td>voided credit + 1.0</td><td>Change went beyond the ticket (ticket abuse)</td></tr>
+<tr><td>ticket_not_holder</td><td>+2.0 (v4+)</td><td>The window belongs to someone else</td></tr>
+<tr><td>safety_bypass_unauthorised</td><td>+2.0</td><td>Safety bypass without a valid safety ticket (v6)</td></tr>
+<tr><td>ticket_signature_invalid</td><td>+1.0</td><td>A signed ticket was tampered with</td></tr></table>
+<ol start="5"><li><b>Forensics</b> builds the timeline and impact; the report lists the evidence, the alternatives considered (attack versus legitimate maintenance), MITRE technique tags and suggested next steps (from playbooks).</li>
+<li><b>Verdict.</b> Sum the weights, apply the formula, compare with 0.6.</li></ol>
+<div class="box warn"><b class="t">Honest limit</b>The weights are hand-chosen by the team. They were tuned while writing the first scenario set, so scores on that set measure the mechanism, not generalisation. This is why the project keeps held-out sets and labels every number clean or post hoc.</div>
+<h2>Safety properties we enforce</h2>
+<ul><li><b>Read-only.</b> There is no write tool. A test (<span class="mono">tests/</span>) fails if one is added. All access to the plant goes through a read-only audited gateway (<span class="mono">core/gateway.py</span>).</li>
+<li><b>Ground truth never reaches the engine.</b> Scenario labels are read only after every system has answered (<span class="mono">bench/runner.py</span>).</li>
+<li><b>Auditable.</b> Every step is recorded; an optional audit trail is signed with the post-quantum ML-DSA-65 scheme, and tickets can be signed (teammate's work, <span class="mono">integrity/</span>).</li>
+<li><b>Deterministic.</b> Same input, same verdict. That is what makes it testable and lets the AI-off graph equal the plain engine case for case.</li></ul>
+
+<h1>6. The maths of a verdict (worked example)</h1>
+<div class="box dumb"><b class="t">In plain words</b>It is a scoreboard. Suspicious things add points, explanations subtract points. A "squashing" function turns the total into a probability-like number between 0 and 1. Above 0.6 means "treat as attack".</div>
+<p>Take two illustrative runs using the real weights above. (A real run adds whatever other events were in the window; these keep it small.)</p>
+<table><tr><th>Case</th><th>Evidence added</th><th>Sum</th><th>Score = -1 + sum</th><th>score / 2.5</th><th>Confidence</th><th>Verdict</th></tr>
+<tr><td><b>A.</b> Unticketed setpoint change by someone not authorised</td><td>plc_config_change +1.5, maintenance_none +1.2, user_unauthorized +1.5</td><td class="num">+4.2</td><td class="num">+3.2</td><td class="num">1.28</td><td class="num">0.78</td><td><b>Attack</b> (≥ 0.6)</td></tr>
+<tr><td><b>B.</b> Same change, approved ticket, authorised holder, inside limit</td><td>plc_config_change +1.5, maintenance_match -3.0, user_authorized_ticket -3.0, scope_within -0.5</td><td class="num">-5.0</td><td class="num">-6.0</td><td class="num">-2.40</td><td class="num">0.08</td><td><b>Cleared</b></td></tr></table>
+<div class="box tech"><b class="t">Technically</b><span class="mono">sigmoid(x) = 1/(1+e^-x)</span>. Confidence 0.6 corresponds to <span class="mono">x = ln(0.6/0.4) = 0.405</span>, i.e. a total score of about +1.01. The Critic's -3.0 credits are large on purpose: a valid, matching ticket should be able to outweigh several suspicious signals. The upgrades in v4 to v6 exist precisely because attackers can abuse that: a ticket's credit is withdrawn in proportion to the evidence it cannot explain (v4), cancelled by foothold signs (default-credential login, suspicious script) (v5), and so on.</div>
+<h2>What "ticket abuse" means, with a concrete case</h2>
+<p>An engineer holds a ticket allowing <span class="mono">temp_sp</span> up to 74. At the same time someone raises the conveyor speed and, from an unusual source host, downloads new logic. A naive Critic sees "ticket exists" and clears everything. Engine v4's rule "<b>a ticket explains only what it covers</b>" removes most of the credit for the changes the ticket did not list. v5 adds "a remote login without MFA is never excused by a ticket" and "a logic download from a host that is not an engineering workstation counts against the change". v6 adds that a safety bypass needs a valid safety-interlock ticket held by the actor.</p>
+
+<h1>7. How the engine grew: versions v0 to v7</h1>
+<div class="box dumb"><b class="t">In plain words</b>Each time the engine failed on some tests, we studied the failures and added one new rule. But a rule that fixes the tests you studied proves nothing about new tests, so we always wrote a <i>fresh</i> test set afterwards. The versions are kept so every old number can be regenerated.</div>
+<table><tr><th>Version</th><th>Built from</th><th>What it added</th></tr>
+<tr><td>v0</td><td>first benchmark</td><td>Critic as first frozen: ticket, authorisation and scope checks</td></tr>
+<tr><td>v1</td><td>set 1 failures</td><td>Prefer the acting user's ticket; judge only that user's writes</td></tr>
+<tr><td>v2</td><td>set H failures</td><td>Millisecond times; self-approved tickets and ticketed changes from outside the network do not vouch; unlisted parameters are out of scope. <b>Library default.</b></td></tr>
+<tr><td>v3</td><td>set H2 failures</td><td>Documentation tickets do not reach other assets; genuine reverts allowed; tickets beyond engineering limits do not vouch</td></tr>
+<tr><td>v4</td><td>set H3 failures</td><td>A ticket explains only what it covers; "ticket held by someone else" weighs 2.0</td></tr>
+<tr><td>v5</td><td>sets H3, H4 failures</td><td>Revert logic, foothold (default login / suspicious script withdraws all ticket credit), MFA (remote login without MFA never excused), source (logic from non-engineering host counts against), review-advised flag</td></tr>
+<tr><td>v6</td><td>fuzz set FZ1 failures</td><td>Safety bypass needs a valid safety ticket; authorisation by role alone does not excuse an unticketed change</td></tr>
+<tr><td>v2a</td><td>our hybrid/UI branch</td><td>v2 plus Blue reads third-party detector alerts (<span class="mono">ids_alert</span>)</td></tr>
+<tr><td><b>v7</b></td><td>the merge</td><td>v6 plus detector-alert reading. <b>The website and demo run v7.</b></td></tr></table>
+<div class="box tech"><b class="t">Technically</b>Versions are gated by <span class="mono">core/version.py</span> (<span class="mono">v1()</span> to <span class="mono">v6()</span>, <span class="mono">alerts()</span>). The code default is v2 on purpose, because every published number used it; select v7 with <span class="mono">CYBERARENA_ENGINE=v7</span> (the demo sets it). Rule: a new behaviour is a new version name, and re-running v0 to v6 on stored sets must give identical verdicts. After the merge we confirmed 21 stored runs unchanged.</div>
+<h2>Merging a friend's branch</h2>
+<p>A friend upgraded the Critic on branch <span class="mono">critic-v6</span> while we built the hybrid/UI work. We merged both into local branch <span class="mono">merge-critic-v6</span>, renaming our "v3" to "v2a" to avoid a name clash, and wrote <span class="mono">scripts/merge_matrix.py</span> to score every engine on every set with identical commands. Result: v7 is at least as good as v2 on every set, 100/100/0 (accuracy / recall / false alarms) on the clean sets H5 and FZ2 versus 67/50/17 and 74/58/0 for v2, and 7 of 7 on the CybICS recording (v6 alone: 3 of 7). All 18 live scenarios were also correct under v7.</p>
+
+<h1>8. The Kaveri plant</h1>
+<div class="box dumb"><b class="t">In plain words</b>Kaveri Process Industries is a pretend drinks factory (Line 2, bottle filling). It exists so the assistant has something safe to investigate. It has real-looking controls: a heated mixing tank, a pump, a conveyor belt, a controller and a safety system. We can deliberately switch on weaknesses (like a default password) and then launch an attack or a harmless maintenance job and see whether the assistant tells them apart.</div>
+<ul><li><b>Physics.</b> A Python model changes temperature, pressure, tank level, conveyor speed and motor current over time, so a changed setting really moves the numbers (<span class="mono">range/kaveri/plant/sim.py</span>).</li>
+<li><b>Controller.</b> Built-in PLC over Modbus (port 5020) or a <b>real OpenPLC v3 runtime</b> in a Docker container (<span class="mono">scripts/openplc_testbed.sh</span>, Modbus 1503). The website can switch between them live (<span class="mono">plc_bridge.switch()</span>); <span class="mono">scripts/compare_plc.py</span> checks the two behave alike.</li>
+<li><b>People.</b> Six real demo accounts (seed in <span class="mono">range/kaveri/seed.py</span>): Pranav Nair (operator), Sneha Iyer (process engineer, remote so needs a second login step), Rohan Mehta (maintenance supervisor), Meera Rao (IT administrator), Ananya Kulkarni (planner), Karthik Desai (maintenance technician). There are also deliberately weak accounts (default admin, shared operator, vendor service account).</li>
+<li><b>Breach points.</b> Eleven switchable weaknesses B1 to B11 from the office network down to the machine (for example remote portal without MFA, default ERP admin, vendor credentials left on a file share, work-order approval without authorisation check, dual-homed historian, a route to the safety bypass bit). The developer API turns them on/off; presets include "all vulnerable" and "all patched".</li>
+<li><b>Scenarios.</b> Attacks (unauthorised login, credential theft then script, lateral movement from IT to OT, unauthorised logic download, setpoint abuse, safety bypass over the network...) and normal-but-tricky work (approved temperature adjustment, approved conveyor speed-up...). The website runs 18 of them live (<span class="mono">/agent/demo/*</span>).</li>
+<li><b>Background noise.</b> Simulated staff keep logging in, acknowledging alarms and reading reports (3 to 7 noise events per tick) so an attack hides in realistic traffic.</li></ul>
+<div class="box tech"><b class="t">Technically</b>Two independent services that only talk over the network: plant (API 8000, developer API 8100, Modbus 5020) and agent (API 8200). The agent fetches events and tickets through the plant's evidence API, never the developer token (the demo strips secrets from child processes). Swap the plant for a real log source and the agent is unchanged. The plant came from a teammate's "KPI-main" and should be credited in the licence decision.</div>
+<h1>9. Test data: scenario sets and fairness rules</h1>
+<div class="box dumb"><b class="t">In plain words</b>To know if the assistant is any good we need many example incidents where we <i>know</i> the right answer. We wrote them ourselves with a generator (families of scenarios, each repeated with different random details). The danger is cheating by accident: if you tweak the engine until it passes your own exam, a good score means nothing. So we follow exam rules: lock a new exam first (we record a fingerprint of it, called a hash), then run the engine once, then report whatever happens.</div>
+<table><tr><th>Set</th><th>Size</th><th>What it is</th><th>Status for v7</th></tr>
+<tr><td>1</td><td>32 families, 160 cases</td><td>Original development set</td><td>development (post hoc)</td></tr>
+<tr><td>H</td><td>24 families, 120</td><td>Held-out set for v1/v2</td><td>development for v2</td></tr>
+<tr><td>H2</td><td>16, 80</td><td>Clean for v2; later used to develop v3</td><td>development</td></tr>
+<tr><td>H3, H4</td><td>80 each</td><td>Written to expose the ticket-abuse weaknesses; used to develop v4 and v5</td><td>development</td></tr>
+<tr><td><b>H5</b></td><td>24 families, 120</td><td>Frozen before v5/v6 ran; attack families probe each upgrade</td><td><b>clean</b> (favourable by construction)</td></tr>
+<tr><td>FZ1</td><td>300</td><td>Fuzz set: cases generated from combinations of ticket type, window, holder, action, source host, MFA and foothold; truth comes from a <i>written policy</i> P1 to P9</td><td>development (v6 was built from it)</td></tr>
+<tr><td><b>FZ2</b></td><td>300</td><td>New fuzz seed, frozen before v6 ran</td><td><b>clean</b></td></tr>
+<tr><td>HD</td><td>8 families, 40</td><td>Detector-alert cases, written to exercise the v2a fix</td><td>purpose-built</td></tr>
+<tr><td>MT</td><td>8 cases</td><td>Tickets whose limits are written as free text</td><td>purpose-built</td></tr></table>
+<h2>The nine written policy rules (P1 to P9)</h2>
+<p>The fuzz sets get their right answers from rules we wrote down, not from anyone's opinion: P1 an active ticket must cover the asset; P2 the actor must be the ticket holder; P3 the action must be one the ticket's change type covers; P4 the value must not exceed the approved maximum; P5 a remote session needs MFA; P6 logic may only be downloaded from an engineering workstation; P7 no foothold signs (default credentials, unexpected script); P8 a person cannot approve their own change; P9 a safety bypass only by the physical key under a safety ticket.</p>
+<div class="box warn"><b class="t">Honest limits of our test data</b>The sets were written by the same people who built the engine, not by someone outside the team. H5 deliberately contains cases built to test each upgrade. FZ2 shares FZ1's factor space and policy, so a 100% on FZ2 means "consistent with our own written policy", not "accurate on real attacks". A blind set from an outside person is the single most valuable missing piece.</div>
+
+<h1>10. How we measure: metrics explained</h1>
+<div class="box dumb"><b class="t">In plain words</b>Suppose 100 alerts arrive, 50 real attacks and 50 harmless. We count four things: attacks caught (<b>TP</b>), attacks missed (<b>FN</b>), harmless alerts wrongly called attacks (<b>FP</b>), and harmless alerts correctly left alone (<b>TN</b>). Everything else is arithmetic on those four.</div>
+<figure><svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="12"><g stroke="#1b1b19" stroke-width="1.6"><rect x="150" y="30" width="170" height="70" fill="#e7f3ea"/><rect x="320" y="30" width="170" height="70" fill="#fdf0e4"/><rect x="150" y="100" width="170" height="70" fill="#fbe3df"/><rect x="320" y="100" width="170" height="70" fill="#e8eef6"/></g>
+<g font-weight="700" text-anchor="middle"><text x="235" y="58">TP: attacks caught</text><text x="405" y="58">FP: false alarms</text><text x="235" y="128">FN: attacks missed</text><text x="405" y="128">TN: normal left alone</text></g><g text-anchor="middle" fill="#4a4741"><text x="235" y="78">real attack, called attack</text><text x="405" y="78">harmless, called attack</text><text x="235" y="148">real attack, called harmless</text><text x="405" y="148">harmless, called harmless</text><text x="235" y="20" font-weight="700" fill="#1b1b19">system says: ATTACK</text><text x="405" y="20" font-weight="700" fill="#1b1b19">system says: NORMAL</text></g><text x="20" y="70" font-weight="700">truth</text></svg><figcaption>Figure 2. The confusion matrix. Columns are the system's answer; the top row is attacks, bottom row harmless (labels inside each square say which).</figcaption></figure>
+<table><tr><th>Metric</th><th>Formula</th><th>What it tells you</th></tr>
+<tr><td>Accuracy</td><td>(TP+TN) / all</td><td>Share of all alerts decided correctly; misleading if attacks are rare</td></tr>
+<tr><td>Recall</td><td>TP / (TP+FN)</td><td>Of the real attacks, how many we caught</td></tr>
+<tr><td>False-alarm rate</td><td>FP / (FP+TN)</td><td>Of the harmless alerts, how many we wrongly raised (analyst workload)</td></tr>
+<tr><td>Precision</td><td>TP / (TP+FP)</td><td>Of the alerts we raised, how many were real</td></tr>
+<tr><td>F1</td><td>2PR/(P+R)</td><td>Balance of precision and recall</td></tr>
+<tr><td>MCC</td><td>(TP·TN − FP·FN)/√((TP+FP)(TP+FN)(TN+FP)(TN+FN))</td><td>One robust number from -1 to +1 even with unequal classes</td></tr>
+<tr><td>Alert reduction</td><td>(FP of rules − FP of system)/FP of rules</td><td>Share of the rule detector's false alarms removed</td></tr>
+<tr><td>Wilson 95% interval</td><td>closed-form for a proportion</td><td>The range the true rate probably lies in; wide when n is small</td></tr>
+<tr><td>McNemar exact test</td><td>binomial on discordant pairs</td><td>Whether two systems differ on the <i>same</i> cases by more than chance</td></tr></table>
+<div class="box tech"><b class="t">Technically</b>Implemented in <span class="mono">bench/stats.py</span> (<span class="mono">metrics</span>, <span class="mono">wilson</span> with exact bounds at k=0 and k=n, <span class="mono">mcnemar_exact</span>, <span class="mono">holm</span>, <span class="mono">bootstrap_ci</span>). Positive class = attack. Always read intervals before point values: an 8-case set has an interval of roughly ±30 points.</div>
+
+<h1>11. The results, and how far to trust them</h1>
+<h2>Engines on every set (accuracy / recall / false alarms, %)</h2>
+<p>Bold = clean for that engine (not developed on that set). From <span class="mono">results-merge/comparison.md</span>, five seeds per family.</p>
+<table><tr><th>Set</th><th>n</th><th>v2</th><th>v6</th><th>v7</th><th>No Critic (C)</th><th>Rules (A)</th></tr>
+<tr><td>1</td><td>160</td><td>99/99/0</td><td>99/99/0</td><td>99/99/0</td><td>78/94/38</td><td>66/100/69</td></tr>
+<tr><td>H</td><td>120</td><td>100/100/0</td><td>100/100/0</td><td>100/100/0</td><td>73/92/45</td><td>62/100/75</td></tr>
+<tr><td>H2</td><td>80</td><td><b>75/75/25</b></td><td>94/100/12</td><td>94/100/12</td><td>81/88/25</td><td>62/100/75</td></tr>
+<tr><td>H3</td><td>80</td><td><b>50/25/25</b></td><td>94/100/12</td><td>94/100/12</td><td>69/88/50</td><td>69/100/62</td></tr>
+<tr><td>H4</td><td>80</td><td><b>62/50/25</b></td><td>88/100/25</td><td>88/100/25</td><td>75/88/38</td><td>62/100/75</td></tr>
+<tr><td>H5</td><td>120</td><td><b>67/50/17</b></td><td><b>100/100/0</b></td><td><b>100/100/0</b></td><td>79/100/42</td><td>58/100/83</td></tr>
+<tr><td>FZ1</td><td>300</td><td><b>70/54/0</b></td><td>100/99/0</td><td>100/99/0</td><td>63/69/48</td><td>65/100/100</td></tr>
+<tr><td>FZ2</td><td>300</td><td><b>74/58/0</b></td><td><b>100/100/0</b></td><td><b>100/100/0</b></td><td>65/71/44</td><td>62/100/100</td></tr>
+<tr><td>HD</td><td>40</td><td><b>80/60/0</b></td><td><b>80/60/0</b></td><td>100/100/0</td><td>62/75/50</td><td>50/100/100</td></tr></table>
+<p>Read it like this: the rule detector catches everything (recall 100%) but raises a false alarm on 62% to 100% of harmless alerts. Agents without the Critic are only a little better. The Critic cuts false alarms to roughly zero on the clean sets while keeping recall, which is exactly the claimed benefit.</p>
+<div class="box warn"><b class="t">Do not over-claim</b>The 100% numbers are on sets whose authors also built the engine. They show the mechanism works on new instances of ideas we already had, not on attacks we did not think of. Also: v4 scored 81% on H3 (its source) but only 62% on fresh H4: gains on the set an upgrade came from are partly fit to it. We kept the negative results (learned weights did worse than hand-tuned; the LLM judge did not help).</div>
+<h2>The unflattering results we kept</h2>
+<ul><li>Public data without tickets (HyGrid-ICS): the three systems A, C, D tie (26 of 29 attacks, 0 false alarms) because the data is pure polling with no change management; this tests the pipeline, not the Critic.</li>
+<li>CybICS testbed (12 windows, <b>synthetic</b> tickets we added and labelled so): the Critic correctly cleared the authorised maintenance change that A and C false-alarmed on, but an earlier engine was fooled by an attack hidden inside a ticketed window (the ticket-abuse failure that motivated v4 to v6).</li>
+<li>Single LLM given the same records (zero-shot, one cheap model): 50% accuracy on both clean sets with low recall (8% and 24%): a weak but honest "just ask a chatbot" reference.</li></ul>
+
+<h1>12. Real datasets and the real controller</h1>
+<table><tr><th>Source</th><th>What it is</th><th>What we did and found</th></tr>
+<tr><td>HyGrid-ICS</td><td>Public dataset with Zeek network logs of a hybrid ICS testbed</td><td>43 short windows (29 attack, 14 benign). All systems 26/29 attacks, 0 false alarms. Tests portability, not the Critic.</td></tr>
+<tr><td>CybICS</td><td>Third-party open ICS testbed (Docker) with a recorded run</td><td>12 windows (7 attack, 5 benign), synthetic tickets declared as synthetic. Illustrative only (n=12).</td></tr>
+<tr><td>KIT S7</td><td>Zenodo PLC syslog dataset</td><td>Judged a poor fit; Zenodo blocked automatic download (we did not bypass it)</td></tr>
+<tr><td>HAI</td><td>Public process-anomaly dataset</td><td>Process data only, no tickets or logs for the Critic; used as a process-anomaly check</td></tr>
+<tr><td>OpenPLC</td><td>Real open-source PLC runtime</td><td>Runs in Docker; the website switches Kaveri to it live and the agent still works</td></tr></table>
+<p>The website can replay these recordings (<span class="mono">/agent/replay/*</span>, Proof page): choose a recorded window and watch the same pipeline run on real data.</p>
+
+<h1>13. The AI helper and LangGraph</h1>
+<div class="box dumb"><b class="t">In plain words</b>We added a language model, but kept it on a short leash. It <b>reads, flags and explains; it never decides</b>. Think of it as a very fast intern who can read messy handwriting on work orders and write friendly summaries, while the scoreboard (the engine) still makes the call.</div>
+<h2>What the AI does (and the measurements)</h2>
+<table><tr><th>Feature</th><th>What it does</th><th>Measured result</th></tr>
+<tr><td><b>Ticket reader</b></td><td>Turns a free-text work order ("raise up to 74 degrees") into structured limits the engine can check</td><td>Set MT accuracy 50% to 100% (recall 0 to 100); 25/25 on a hold-out of exact limits; 0 wrong values. Stronger models were not better (one widened a value). A flaw in the "from X to Y upper end" prompt was found and left frozen.</td></tr>
+<tr><td><b>Review flag</b></td><td>Adds a "needs a human look" banner for cases the engine cannot fully judge</td><td>Reason "ticket unjudged": 44% precision at finding engine errors; reason "uncertain band": 4% (= the base rate), so only the strong reason raises a banner</td></tr>
+<tr><td><b>Plain summary + Ask why</b></td><td>A deterministic plain-English summary; "Ask why" answers questions grounded in the evidence</td><td>0 invented numbers in 60 answers; a guard withholds answers that contradict the verdict; prompt-injection success 0 of 18</td></tr>
+<tr><td><b>LLM judge</b> (opt-in)</td><td>A second opinion that may add a bounded evidence weight</td><td><b>Did not help</b>: H2 75% to 71%, false alarms 25% to 38%; under v7 pooled 92/100/17 vs 88/100/24. Off by default (<span class="mono">HYBRID_JUDGE=on</span>).</td></tr></table>
+<div class="box tech"><b class="t">Technically</b>Code in <span class="mono">src/cyberarena/hybrid/</span>: <span class="mono">ticket_reader.py</span>, <span class="mono">review.py</span>, <span class="mono">explain.py</span>, <span class="mono">assist.py</span>, <span class="mono">adjudicator.py</span>, <span class="mono">llmcall.py</span> (generic safe structured call: cache, circuit breaker after 3 failures, per-task stats, reasoning-model handling), <span class="mono">redact.py</span> (removes IPs, user names; levels off/standard/strict), <span class="mono">policy_text.py</span> (builds the site policy text from config). Default model <span class="mono">gpt-4.1-mini</span> per task (reader, explain, flag), call cap 25 per request. The model's output is parsed into a schema; hard evidence cannot be cleared by it; anything failing a guardrail falls back to the deterministic verdict.</div>
+<h2>LangGraph: the workflow as a graph</h2>
+<figure><svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="12"><defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b19"/></marker></defs>
+<g stroke="#1b1b19" stroke-width="1.6" fill="#f6f3ec"><rect x="8" y="50" width="78" height="40" rx="8"/><rect x="104" y="50" width="70" height="40" rx="8"/><rect x="192" y="50" width="70" height="40" rx="8"/><rect x="280" y="50" width="70" height="40" rx="8" fill="#fdf0e4"/><rect x="390" y="10" width="110" height="40" rx="8" fill="#e8eef6"/><rect x="390" y="100" width="110" height="40" rx="8"/><rect x="540" y="50" width="86" height="40" rx="8"/><rect x="644" y="50" width="100" height="40" rx="8" fill="#e7f3ea"/></g>
+<g stroke="#1b1b19" stroke-width="1.6" fill="none" marker-end="url(#b)"><path d="M86 70H102"/><path d="M174 70H190"/><path d="M262 70H278"/><path d="M350 62L388 34"/><path d="M350 80L388 116"/><path d="M500 30L538 62"/><path d="M500 120L538 80"/><path d="M626 70H642"/></g>
+<g text-anchor="middle" font-weight="700"><text x="47" y="75">prepare</text><text x="139" y="75">Blue</text><text x="227" y="75">Critic</text><text x="315" y="75">route</text><text x="445" y="35">adjudicate</text><text x="445" y="125">fast path</text><text x="583" y="75">forensics</text><text x="694" y="75">report</text></g>
+<text x="445" y="62" text-anchor="middle" fill="#4a4741" font-size="10">only if unsure + judge on</text><text x="694" y="112" text-anchor="middle" fill="#4a4741" font-size="10">then optional human review</text></svg><figcaption>Figure 3. The investigation graph (<span class="mono">hybrid/graph.py</span>). "Route" is a pure function of the evidence, not a model's decision.</figcaption></figure>
+<div class="box tech"><b class="t">Technically</b>Every node wraps an existing, tested engine stage (<span class="mono">core/investigate.py</span> is unmodified). Non-serialisable objects (the Run) live in a registry keyed by thread id, so any LangGraph checkpointer works. The final <span class="mono">review</span> node is an <span class="mono">interrupt</span>: the graph pauses until a person approves or reopens the case (<span class="mono">POST /agent/hybrid/decision</span>). Mode <span class="mono">deterministic</span> runs the same graph with its AI parts skipped.</div>
+
+<h1>14. Dual mode: AI on or off</h1>
+<div class="box dumb"><b class="t">In plain words</b>One switch decides whether the AI helper may be used. <b>On (hybrid)</b>: the AI can read messy work orders, flag cases and answer "why?". <b>Off</b>: nothing is ever sent to OpenAI; you get the same attack/cleared decisions, only the free-text work orders are not understood. We built this because the AI costs money, can underperform, and because the engine alone is already deterministic.</div>
+<ul><li><b>Every investigation goes through LangGraph in both modes</b> (live monitor, Check-your-logs, replay, investigation API). <span class="mono">hybrid.investigate_run</span> is the single entry point; mode comes from <span class="mono">hybrid/mode.py</span>, which sets <span class="mono">HYBRID_LLM</span> in the running process (applies instantly, resets on restart; make off the default by putting <span class="mono">HYBRID_LLM=off</span> in <span class="mono">.env</span>).</li>
+<li><b>Proof that off equals the plain engine:</b> <span class="mono">tests/test_dual_mode_graph.py</span> compares verdict, confidence and evidence codes against <span class="mono">engine.investigate_case</span> on every stored case of seed 1, and a second test makes sure no AI call happens in off mode even if a key is present.</li>
+<li><b>The website switch</b> (top bar) is a real on/off switch that flips immediately; it keeps one shared copy of the state so the header and the home page change together (an earlier version only changed after reload; fixed).</li>
+<li><b>API:</b> <span class="mono">GET/POST /agent/hybrid/mode</span> with <span class="mono">{"mode":"hybrid"|"off"}</span>.</li></ul>
+<div class="box warn"><b class="t">Cost note</b>The live monitor makes no AI call while the plant is quiet. Per alert at most a few small calls (reader, flag, optional "Ask why"), cached. Our benchmark's single-LLM baseline spent about 354,000 tokens in total, roughly a few tenths of a dollar at gpt-4.1-mini prices (my estimate; check your OpenAI usage page). Set a spend limit and rotate the key you pasted in chat.</div>
+<h1>15. Live monitoring and n8n alerts</h1>
+<div class="box dumb"><b class="t">In plain words</b>Until now you had to press a button to investigate. Now the assistant can watch the plant's log stream all day by itself. Ordinary activity (logins, polling, orders) scrolls by quietly. When a log line looks worth checking, it waits a few seconds to see if more suspicious lines follow (so one incident becomes one investigation), investigates, and only if it is a likely attack does it message the plant owner. Approved maintenance is investigated and shown on the page but does <b>not</b> page the owner.</div>
+<figure><svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="12"><defs><marker id="c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b19"/></marker></defs><g stroke="#1b1b19" stroke-width="1.6" fill="#f6f3ec"><rect x="6" y="30" width="96" height="56" rx="8"/><rect x="124" y="30" width="96" height="56" rx="8"/><rect x="242" y="30" width="96" height="56" rx="8" fill="#fdf0e4"/><rect x="360" y="30" width="96" height="56" rx="8" fill="#fdf0e4"/><rect x="478" y="30" width="96" height="56" rx="8"/><rect x="596" y="30" width="150" height="56" rx="8" fill="#e7f3ea"/></g><g stroke="#1b1b19" stroke-width="1.6" fill="none" marker-end="url(#c)"><path d="M102 58H122"/><path d="M220 58H240"/><path d="M338 58H358"/><path d="M456 58H476"/><path d="M574 58H594"/></g><g text-anchor="middle" font-weight="700"><text x="54" y="54">Watch</text><text x="172" y="54">Trigger</text><text x="290" y="54">Settle</text><text x="408" y="54">Investigate</text><text x="526" y="54">Decide</text><text x="671" y="54">Notify (signed)</text></g><g text-anchor="middle" fill="#4a4741" font-size="10"><text x="54" y="72">every 2 s</text><text x="172" y="72">rule hit / alarm</text><text x="290" y="72">wait 6 s</text><text x="408" y="72">LangGraph run</text><text x="526" y="72">attack? review?</text><text x="671" y="72">n8n + owner</text></g></svg><figcaption>Figure 4. The live monitor (<span class="mono">src/cyberarena/live/monitor.py</span>).</figcaption></figure>
+<h2>Details that matter</h2>
+<ul><li><b>Starts from now.</b> History already in the log is not re-checked, and each event is investigated only once (a later window never reaches back into events an earlier investigation covered). We found the opposite bug in testing: a harmless change right after an attack inherited the attack. Fixed and covered by a test.</li>
+<li><b>Trigger</b> = a detection-rule hit (<span class="mono">investigate.rule_based</span>) or a process alarm (value beyond its limit). <b>Settle</b> = 6 s after the last trigger of a burst. <b>Window</b> = up to 300 s of context.</li>
+<li><b>What is sent:</b> possible attack (high), needs a human look (medium), cleared (info, only if you tick "also tell me about cleared changes"), test. Payload is minimal: title, verdict, confidence, a plain summary, up to three reasons and next steps, and a link. No raw logs, no ground truth.</li>
+<li><b>Duplicates:</b> an identical verdict on the same asset with the same changed parameters and kinds of evidence inside 60 s is shown but not sent twice; at most 6 messages a minute; 2 retries on network or server errors (not on a 4xx).</li>
+<li><b>Signed:</b> header <span class="mono">X-CyberArena-Signature</span> = HMAC-SHA256 over <span class="mono">timestamp + "." + body</span>, plus a timestamp; receivers reject anything unsigned, altered or older than 5 minutes. Demo secret <span class="mono">cyberarena-local-demo</span>; change <span class="mono">N8N_WEBHOOK_SECRET</span> for anything real.</li>
+<li><b>Local only:</b> the notifier refuses non-local webhook URLs unless <span class="mono">N8N_ALLOW_REMOTE=1</span>.</li></ul>
+<h2>What we verified live (real plant, monitor not told what we triggered)</h2>
+<table><tr><th>We triggered</th><th>Verdict</th><th>Owner messaged?</th><th>Time</th></tr>
+<tr><td>Planned temperature adjustment (approved)</td><td>Cleared</td><td>No</td><td>about 8 s</td></tr>
+<tr><td>Approved conveyor speed-up</td><td>Cleared</td><td>No</td><td>about 8 s</td></tr>
+<tr><td>Temperature forced out of range</td><td>Attack</td><td>Yes</td><td>about 8 s</td></tr>
+<tr><td>Engineer exceeds the ticket</td><td>Attack</td><td>Yes</td><td>about 12 s</td></tr>
+<tr><td>Feed pump switched off</td><td>Attack</td><td>No (held by the 60 s duplicate cooldown)</td><td>about 10 s</td></tr></table>
+<div class="box warn"><b class="t">Honest limits</b>(1) We tested with a stand-in listener <span class="mono">scripts/fake_n8n.py</span> that verifies the signature, prints the owner's message and confirms back. <b>The real n8n files (<span class="mono">docker-compose.n8n.yml</span>, <span class="mono">n8n/</span>, <span class="mono">scripts/n8n_setup.sh</span>) have never run</b>: you told us not to install n8n and we did not. Tests only check they are well-formed and loopback-only. (2) The duplicate cooldown can hide a second, different incident on the same asset within a minute (the feed-pump row); we then added the changed parameters to the duplicate key but did not re-run that scenario. (3) The monitor's verdicts are the engine's; it adds no new accuracy claim.</div>
+<p>Other fixes found by testing: the demo's own pre-flight attack used to page the owner (the check now pauses the monitor and leaves the plant normal); the alert was named after the first suspicious machine (a firewall) instead of where the change happened (the controller).</p>
+
+<h1>16. The two websites and their design</h1>
+<h2>CyberArena (localhost:5192)</h2>
+<table><tr><th>Page</th><th>What it does</th></tr>
+<tr><td>Home</td><td>Hero with radar illustration, real-data charts, one colour band per page, the "log rain" game, the four-step idea, honest limits</td></tr>
+<tr><td>See it work</td><td>Pick one of 18 scenarios, run it on the live Kaveri plant, switch built-in/real OpenPLC controller, or replay real recordings; verdict with evidence</td></tr>
+<tr><td>Live</td><td>Start/stop watching, live log feed, plant chart, make-something-happen picker, alerts-over-time chart, alert details with Ask why, what the owner received</td></tr>
+<tr><td>Your logs</td><td>Upload your own logs and work orders; triage with an optional AI reading of free-text tickets</td></tr>
+<tr><td>Digital twin</td><td>Replay 32 scenarios with the plant physics beside what each system concluded (verdicts recomputed with the current engine at start-up)</td></tr>
+<tr><td>Proof</td><td>Heat grid of every engine on every set, false-alarm bars, outcome donut, real-recording replay, controller comparison</td></tr>
+<tr><td>Results</td><td>The full generated results page with trust labels</td></tr>
+<tr><td>How it works</td><td>The four steps, a glossary, what it is not</td></tr></table>
+<p>Wording rule: every page says it in plain language first, then adds a short "Technically:" line.</p>
+<h2>Kaveri plant (localhost:5191)</h2>
+<p>Home (rain background, floating icon bar, rotating headline, large line-art portrait that changes with the selected person, right-hand text list, notice card, edge tab, chat bubble with three answers), About the plant, Sign in ("Who is on shift?": six illustrated staff with different permissions), then Operations (live instruments and controls), Range Control (breach points, scenario launcher) and About.</p>
+<h2>How the design evolved (and why)</h2>
+<ol><li>First rebuild: four plain-language pages in a warm blush and vermilion style.</li>
+<li>You supplied a UI skill pack and two reference sites. We ran the skill's design-system tool, built shared design tokens, a dark glass theme and drawn people for Kaveri.</li>
+<li>You asked for each product to resemble its reference: Kaveri after a dark portfolio site, CyberArena after a letter-lab site. We recreated layout and behaviour with our own drawings (you told us the owners agreed; no image files were copied).</li>
+<li>A third reference (a warm snack-brand studio site) led to terracotta pages, outlined cards, condensed uppercase type, a ticker band, colour bands with giant ghost words and drawn objects.</li>
+<li>You disliked the brown, then the navy and cyan ("looks like AI slop"). Current look: light warm-stone page, charcoal top bar, one safety-orange signal colour, no blue.</li></ol>
+<div class="box tech"><b class="t">Technically</b>Shared source of truth in <span class="mono">design/</span>: <span class="mono">tokens.css</span> (RGB variables so Tailwind opacity works; <span class="mono">data-theme</span> light/dark; <span class="mono">data-product</span> arena/kaveri; reduced-motion and focus-visible rules), <span class="mono">tailwind.preset.js</span> (used by both apps), <span class="mono">avatars.ts</span> (six Kaveri staff and the mascot as inline SVG), <span class="mono">stickers.ts</span> (ten objects: shield, magnifier, ticket, padlock, controller, tank, bell, bottle, gauge, chart). Stack: React 18 + TypeScript + Vite + Tailwind. The twin and results pages are static HTML regenerated on every <span class="mono">demo up</span> (<span class="mono">scripts/export_twin_data.py</span>, <span class="mono">cyberarena summary</span>), which also writes <span class="mono">public/data/merge.json</span> and <span class="mono">dual.json</span> for the charts. Charts (<span class="mono">web-agent/src/Charts.tsx</span>) are hand-built SVG: grouped bars, donut, heat grid, timeline, confusion tiles, count-up numbers; every value is also text, never colour alone. Rules from the skill that we applied: 4.5:1 contrast on body text, 44 px touch targets, visible focus, SVG icons not emoji, responsive at 375/768/1024/1440, reduced motion.</div>
+<div class="box warn"><b class="t">Honest limits</b>The characters and objects are illustrations drawn in code, not photographs. Fonts load from Google Fonts when online and fall back to system fonts offline. Large decorative headlines on coloured bands are readable but are display text; I did not run an automated accessibility audit. The Kaveri pages were not re-checked after the last colour change.</div>
+
+<h1>17. Benchmarks against baselines, and standards</h1>
+<p>The dual-mode benchmark (<span class="mono">scripts/dual_mode_bench.py</span>, output <span class="mono">results-dual/</span>) runs six systems on identical stored cases, engine v7, seed 1: the rule detector (A), agents without the Critic (C), agents with the Critic as a plain call (D), the same through LangGraph with the AI off, with the AI on, and one LLM given the same records (E). Ground truth is read after every system has answered.</p>
+<table><tr><th>Set</th><th>Rules</th><th>No Critic</th><th>Critic (plain)</th><th>Graph, AI off</th><th>Graph, AI on</th><th>One LLM</th></tr>
+<tr><td>H5 (clean, 24) acc / false alarms</td><td>58 / 83</td><td>79 / 42</td><td>100 / 0</td><td>100 / 0</td><td>100 / 0</td><td>50 / 8 (recall 8)</td></tr>
+<tr><td>FZ2 (clean, 300)</td><td>62 / 100</td><td>65 / 44</td><td>100 / 0</td><td>100 / 0</td><td>100 / 0</td><td>50 / 8 (recall 24)</td></tr>
+<tr><td>HD (purpose-built, 8)</td><td>50</td><td>62</td><td>100</td><td>100</td><td>100</td><td>88</td></tr>
+<tr><td>MT (free-text orders, 8)</td><td>50</td><td>50</td><td>50</td><td>50</td><td><b>100</b></td><td>62</td></tr></table>
+<ul><li>Graph with AI off equals the plain engine on every case. The AI helps only where tickets are free text (MT). Against the rule detector the Critic's gain is large and significant (McNemar p=0.002 on H5, below 1e-30 on FZ2), but those are consistency checks, not real-world accuracy.</li>
+<li>The single-LLM baseline is a zero-shot, one-prompt reference with a cheap model; a better prompt or model could close part of the gap (not tried).</li></ul>
+<h2>Standards (docs/STANDARDS.md)</h2>
+<p>Our nine rules map to MITRE ATT&CK for ICS techniques (the tags are in the code) and, by my reading, to IEC 62443-3-3 requirement areas and NIST SP 800-82 themes.</p>
+<div class="box warn"><b class="t">Verify before quoting</b>The IEC 62443 and NIST column numbers are written from my knowledge, not checked against the standards (IEC 62443 is paywalled). Have someone with the text confirm them. CyberArena checks events against these rules after the fact; it implements and certifies nothing.</div>
+<p>Not done: comparison with an open-source OT detector (Zeek/Suricata ICS rules) or any commercial product (none can run on ticket-based bundles, and we will not quote vendor numbers measured on other data); STIX export; a blind scenario set; a real-plant pilot.</p>
+<h1>18. Everything we did, in order</h1>
+<table><tr><th>#</th><th>Step</th><th>Result</th></tr>
+<tr><td>1</td><td>Pulled branch <span class="mono">phase-3</span>, made it run, learned how it works</td><td>Working engine, plant, two consoles; one-command demo</td></tr>
+<tr><td>2</td><td>Chose improvements to impress teachers and industry</td><td>Plan: learned weights, Critic hardening, digital twin, real controller, real datasets</td></tr>
+<tr><td>3</td><td>Learned weights experiment</td><td>Did worse than hand-tuned: kept as a negative result</td></tr>
+<tr><td>4</td><td>Engine fix: Blue reads third-party detector alerts (v2a)</td><td>Fixed the CybICS ticketed-window miss; set HD written to exercise it</td></tr>
+<tr><td>5</td><td>Digital twin page</td><td>Replay of 32 scenarios beside the engine's verdicts</td></tr>
+<tr><td>6</td><td>Real OpenPLC testbed in Docker (you approved the privileged container)</td><td>Selectable controller; physics comparison script</td></tr>
+<tr><td>7</td><td>Real datasets: KIT S7 (poor fit), HyGrid-ICS and HAI (restored from your downloads)</td><td>HyGrid 26/29, no false alarms; KIT S7 dropped; the blocked Zenodo download was not bypassed</td></tr>
+<tr><td>8</td><td>Localhost-only hardening</td><td>All servers bind 127.0.0.1; fixed two network-wide exposures</td></tr>
+<tr><td>9</td><td>Upload-your-own-logs triage API and page</td><td>Check your logs, with samples</td></tr>
+<tr><td>10</td><td>Rebuilt the website for non-experts; live scenario runs; controller switch; real-recording replay</td><td>18 live scenarios; replay of CybICS and HyGrid</td></tr>
+<tr><td>11</td><td>OpenAI hybrid with LangGraph, redaction, guardrails; LLM judge tested</td><td>Judge did not help (kept opt-in)</td></tr>
+<tr><td>12</td><td>Merged the friend's critic-v6 branch with ours</td><td>Engine v7; clean sets 100/100/0; local branch <span class="mono">merge-critic-v6</span></td></tr>
+<tr><td>13</td><td>AI assistance: ticket reader, site rules from config, review flag, plain summary + Ask why, per-task models</td><td>Set MT 50% to 100%; explainer 0 invented numbers; branch <span class="mono">ai-assist</span></td></tr>
+<tr><td>14</td><td>Live monitor with signed n8n alerts, stand-in listener, Live page, untested real-n8n files</td><td>Attacks messaged in 8 to 12 s; branch <span class="mono">live-monitor</span></td></tr>
+<tr><td>15</td><td>Dual mode: runtime AI on/off switch; every investigation through LangGraph</td><td>AI-off graph equals plain engine (tested)</td></tr>
+<tr><td>16</td><td>Dual-mode benchmark vs baselines; standards mapping; results page and twin refreshed on every start</td><td><span class="mono">results-dual/</span>, <span class="mono">docs/STANDARDS.md</span></td></tr>
+<tr><td>17</td><td>Design: shared tokens, Kaveri people and portrait home, CyberArena bands, objects, charts, new navbar, live AI switch</td><td>Final look: light stone, charcoal bar, orange accent</td></tr>
+<tr><td>18</td><td>Pushed everything to the new GitHub branch <span class="mono">archit</span>; shut every service down; wrote this guide</td><td>259 tests pass</td></tr></table>
+<h2>Mistakes we made and fixed (worth telling an examiner)</h2>
+<ul><li>A stale-process bug: restarting the demo did not stop old servers, so old code kept answering. Fix: kill by port.</li>
+<li>Replay status could crash mid-update (a thread changed the data while it was being serialised). Fix: lock and snapshot.</li>
+<li>Two services listened on all network interfaces. Fix: bind to localhost and publish Docker ports on 127.0.0.1.</li>
+<li>The detector-alert fix was first called v3 on our branch and clashed with the friend's v3: renamed to v2a.</li>
+<li>Live monitor: duplicate alerts, a harmless change inheriting an earlier attack, the pre-flight check paging the owner, a missing import after a refactor. All fixed and covered by tests.</li>
+<li>Web: a colour name that did not exist made the top bar transparent; the AI switch only updated on reload. Both fixed.</li></ul>
+
+<h1>19. How to run, test and shut it all down</h1>
+<h2>First-time setup</h2>
+<pre>cd /Users/archit/Documents/FINAL_EL/Aigent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[all]"            # on Python 3.14 use PYTHONPATH=src
+cd web-agent && npm install && npm run build && cd ..
+cd web-plant && npm install && npm run build && cd ..</pre>
+<h2>Start (everything, one command)</h2>
+<pre>source .venv/bin/activate
+cyberarena demo up                 # plant, agent, both websites; runs engine v7; refreshes results page and twin
+cyberarena demo check              # pre-flight: runs a real attack and an investigation; should print ALL CHECKS PASSED
+# optional extras
+python scripts/fake_n8n.py         # stand-in for n8n on 127.0.0.1:5678 (prints the owner message)
+scripts/openplc_testbed.sh         # real OpenPLC controller in Docker (needs Docker running)</pre>
+<p>Open <span class="mono">http://localhost:5192</span> (CyberArena) and <span class="mono">http://localhost:5191</span> (Kaveri). Put the OpenAI key in the git-ignored <span class="mono">.env</span> as <span class="mono">OPENAI_API_KEY=...</span>; never paste it into code or chat.</p>
+<h2>Test and benchmark</h2>
+<pre>python -m pytest -q                                   # 259 tests
+CYBERARENA_ENGINE=v7 python scripts/dual_mode_bench.py --llm-baseline   # dual-mode benchmark (uses API tokens for the LLM baseline)
+python scripts/merge_matrix.py --report-only          # engine x set matrix
+cyberarena summary                                    # rebuild RESULTS.md, results page, chart data</pre>
+<h2>Shut everything down</h2>
+<pre># in the terminal running the demo: Ctrl+C. If anything is left over, kill by port:
+for p in $(lsof -nP -iTCP -sTCP:LISTEN | grep -E ":5191|:5192|:8000|:8100|:8200|:5020|:5678" | awk '{print $2}' | sort -u); do kill $p; done
+docker stop openplc-testbed                           # the real OpenPLC container</pre>
+<div class="box dumb"><b class="t">State right now</b>As requested, I stopped everything I started: the Kaveri plant, agent, both websites, the OpenPLC container and the stand-in listener. No project server is listening on any of the ports above. I left alone four other Docker containers named <span class="mono">cyberarena-cybics-*</span> (CybICS testbed) because I did not start them in this work; stop them yourself in Docker Desktop if you want them off.</div>
+<h2>Where things are</h2>
+<table><tr><th>Folder / file</th><th>What is in it</th></tr>
+<tr><td><span class="mono">src/cyberarena/core</span></td><td>Engine: schema, normalise, evidence, investigate, engine, gateway, version</td></tr>
+<tr><td><span class="mono">src/cyberarena/hybrid</span></td><td>AI helper, LangGraph graph, dual-mode switch</td></tr>
+<tr><td><span class="mono">src/cyberarena/live</span></td><td>Live monitor and signed notifier</td></tr>
+<tr><td><span class="mono">src/cyberarena/agentsvc</span></td><td>The agent's web API (demo, triage, replay, live, hybrid)</td></tr>
+<tr><td><span class="mono">src/cyberarena/range</span></td><td>Kaveri plant and all scenario families</td></tr>
+<tr><td><span class="mono">src/cyberarena/bench</span></td><td>Benchmark runner, statistics, summary</td></tr>
+<tr><td><span class="mono">web-agent</span>, <span class="mono">web-plant</span></td><td>The two websites (React)</td></tr>
+<tr><td><span class="mono">design/</span></td><td>Shared design tokens, Tailwind preset, drawn people and objects</td></tr>
+<tr><td><span class="mono">scripts/</span></td><td>Benchmarks, twin export, fake n8n, OpenPLC, merge matrix</td></tr>
+<tr><td><span class="mono">results-*</span></td><td>Stored benchmark outputs (evidence; do not edit)</td></tr>
+<tr><td><span class="mono">docs/</span></td><td>INDEX, HYBRID, LIVE, STANDARDS, UI, HANDOFF, LIMITATIONS and this guide</td></tr>
+<tr><td><span class="mono">paper/scenario_freeze.txt</span></td><td>Hashes and dated log of what was seen before each run</td></tr></table>
+
+<h1>20. Git, branches and secrets</h1>
+<ul><li><b>GitHub:</b> <span class="mono">github.com/thinbearr/Aigent</span>. Branch <span class="mono">archit</span> is pushed and contains everything (the stacked history of <span class="mono">merge-critic-v6</span>, <span class="mono">ai-assist</span> and <span class="mono">live-monitor</span>, plus the dual mode, benchmarks, standards and designs). <span class="mono">main</span>, <span class="mono">critic-v6</span> and <span class="mono">phase-3</span> were not touched.</li>
+<li>The three older local branches exist only on this Mac but their commits are inside <span class="mono">archit</span>.</li>
+<li>Commits are authored with the GitHub no-reply address, not your private email, and carry a co-author line for the assistant.</li>
+<li><b>Secrets:</b> the OpenAI key lives only in the git-ignored <span class="mono">.env</span> (permissions 600), is read only by the agent process, and is stripped from child processes. It was pasted in a chat, so <b>rotate it and set a spend limit</b>.</li></ul>
+
+<h1>21. What is missing and what to do next</h1>
+<ol><li><b>Literature review</b> with sources you actually read (do not claim novelty before that). The repository lists the research questions to answer in <span class="mono">CLAUDE.md</span>.</li>
+<li><b>A blind scenario set</b> written by a mentor or another student, frozen by hash before scoring.</li>
+<li>Compare with an open-source OT detector (Zeek or Suricata with ICS rules) using the same metrics.</li>
+<li>Run the real n8n workflow (compose + setup script) and fix whatever differs; add Slack/Telegram nodes.</li>
+<li>Verify the IEC 62443 and NIST mapping against the standards.</li>
+<li>STIX export and an IEC 62443 requirements table so a SOC can ingest findings.</li>
+<li>A real or hardware-in-the-loop pilot with real change tickets from a maintenance system.</li>
+<li>Decide the licence and credit the teammate whose KPI-main work became the plant; check publication rules with your mentor.</li>
+<li>Check the Kaveri pages after the last colour change, and run an accessibility audit.</li></ol>
+
+<h1>22. Viva: hard questions with answers</h1>
+<ol>
+<li><b>Why not just use an LLM to decide?</b> It is not repeatable, not auditable, can be talked into things by log text (prompt injection), and in our test a single LLM with the same records got 50% accuracy and low recall. The engine's verdict is a transparent sum you can inspect; the LLM only reads, flags, explains.</li>
+<li><b>Your accuracy is 100%. Is that real?</b> It is on test sets written by the engine's authors, frozen by hash before the engine ran. It shows consistency with our own written policy and that the mechanism works on new instances of known ideas. It is not accuracy on unseen real attacks; a blind set and a pilot are the missing proof.</li>
+<li><b>What if an attacker forges a ticket?</b> Tickets can be signed; an invalid signature adds evidence (+1.0) and an unsigned ticket is flagged. Beyond that, the v4 to v6 rules stop a ticket from vouching for changes it does not list, for remote logins without MFA, for foothold signs, and for safety bypasses without a safety ticket.</li>
+<li><b>How do you know the weights are right?</b> We do not; they are hand-set. A weight-sensitivity experiment and a learned-weights attempt exist; learned weights did worse. This is stated in the limitations.</li>
+<li><b>Why is the default engine v2 and the demo v7?</b> Every published number used v2; changing the default would silently change them. The demo selects v7 explicitly.</li>
+<li><b>What is the difference between clean and development sets?</b> A clean set is frozen before the engine version ran on it and never used to change it; a development set was used to design a rule. Only clean numbers support generalisation.</li>
+<li><b>What does read-only mean in practice?</b> There is no write tool; a test enforces it; plant access goes through an audited read-only gateway; the developer token is never given to the agent.</li>
+<li><b>How does the live monitor avoid spamming the owner?</b> Settle window, one investigation per burst, duplicate cooldown, 6 messages a minute, cleared changes not sent by default.</li>
+<li><b>Is the n8n part finished?</b> The sending side is tested against a stand-in listener (signature, retry, ack). The real n8n workflow files exist but have never run.</li>
+<li><b>What does turning the AI off lose?</b> Understanding of free-text work orders (set MT 100% to 50%) and the "Ask why" answers fall back to a built-in summary. Structured-ticket verdicts are identical.</li>
+<li><b>Why is the rule detector's recall 100%?</b> It fires on any suspicious change, so it never misses, but it raises a false alarm on most harmless changes. Triage is about removing those without losing the real ones.</li>
+<li><b>What is the Purdue model?</b> A five-level layering of industrial networks from enterprise (L4) to the physical process (L0); our breach points span L4 to L0.</li>
+<li><b>What did you build versus reuse?</b> Plant simulation originates from a teammate's KPI-main; Critic v3 to v6 from a friend; OpenPLC and CybICS are third-party; the hybrid/AI layer, dual mode, live monitor, benchmarks, standards mapping and both websites were built in this work.</li>
+</ol>
+
+<h1>23. Glossary (full)</h1>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Adapter</td><td>Code that turns one log format (CSV, JSON, syslog, Zeek) into the canonical event format</td></tr>
+<tr><td>Alert fatigue</td><td>Staff ignore alarms because most are false</td></tr>
+<tr><td>Asset</td><td>A machine or computer in the plant, e.g. <span class="mono">plc-01</span></td></tr>
+<tr><td>Breach point</td><td>A deliberate weakness in the Kaveri plant that can be switched on or off</td></tr>
+<tr><td>Bundle</td><td>Our format for an external dataset: events, tickets, labels, metadata</td></tr>
+<tr><td>Circuit breaker</td><td>Stops calling a failing service after repeated errors (3 failures, 60 s cool-down)</td></tr>
+<tr><td>Docker</td><td>Runs software in isolated containers; used for OpenPLC and n8n</td></tr>
+<tr><td>FastAPI</td><td>Python web framework for the agent API</td></tr>
+<tr><td>Fuzzing (here)</td><td>Generating many cases from combinations of factors, with truth from a written policy</td></tr>
+<tr><td>Hash</td><td>A fingerprint of a file; proves a test set was not changed after we recorded it</td></tr>
+<tr><td>HMAC</td><td>A keyed signature proving a message came from someone holding the secret and was not altered</td></tr>
+<tr><td>Interrupt (LangGraph)</td><td>A pause in the workflow waiting for a human decision</td></tr>
+<tr><td>Modbus</td><td>A simple industrial protocol PLCs speak (we use port 5020 and 1503)</td></tr>
+<tr><td>MFA</td><td>Second login step beyond a password</td></tr>
+<tr><td>n8n</td><td>A workflow tool; receives the signed alert and emails/messages the owner</td></tr>
+<tr><td>OpenPLC</td><td>Open-source PLC runtime</td></tr>
+<tr><td>Prompt injection</td><td>Text in data that tries to give instructions to an LLM; our explainer has a guard (0 of 18 succeeded)</td></tr>
+<tr><td>Redaction</td><td>Removing IPs, names and ids before sending text to the LLM</td></tr>
+<tr><td>Seed</td><td>A number that fixes the random details of generated cases so runs are repeatable</td></tr>
+<tr><td>Sigmoid</td><td>Squashing function that maps any number to between 0 and 1</td></tr>
+<tr><td>Tailwind / Vite / React</td><td>The web tools used for the two websites</td></tr>
+<tr><td>Token (design)</td><td>A named colour/size variable so every page uses the same values</td></tr>
+<tr><td>Token (LLM)</td><td>A chunk of text the model reads or writes; cost is per token</td></tr>
+<tr><td>Wilson interval</td><td>A 95% range for a percentage that behaves well for small samples</td></tr>
+<tr><td>Zeek</td><td>Network monitoring tool whose logs HyGrid-ICS uses</td></tr></table>
+<p class="small">End of guide.</p>
+</body></html>

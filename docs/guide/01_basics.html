@@ -1,0 +1,72 @@
+<h1>1. The problem in plain words</h1>
+<div class="box dumb"><b class="t">In plain words</b>
+Think of a factory as a big machine room, and of its computers as a nervous system. A security system watches that nervous system the way a smoke alarm watches a kitchen. The trouble: the alarm goes off every time someone makes toast. In a factory, "toast" is an engineer legitimately changing a temperature or updating a controller. To a simple alarm, an engineer changing a setting looks exactly like a hacker changing a setting. So security staff get hundreds of alerts a day and almost all are false alarms. People then stop trusting the alarm, and the one real attack gets missed. This is called <b>alert fatigue</b>.</div>
+<p><b>What the factory actually is.</b> Factories, water plants and power stations are run by <b>industrial control systems</b>. A small rugged computer called a <b>PLC</b> (programmable logic controller) reads sensors (temperature, pressure, level) and drives machines (heaters, pumps, conveyor belts). People watch and steer it from a screen called an <b>HMI</b> (human-machine interface) or <b>SCADA</b> console. A separate <b>safety system</b> (SIS) shuts everything down if something gets dangerous. All of that is "OT" (operational technology). The office computers around it are "IT". Attackers often enter through IT and walk down into OT.</p>
+<h2>Why a plain alarm is not enough</h2>
+<table><tr><th>What happened</th><th>What a simple alarm sees</th><th>What is really true</th></tr>
+<tr><td>Engineer Sneha raises tank temperature by 2 degrees at 10:00</td><td>"Setpoint changed on the PLC" - ALERT</td><td>She holds an approved work order for exactly that. Harmless.</td></tr>
+<tr><td>A stranger from the internet changes the same setting at 03:00</td><td>"Setpoint changed on the PLC" - ALERT</td><td>No work order, wrong person, wrong place. An attack.</td></tr>
+<tr><td>An engineer with a valid ticket changes a <i>different</i> setting than the ticket allows</td><td>"Setpoint changed" - ALERT</td><td>Ticket abuse. Looks legitimate, is not.</td></tr></table>
+<p>The three alerts are identical to the alarm. What separates them is <b>context</b>: who did it, from where, and was it approved on paper. CyberArena's whole idea is to bring that context in automatically.</p>
+<div class="box tech"><b class="t">Technically</b>This is alert triage for ICS/OT intrusion detection. Detection (a rule or anomaly model firing) is cheap and has high recall but very high false-positive rate: our rule-based baseline scores 100% recall and 75% to 100% false-alarm rate on our sets. Triage is the decision "is this alert a real compromise?" taken after investigation. Published ICS datasets (HAI, SWaT, KIT S7) carry no change-management records, so almost no prior work uses tickets; that gap is what the <b>Critic</b> agent addresses. We have not done a literature review, so we do not claim novelty.</div>
+
+<h1>2. What CyberArena is (the 60-second version)</h1>
+<div class="box dumb"><b class="t">In plain words</b>
+CyberArena is a <b>read-only assistant</b> that sits beside the plant. When an alert arrives it investigates like a careful human analyst would, using three "helpers" (agents):
+<ul><li><b>Blue</b> reads the logs and scores every suspicious clue.</li><li><b>Critic</b> acts like a sceptical colleague: "was there a work order? is this person allowed? did they stay inside what was approved?" It can clear an alert that Blue is worried about, or refuse to be fooled by a ticket that does not really cover the change.</li><li><b>Forensics</b> writes the story in time order with each sentence tied to evidence.</li></ul>
+Then a human approves the report. The assistant <b>never changes anything</b> in the plant. The decision is made by a transparent points system (like a scorecard), not by a chatbot's opinion.</div>
+<div class="box tech"><b class="t">Technically</b>
+Verdict = logistic function of a weighted evidence sum: <span class="mono">confidence = sigmoid((BIAS + sum(weights)) / TEMP)</span>, <span class="mono">BIAS = -1.0, TEMP = 2.5</span>, incident if confidence ≥ <span class="mono">THRESHOLD = 0.6</span> (<span class="mono">core/evidence.py</span>). Positive weights support "malicious", negative weights support a benign explanation. Weights are hand-set judgement calls, not learned (we tried learning them: it did worse, kept as a negative result). An LLM, when enabled, only reads/flags/explains; a test enforces that no write tool exists (<span class="mono">core/gateway.py</span>, read-only and audited).</div>
+<h2>What we added to the original project</h2>
+<p>The starting point (branch <span class="mono">phase-3</span>) was a working engine, a simulated plant ("Kaveri") and two consoles. Over this project we added: a merge with a friend's stronger Critic (v6), the combined engine v7, a learned-weights experiment, a digital twin, a real OpenPLC controller, real-dataset runs, an AI helper (ticket reader, review flag, plain-English explainer, an LLM judge that did not help), a LangGraph orchestration with a human-review step, a runtime AI on/off switch, a live always-on monitor with signed n8n alerts, an upload-your-own-logs triage API, two redesigned websites, real-data charts, a dual-mode benchmark against baselines, and a standards mapping. Part 18 lists these in order.</p>
+
+<h1>3. Words you must know</h1>
+<table><tr><th>Word</th><th>Plain meaning</th><th>Technical note</th></tr>
+<tr><td>ICS / OT</td><td>The computers that run machines, as opposed to office IT</td><td>Industrial control systems; operational technology</td></tr>
+<tr><td>PLC</td><td>Small rugged computer that runs one machine</td><td>Holds logic (a program) and parameters such as setpoints; speaks Modbus</td></tr>
+<tr><td>HMI / SCADA</td><td>The operator's screen and supervisory system</td><td>Supervisory layer, Purdue level 2</td></tr>
+<tr><td>SIS</td><td>Safety system that forces a shutdown when things get dangerous</td><td>Safety-instrumented system; a "bypass" turns the protection off</td></tr>
+<tr><td>Setpoint</td><td>The value a controller aims for, e.g. 72 °C</td><td>Parameter written to the PLC, e.g. <span class="mono">temp_sp</span></td></tr>
+<tr><td>Work order / ticket</td><td>Written approval to change something: who, what, when, how far</td><td>Change ticket: holder, asset, window, change type, approved values (documented as <b>maxima</b>)</td></tr>
+<tr><td>Alert</td><td>A flag raised by a detection rule</td><td>We build one from a burst of suspicious events</td></tr>
+<tr><td>Triage</td><td>Deciding which alerts matter</td><td>Binary decision: incident or not</td></tr>
+<tr><td>False alarm (FP)</td><td>Harmless thing called an attack</td><td>False positive</td></tr>
+<tr><td>Missed attack (FN)</td><td>Real attack called harmless</td><td>False negative</td></tr>
+<tr><td>Purdue model</td><td>Five layers from office (L4) to machine (L0)</td><td>L4 enterprise, L3 operations, L2 supervisory, L1 control, L0 process</td></tr>
+<tr><td>MITRE ATT&CK for ICS</td><td>Public catalogue of attacker techniques</td><td>We tag evidence with technique IDs (e.g. T0836 Modify Parameter, T0880 Loss of Safety)</td></tr>
+<tr><td>Agent</td><td>A program that performs one role in an investigation</td><td>Blue, Critic, Forensics here; deterministic, not LLMs</td></tr>
+<tr><td>LLM</td><td>A chatbot-style language model</td><td>Used only for reading text, flagging, explaining; never decides</td></tr>
+<tr><td>LangGraph</td><td>A library that runs a workflow as a graph of steps</td><td>Orchestrates prepare, blue, critic, route, adjudicate, forensics, report, review</td></tr>
+<tr><td>Held-out / clean set</td><td>Test written and frozen before the engine ran on it</td><td>Hash recorded in <span class="mono">paper/scenario_freeze.txt</span></td></tr>
+<tr><td>Development / post hoc set</td><td>Test the engine was adjusted after seeing</td><td>Scores flatter the engine; do not quote as generalisation</td></tr></table>
+
+<h1>4. The whole system on one page</h1>
+<figure>
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b19"/></marker></defs>
+<g stroke="#1b1b19" stroke-width="1.6" fill="#fff">
+<rect x="10" y="20" width="150" height="120" rx="10" fill="#f6f3ec"/><rect x="200" y="20" width="150" height="120" rx="10" fill="#e7f3ea"/><rect x="390" y="20" width="170" height="120" rx="10" fill="#fdf0e4"/><rect x="600" y="20" width="150" height="120" rx="10" fill="#eef0f3"/>
+<rect x="200" y="190" width="360" height="130" rx="10" fill="#fdf0e4"/><rect x="10" y="190" width="150" height="130" rx="10" fill="#f6f3ec"/><rect x="600" y="190" width="150" height="130" rx="10" fill="#eef0f3"/>
+<rect x="10" y="360" width="340" height="60" rx="10" fill="#e7f3ea"/><rect x="390" y="360" width="360" height="60" rx="10" fill="#eef0f3"/></g>
+<g stroke="#1b1b19" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M160 80H198"/><path d="M350 80H388"/><path d="M560 80H598"/><path d="M475 142V188"/><path d="M280 142V188"/><path d="M160 255H198"/><path d="M560 255H598"/><path d="M280 322V358"/><path d="M670 142V188"/></g>
+<g font-weight="700"><text x="85" y="42" text-anchor="middle">Kaveri plant</text><text x="275" y="42" text-anchor="middle">Adapters</text><text x="475" y="42" text-anchor="middle">Alert builder</text><text x="675" y="42" text-anchor="middle">Triggers</text>
+<text x="380" y="212" text-anchor="middle">Engine, run through LangGraph</text><text x="85" y="212" text-anchor="middle">Tickets / work orders</text><text x="675" y="212" text-anchor="middle">Verdict + report</text><text x="180" y="382" text-anchor="middle">AI helper (optional)</text><text x="570" y="382" text-anchor="middle">Websites and owner alerts</text></g>
+<g fill="#4a4741"><text x="85" y="64" text-anchor="middle">simulated process</text><text x="85" y="80" text-anchor="middle">+ real OpenPLC option</text><text x="85" y="96" text-anchor="middle">Modbus, logs,</text><text x="85" y="112" text-anchor="middle">staff accounts</text>
+<text x="275" y="64" text-anchor="middle">CSV, JSON, syslog,</text><text x="275" y="80" text-anchor="middle">Zeek, tickets</text><text x="275" y="96" text-anchor="middle">become one</text><text x="275" y="112" text-anchor="middle">event format</text>
+<text x="475" y="64" text-anchor="middle">groups events into</text><text x="475" y="80" text-anchor="middle">bursts; builds the</text><text x="475" y="96" text-anchor="middle">alert and its</text><text x="475" y="112" text-anchor="middle">5-minute context</text>
+<text x="675" y="64" text-anchor="middle">detection rules or</text><text x="675" y="80" text-anchor="middle">process alarms start</text><text x="675" y="96" text-anchor="middle">an investigation</text>
+<text x="380" y="240" text-anchor="middle">prepare, Blue, Critic, route,</text><text x="380" y="258" text-anchor="middle">(optional AI judge), Forensics,</text><text x="380" y="276" text-anchor="middle">report, (human review)</text><text x="380" y="300" text-anchor="middle" font-style="italic">verdict = weighted evidence, not an LLM</text>
+<text x="85" y="238" text-anchor="middle">who may do what,</text><text x="85" y="254" text-anchor="middle">windows, limits</text><text x="85" y="270" text-anchor="middle">(AI can read the</text><text x="85" y="286" text-anchor="middle">free text)</text>
+<text x="675" y="238" text-anchor="middle">attack or cleared,</text><text x="675" y="254" text-anchor="middle">confidence, evidence,</text><text x="675" y="270" text-anchor="middle">timeline, steps</text><text x="180" y="402" text-anchor="middle">reads tickets, flags, explains</text><text x="570" y="402" text-anchor="middle">pages, charts, signed n8n message to the owner</text></g>
+</svg><figcaption>Figure 1. Data flows left to right and top to bottom. Nothing flows back into the plant.</figcaption></figure>
+<h2>The processes and their doors (ports)</h2>
+<table><tr><th>What</th><th>Address</th><th>Job</th></tr>
+<tr><td>Kaveri plant API</td><td>127.0.0.1:8000</td><td>The pretend factory: process state, logs, logins</td></tr>
+<tr><td>Developer / range API</td><td>127.0.0.1:8100 (token <span class="mono">arena-dev-token</span>)</td><td>Switch breach points, run scenarios, reset; the agent never gets this token</td></tr>
+<tr><td>Modbus (built-in PLC)</td><td>127.0.0.1:5020</td><td>Industrial protocol the controller speaks</td></tr>
+<tr><td>Real OpenPLC (optional)</td><td>Modbus 127.0.0.1:1503, web 8081</td><td>Real open-source controller in a Docker container</td></tr>
+<tr><td>Agent API</td><td>127.0.0.1:8200</td><td>The investigation service (FastAPI)</td></tr>
+<tr><td>CyberArena website</td><td>localhost:5192</td><td>Pages for the agent; proxies <span class="mono">/agent/*</span> to 8200</td></tr>
+<tr><td>Kaveri website</td><td>localhost:5191</td><td>The plant's own console and login</td></tr>
+<tr><td>n8n (optional, not installed)</td><td>localhost:5678</td><td>Where owner alerts would go</td></tr></table>
+<div class="box tech"><b class="t">Why localhost and not 127.0.0.1?</b>They are the same machine. We bind servers to <span class="mono">127.0.0.1</span> so they are reachable only from this computer (a server on <span class="mono">0.0.0.0</span> would be visible to the whole network; we found and fixed two such exposures). We show <span class="mono">localhost</span> in URLs because it is friendlier to read. The notifier refuses non-local webhook addresses unless <span class="mono">N8N_ALLOW_REMOTE=1</span>.</div>

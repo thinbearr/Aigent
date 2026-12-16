@@ -1,0 +1,131 @@
+<h1>18. Everything we did, in order</h1>
+<table><tr><th>#</th><th>Step</th><th>Result</th></tr>
+<tr><td>1</td><td>Pulled branch <span class="mono">phase-3</span>, made it run, learned how it works</td><td>Working engine, plant, two consoles; one-command demo</td></tr>
+<tr><td>2</td><td>Chose improvements to impress teachers and industry</td><td>Plan: learned weights, Critic hardening, digital twin, real controller, real datasets</td></tr>
+<tr><td>3</td><td>Learned weights experiment</td><td>Did worse than hand-tuned: kept as a negative result</td></tr>
+<tr><td>4</td><td>Engine fix: Blue reads third-party detector alerts (v2a)</td><td>Fixed the CybICS ticketed-window miss; set HD written to exercise it</td></tr>
+<tr><td>5</td><td>Digital twin page</td><td>Replay of 32 scenarios beside the engine's verdicts</td></tr>
+<tr><td>6</td><td>Real OpenPLC testbed in Docker (you approved the privileged container)</td><td>Selectable controller; physics comparison script</td></tr>
+<tr><td>7</td><td>Real datasets: KIT S7 (poor fit), HyGrid-ICS and HAI (restored from your downloads)</td><td>HyGrid 26/29, no false alarms; KIT S7 dropped; the blocked Zenodo download was not bypassed</td></tr>
+<tr><td>8</td><td>Localhost-only hardening</td><td>All servers bind 127.0.0.1; fixed two network-wide exposures</td></tr>
+<tr><td>9</td><td>Upload-your-own-logs triage API and page</td><td>Check your logs, with samples</td></tr>
+<tr><td>10</td><td>Rebuilt the website for non-experts; live scenario runs; controller switch; real-recording replay</td><td>18 live scenarios; replay of CybICS and HyGrid</td></tr>
+<tr><td>11</td><td>OpenAI hybrid with LangGraph, redaction, guardrails; LLM judge tested</td><td>Judge did not help (kept opt-in)</td></tr>
+<tr><td>12</td><td>Merged the friend's critic-v6 branch with ours</td><td>Engine v7; clean sets 100/100/0; local branch <span class="mono">merge-critic-v6</span></td></tr>
+<tr><td>13</td><td>AI assistance: ticket reader, site rules from config, review flag, plain summary + Ask why, per-task models</td><td>Set MT 50% to 100%; explainer 0 invented numbers; branch <span class="mono">ai-assist</span></td></tr>
+<tr><td>14</td><td>Live monitor with signed n8n alerts, stand-in listener, Live page, untested real-n8n files</td><td>Attacks messaged in 8 to 12 s; branch <span class="mono">live-monitor</span></td></tr>
+<tr><td>15</td><td>Dual mode: runtime AI on/off switch; every investigation through LangGraph</td><td>AI-off graph equals plain engine (tested)</td></tr>
+<tr><td>16</td><td>Dual-mode benchmark vs baselines; standards mapping; results page and twin refreshed on every start</td><td><span class="mono">results-dual/</span>, <span class="mono">docs/STANDARDS.md</span></td></tr>
+<tr><td>17</td><td>Design: shared tokens, Kaveri people and portrait home, CyberArena bands, objects, charts, new navbar, live AI switch</td><td>Final look: light stone, charcoal bar, orange accent</td></tr>
+<tr><td>18</td><td>Pushed everything to the new GitHub branch <span class="mono">archit</span>; shut every service down; wrote this guide</td><td>259 tests pass</td></tr></table>
+<h2>Mistakes we made and fixed (worth telling an examiner)</h2>
+<ul><li>A stale-process bug: restarting the demo did not stop old servers, so old code kept answering. Fix: kill by port.</li>
+<li>Replay status could crash mid-update (a thread changed the data while it was being serialised). Fix: lock and snapshot.</li>
+<li>Two services listened on all network interfaces. Fix: bind to localhost and publish Docker ports on 127.0.0.1.</li>
+<li>The detector-alert fix was first called v3 on our branch and clashed with the friend's v3: renamed to v2a.</li>
+<li>Live monitor: duplicate alerts, a harmless change inheriting an earlier attack, the pre-flight check paging the owner, a missing import after a refactor. All fixed and covered by tests.</li>
+<li>Web: a colour name that did not exist made the top bar transparent; the AI switch only updated on reload. Both fixed.</li></ul>
+
+<h1>19. How to run, test and shut it all down</h1>
+<h2>First-time setup</h2>
+<pre>cd /Users/archit/Documents/FINAL_EL/Aigent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[all]"            # on Python 3.14 use PYTHONPATH=src
+cd web-agent && npm install && npm run build && cd ..
+cd web-plant && npm install && npm run build && cd ..</pre>
+<h2>Start (everything, one command)</h2>
+<pre>source .venv/bin/activate
+cyberarena demo up                 # plant, agent, both websites; runs engine v7; refreshes results page and twin
+cyberarena demo check              # pre-flight: runs a real attack and an investigation; should print ALL CHECKS PASSED
+# optional extras
+python scripts/fake_n8n.py         # stand-in for n8n on 127.0.0.1:5678 (prints the owner message)
+scripts/openplc_testbed.sh         # real OpenPLC controller in Docker (needs Docker running)</pre>
+<p>Open <span class="mono">http://localhost:5192</span> (CyberArena) and <span class="mono">http://localhost:5191</span> (Kaveri). Put the OpenAI key in the git-ignored <span class="mono">.env</span> as <span class="mono">OPENAI_API_KEY=...</span>; never paste it into code or chat.</p>
+<h2>Test and benchmark</h2>
+<pre>python -m pytest -q                                   # 259 tests
+CYBERARENA_ENGINE=v7 python scripts/dual_mode_bench.py --llm-baseline   # dual-mode benchmark (uses API tokens for the LLM baseline)
+python scripts/merge_matrix.py --report-only          # engine x set matrix
+cyberarena summary                                    # rebuild RESULTS.md, results page, chart data</pre>
+<h2>Shut everything down</h2>
+<pre># in the terminal running the demo: Ctrl+C. If anything is left over, kill by port:
+for p in $(lsof -nP -iTCP -sTCP:LISTEN | grep -E ":5191|:5192|:8000|:8100|:8200|:5020|:5678" | awk '{print $2}' | sort -u); do kill $p; done
+docker stop openplc-testbed                           # the real OpenPLC container</pre>
+<div class="box dumb"><b class="t">State right now</b>As requested, I stopped everything I started: the Kaveri plant, agent, both websites, the OpenPLC container and the stand-in listener. No project server is listening on any of the ports above. I left alone four other Docker containers named <span class="mono">cyberarena-cybics-*</span> (CybICS testbed) because I did not start them in this work; stop them yourself in Docker Desktop if you want them off.</div>
+<h2>Where things are</h2>
+<table><tr><th>Folder / file</th><th>What is in it</th></tr>
+<tr><td><span class="mono">src/cyberarena/core</span></td><td>Engine: schema, normalise, evidence, investigate, engine, gateway, version</td></tr>
+<tr><td><span class="mono">src/cyberarena/hybrid</span></td><td>AI helper, LangGraph graph, dual-mode switch</td></tr>
+<tr><td><span class="mono">src/cyberarena/live</span></td><td>Live monitor and signed notifier</td></tr>
+<tr><td><span class="mono">src/cyberarena/agentsvc</span></td><td>The agent's web API (demo, triage, replay, live, hybrid)</td></tr>
+<tr><td><span class="mono">src/cyberarena/range</span></td><td>Kaveri plant and all scenario families</td></tr>
+<tr><td><span class="mono">src/cyberarena/bench</span></td><td>Benchmark runner, statistics, summary</td></tr>
+<tr><td><span class="mono">web-agent</span>, <span class="mono">web-plant</span></td><td>The two websites (React)</td></tr>
+<tr><td><span class="mono">design/</span></td><td>Shared design tokens, Tailwind preset, drawn people and objects</td></tr>
+<tr><td><span class="mono">scripts/</span></td><td>Benchmarks, twin export, fake n8n, OpenPLC, merge matrix</td></tr>
+<tr><td><span class="mono">results-*</span></td><td>Stored benchmark outputs (evidence; do not edit)</td></tr>
+<tr><td><span class="mono">docs/</span></td><td>INDEX, HYBRID, LIVE, STANDARDS, UI, HANDOFF, LIMITATIONS and this guide</td></tr>
+<tr><td><span class="mono">paper/scenario_freeze.txt</span></td><td>Hashes and dated log of what was seen before each run</td></tr></table>
+
+<h1>20. Git, branches and secrets</h1>
+<ul><li><b>GitHub:</b> <span class="mono">github.com/thinbearr/Aigent</span>. Branch <span class="mono">archit</span> is pushed and contains everything (the stacked history of <span class="mono">merge-critic-v6</span>, <span class="mono">ai-assist</span> and <span class="mono">live-monitor</span>, plus the dual mode, benchmarks, standards and designs). <span class="mono">main</span>, <span class="mono">critic-v6</span> and <span class="mono">phase-3</span> were not touched.</li>
+<li>The three older local branches exist only on this Mac but their commits are inside <span class="mono">archit</span>.</li>
+<li>Commits are authored with the GitHub no-reply address, not your private email, and carry a co-author line for the assistant.</li>
+<li><b>Secrets:</b> the OpenAI key lives only in the git-ignored <span class="mono">.env</span> (permissions 600), is read only by the agent process, and is stripped from child processes. It was pasted in a chat, so <b>rotate it and set a spend limit</b>.</li></ul>
+
+<h1>21. What is missing and what to do next</h1>
+<ol><li><b>Literature review</b> with sources you actually read (do not claim novelty before that). The repository lists the research questions to answer in <span class="mono">CLAUDE.md</span>.</li>
+<li><b>A blind scenario set</b> written by a mentor or another student, frozen by hash before scoring.</li>
+<li>Compare with an open-source OT detector (Zeek or Suricata with ICS rules) using the same metrics.</li>
+<li>Run the real n8n workflow (compose + setup script) and fix whatever differs; add Slack/Telegram nodes.</li>
+<li>Verify the IEC 62443 and NIST mapping against the standards.</li>
+<li>STIX export and an IEC 62443 requirements table so a SOC can ingest findings.</li>
+<li>A real or hardware-in-the-loop pilot with real change tickets from a maintenance system.</li>
+<li>Decide the licence and credit the teammate whose KPI-main work became the plant; check publication rules with your mentor.</li>
+<li>Check the Kaveri pages after the last colour change, and run an accessibility audit.</li></ol>
+
+<h1>22. Viva: hard questions with answers</h1>
+<ol>
+<li><b>Why not just use an LLM to decide?</b> It is not repeatable, not auditable, can be talked into things by log text (prompt injection), and in our test a single LLM with the same records got 50% accuracy and low recall. The engine's verdict is a transparent sum you can inspect; the LLM only reads, flags, explains.</li>
+<li><b>Your accuracy is 100%. Is that real?</b> It is on test sets written by the engine's authors, frozen by hash before the engine ran. It shows consistency with our own written policy and that the mechanism works on new instances of known ideas. It is not accuracy on unseen real attacks; a blind set and a pilot are the missing proof.</li>
+<li><b>What if an attacker forges a ticket?</b> Tickets can be signed; an invalid signature adds evidence (+1.0) and an unsigned ticket is flagged. Beyond that, the v4 to v6 rules stop a ticket from vouching for changes it does not list, for remote logins without MFA, for foothold signs, and for safety bypasses without a safety ticket.</li>
+<li><b>How do you know the weights are right?</b> We do not; they are hand-set. A weight-sensitivity experiment and a learned-weights attempt exist; learned weights did worse. This is stated in the limitations.</li>
+<li><b>Why is the default engine v2 and the demo v7?</b> Every published number used v2; changing the default would silently change them. The demo selects v7 explicitly.</li>
+<li><b>What is the difference between clean and development sets?</b> A clean set is frozen before the engine version ran on it and never used to change it; a development set was used to design a rule. Only clean numbers support generalisation.</li>
+<li><b>What does read-only mean in practice?</b> There is no write tool; a test enforces it; plant access goes through an audited read-only gateway; the developer token is never given to the agent.</li>
+<li><b>How does the live monitor avoid spamming the owner?</b> Settle window, one investigation per burst, duplicate cooldown, 6 messages a minute, cleared changes not sent by default.</li>
+<li><b>Is the n8n part finished?</b> The sending side is tested against a stand-in listener (signature, retry, ack). The real n8n workflow files exist but have never run.</li>
+<li><b>What does turning the AI off lose?</b> Understanding of free-text work orders (set MT 100% to 50%) and the "Ask why" answers fall back to a built-in summary. Structured-ticket verdicts are identical.</li>
+<li><b>Why is the rule detector's recall 100%?</b> It fires on any suspicious change, so it never misses, but it raises a false alarm on most harmless changes. Triage is about removing those without losing the real ones.</li>
+<li><b>What is the Purdue model?</b> A five-level layering of industrial networks from enterprise (L4) to the physical process (L0); our breach points span L4 to L0.</li>
+<li><b>What did you build versus reuse?</b> Plant simulation originates from a teammate's KPI-main; Critic v3 to v6 from a friend; OpenPLC and CybICS are third-party; the hybrid/AI layer, dual mode, live monitor, benchmarks, standards mapping and both websites were built in this work.</li>
+</ol>
+
+<h1>23. Glossary (full)</h1>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Adapter</td><td>Code that turns one log format (CSV, JSON, syslog, Zeek) into the canonical event format</td></tr>
+<tr><td>Alert fatigue</td><td>Staff ignore alarms because most are false</td></tr>
+<tr><td>Asset</td><td>A machine or computer in the plant, e.g. <span class="mono">plc-01</span></td></tr>
+<tr><td>Breach point</td><td>A deliberate weakness in the Kaveri plant that can be switched on or off</td></tr>
+<tr><td>Bundle</td><td>Our format for an external dataset: events, tickets, labels, metadata</td></tr>
+<tr><td>Circuit breaker</td><td>Stops calling a failing service after repeated errors (3 failures, 60 s cool-down)</td></tr>
+<tr><td>Docker</td><td>Runs software in isolated containers; used for OpenPLC and n8n</td></tr>
+<tr><td>FastAPI</td><td>Python web framework for the agent API</td></tr>
+<tr><td>Fuzzing (here)</td><td>Generating many cases from combinations of factors, with truth from a written policy</td></tr>
+<tr><td>Hash</td><td>A fingerprint of a file; proves a test set was not changed after we recorded it</td></tr>
+<tr><td>HMAC</td><td>A keyed signature proving a message came from someone holding the secret and was not altered</td></tr>
+<tr><td>Interrupt (LangGraph)</td><td>A pause in the workflow waiting for a human decision</td></tr>
+<tr><td>Modbus</td><td>A simple industrial protocol PLCs speak (we use port 5020 and 1503)</td></tr>
+<tr><td>MFA</td><td>Second login step beyond a password</td></tr>
+<tr><td>n8n</td><td>A workflow tool; receives the signed alert and emails/messages the owner</td></tr>
+<tr><td>OpenPLC</td><td>Open-source PLC runtime</td></tr>
+<tr><td>Prompt injection</td><td>Text in data that tries to give instructions to an LLM; our explainer has a guard (0 of 18 succeeded)</td></tr>
+<tr><td>Redaction</td><td>Removing IPs, names and ids before sending text to the LLM</td></tr>
+<tr><td>Seed</td><td>A number that fixes the random details of generated cases so runs are repeatable</td></tr>
+<tr><td>Sigmoid</td><td>Squashing function that maps any number to between 0 and 1</td></tr>
+<tr><td>Tailwind / Vite / React</td><td>The web tools used for the two websites</td></tr>
+<tr><td>Token (design)</td><td>A named colour/size variable so every page uses the same values</td></tr>
+<tr><td>Token (LLM)</td><td>A chunk of text the model reads or writes; cost is per token</td></tr>
+<tr><td>Wilson interval</td><td>A 95% range for a percentage that behaves well for small samples</td></tr>
+<tr><td>Zeek</td><td>Network monitoring tool whose logs HyGrid-ICS uses</td></tr></table>
+<p class="small">End of guide.</p>
+</body></html>

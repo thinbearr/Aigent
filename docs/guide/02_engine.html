@@ -1,0 +1,75 @@
+<h1>5. The engine: Blue, Critic, Forensics</h1>
+<div class="box dumb"><b class="t">In plain words</b>Imagine a detective team of three. <b>Blue</b> walks the crime scene and writes down every odd thing with a number for how suspicious it is. The <b>Critic</b> goes through the paperwork: is there a permit, is this person allowed, did they stay inside the permit? Paperwork that explains the odd things <i>reduces</i> suspicion; missing or abused paperwork <i>increases</i> it. <b>Forensics</b> then writes the story in order. Finally the numbers are added up and compared with a bar (0.6). Above the bar it is called an attack; below it, cleared.</div>
+<h2>Step by step (what the code does)</h2>
+<ol>
+<li><b>Normalise.</b> Adapters (<span class="mono">src/cyberarena/adapters/</span>) turn CSV, JSON, syslog and Zeek logs and ticket spreadsheets into one canonical event format: time, host, kind (auth, config, network, scan, file, process, process_state, alert), and attributes (who, from where, which parameter, old and new value...). <span class="mono">core/normalise.py</span>.</li>
+<li><b>Build the alert.</b> <span class="mono">engine.build_alert</span> and <span class="mono">alert_windows</span> pick the suspicious event(s) and cut a window of context (lookback 300 s, tail 60 s). Alerts that occur within a gap (default 300 s) are merged into one incident.</li>
+<li><b>Blue investigates.</b> Each event is passed through <span class="mono">signal_for_event</span> (<span class="mono">core/evidence.py</span>) which returns an evidence code and weight. Examples from the code:</li></ol>
+<table><tr><th>Evidence code</th><th>Weight</th><th>Meaning</th></tr>
+<tr><td>plc_config_change</td><td>+1.5 (+0.6 if beyond engineering limits)</td><td>A controller parameter was changed</td></tr>
+<tr><td>plc_logic_change</td><td>+1.8</td><td>The controller program was replaced</td></tr>
+<tr><td>safety_bypass</td><td>+2.0 over the network, +1.5 otherwise</td><td>Safety interlock was bypassed</td></tr>
+<tr><td>default_credentials_login</td><td>+1.0</td><td>Login with a factory-default account</td></tr>
+<tr><td>login_external_anomalous</td><td>+1.5</td><td>Remote login from the internet without MFA</td></tr>
+<tr><td>suspicious_process</td><td>+1.5</td><td>Unexpected script on an engineering host</td></tr>
+<tr><td>credential_file_access</td><td>+1.0</td><td>A file holding credentials was read</td></tr>
+<tr><td>new_network_path</td><td>+0.4 to +0.7</td><td>A new connection between network zones</td></tr>
+<tr><td>scan_activity / internal_enumeration</td><td>+0.6 / +0.8</td><td>Port scan from outside / inside</td></tr>
+<tr><td>process_deviation</td><td>+0.8</td><td>A process value passed its alarm limit</td></tr>
+<tr><td>ids_alert</td><td>+0.5 to +2.0 by severity</td><td>A third-party detector's alert (engine v7 reads these)</td></tr></table>
+<ol start="4"><li><b>Critic checks the paperwork</b> (<span class="mono">core/investigate.py</span>). It looks up the acting user's ticket and compares. Real codes and weights:</li></ol>
+<table><tr><th>Critic code</th><th>Weight</th><th>Meaning</th></tr>
+<tr><td>maintenance_match</td><td>-3.0</td><td>An approved maintenance window for this asset exists</td></tr>
+<tr><td>user_authorized_ticket</td><td>-3.0</td><td>User is authorised for the asset and holds the ticket</td></tr>
+<tr><td>user_authorized</td><td>-1.0</td><td>Authorised by role but no ticket</td></tr>
+<tr><td>scope_within</td><td>-0.5</td><td>Every changed parameter is within the ticket's approved value</td></tr>
+<tr><td>maintenance_none</td><td>+1.2</td><td>No approved ticket or window</td></tr>
+<tr><td>user_unauthorized</td><td>+1.5</td><td>User is not authorised for the asset</td></tr>
+<tr><td>scope_exceeded</td><td>voided credit + 1.0</td><td>Change went beyond the ticket (ticket abuse)</td></tr>
+<tr><td>ticket_not_holder</td><td>+2.0 (v4+)</td><td>The window belongs to someone else</td></tr>
+<tr><td>safety_bypass_unauthorised</td><td>+2.0</td><td>Safety bypass without a valid safety ticket (v6)</td></tr>
+<tr><td>ticket_signature_invalid</td><td>+1.0</td><td>A signed ticket was tampered with</td></tr></table>
+<ol start="5"><li><b>Forensics</b> builds the timeline and impact; the report lists the evidence, the alternatives considered (attack versus legitimate maintenance), MITRE technique tags and suggested next steps (from playbooks).</li>
+<li><b>Verdict.</b> Sum the weights, apply the formula, compare with 0.6.</li></ol>
+<div class="box warn"><b class="t">Honest limit</b>The weights are hand-chosen by the team. They were tuned while writing the first scenario set, so scores on that set measure the mechanism, not generalisation. This is why the project keeps held-out sets and labels every number clean or post hoc.</div>
+<h2>Safety properties we enforce</h2>
+<ul><li><b>Read-only.</b> There is no write tool. A test (<span class="mono">tests/</span>) fails if one is added. All access to the plant goes through a read-only audited gateway (<span class="mono">core/gateway.py</span>).</li>
+<li><b>Ground truth never reaches the engine.</b> Scenario labels are read only after every system has answered (<span class="mono">bench/runner.py</span>).</li>
+<li><b>Auditable.</b> Every step is recorded; an optional audit trail is signed with the post-quantum ML-DSA-65 scheme, and tickets can be signed (teammate's work, <span class="mono">integrity/</span>).</li>
+<li><b>Deterministic.</b> Same input, same verdict. That is what makes it testable and lets the AI-off graph equal the plain engine case for case.</li></ul>
+
+<h1>6. The maths of a verdict (worked example)</h1>
+<div class="box dumb"><b class="t">In plain words</b>It is a scoreboard. Suspicious things add points, explanations subtract points. A "squashing" function turns the total into a probability-like number between 0 and 1. Above 0.6 means "treat as attack".</div>
+<p>Take two illustrative runs using the real weights above. (A real run adds whatever other events were in the window; these keep it small.)</p>
+<table><tr><th>Case</th><th>Evidence added</th><th>Sum</th><th>Score = -1 + sum</th><th>score / 2.5</th><th>Confidence</th><th>Verdict</th></tr>
+<tr><td><b>A.</b> Unticketed setpoint change by someone not authorised</td><td>plc_config_change +1.5, maintenance_none +1.2, user_unauthorized +1.5</td><td class="num">+4.2</td><td class="num">+3.2</td><td class="num">1.28</td><td class="num">0.78</td><td><b>Attack</b> (≥ 0.6)</td></tr>
+<tr><td><b>B.</b> Same change, approved ticket, authorised holder, inside limit</td><td>plc_config_change +1.5, maintenance_match -3.0, user_authorized_ticket -3.0, scope_within -0.5</td><td class="num">-5.0</td><td class="num">-6.0</td><td class="num">-2.40</td><td class="num">0.08</td><td><b>Cleared</b></td></tr></table>
+<div class="box tech"><b class="t">Technically</b><span class="mono">sigmoid(x) = 1/(1+e^-x)</span>. Confidence 0.6 corresponds to <span class="mono">x = ln(0.6/0.4) = 0.405</span>, i.e. a total score of about +1.01. The Critic's -3.0 credits are large on purpose: a valid, matching ticket should be able to outweigh several suspicious signals. The upgrades in v4 to v6 exist precisely because attackers can abuse that: a ticket's credit is withdrawn in proportion to the evidence it cannot explain (v4), cancelled by foothold signs (default-credential login, suspicious script) (v5), and so on.</div>
+<h2>What "ticket abuse" means, with a concrete case</h2>
+<p>An engineer holds a ticket allowing <span class="mono">temp_sp</span> up to 74. At the same time someone raises the conveyor speed and, from an unusual source host, downloads new logic. A naive Critic sees "ticket exists" and clears everything. Engine v4's rule "<b>a ticket explains only what it covers</b>" removes most of the credit for the changes the ticket did not list. v5 adds "a remote login without MFA is never excused by a ticket" and "a logic download from a host that is not an engineering workstation counts against the change". v6 adds that a safety bypass needs a valid safety-interlock ticket held by the actor.</p>
+
+<h1>7. How the engine grew: versions v0 to v7</h1>
+<div class="box dumb"><b class="t">In plain words</b>Each time the engine failed on some tests, we studied the failures and added one new rule. But a rule that fixes the tests you studied proves nothing about new tests, so we always wrote a <i>fresh</i> test set afterwards. The versions are kept so every old number can be regenerated.</div>
+<table><tr><th>Version</th><th>Built from</th><th>What it added</th></tr>
+<tr><td>v0</td><td>first benchmark</td><td>Critic as first frozen: ticket, authorisation and scope checks</td></tr>
+<tr><td>v1</td><td>set 1 failures</td><td>Prefer the acting user's ticket; judge only that user's writes</td></tr>
+<tr><td>v2</td><td>set H failures</td><td>Millisecond times; self-approved tickets and ticketed changes from outside the network do not vouch; unlisted parameters are out of scope. <b>Library default.</b></td></tr>
+<tr><td>v3</td><td>set H2 failures</td><td>Documentation tickets do not reach other assets; genuine reverts allowed; tickets beyond engineering limits do not vouch</td></tr>
+<tr><td>v4</td><td>set H3 failures</td><td>A ticket explains only what it covers; "ticket held by someone else" weighs 2.0</td></tr>
+<tr><td>v5</td><td>sets H3, H4 failures</td><td>Revert logic, foothold (default login / suspicious script withdraws all ticket credit), MFA (remote login without MFA never excused), source (logic from non-engineering host counts against), review-advised flag</td></tr>
+<tr><td>v6</td><td>fuzz set FZ1 failures</td><td>Safety bypass needs a valid safety ticket; authorisation by role alone does not excuse an unticketed change</td></tr>
+<tr><td>v2a</td><td>our hybrid/UI branch</td><td>v2 plus Blue reads third-party detector alerts (<span class="mono">ids_alert</span>)</td></tr>
+<tr><td><b>v7</b></td><td>the merge</td><td>v6 plus detector-alert reading. <b>The website and demo run v7.</b></td></tr></table>
+<div class="box tech"><b class="t">Technically</b>Versions are gated by <span class="mono">core/version.py</span> (<span class="mono">v1()</span> to <span class="mono">v6()</span>, <span class="mono">alerts()</span>). The code default is v2 on purpose, because every published number used it; select v7 with <span class="mono">CYBERARENA_ENGINE=v7</span> (the demo sets it). Rule: a new behaviour is a new version name, and re-running v0 to v6 on stored sets must give identical verdicts. After the merge we confirmed 21 stored runs unchanged.</div>
+<h2>Merging a friend's branch</h2>
+<p>A friend upgraded the Critic on branch <span class="mono">critic-v6</span> while we built the hybrid/UI work. We merged both into local branch <span class="mono">merge-critic-v6</span>, renaming our "v3" to "v2a" to avoid a name clash, and wrote <span class="mono">scripts/merge_matrix.py</span> to score every engine on every set with identical commands. Result: v7 is at least as good as v2 on every set, 100/100/0 (accuracy / recall / false alarms) on the clean sets H5 and FZ2 versus 67/50/17 and 74/58/0 for v2, and 7 of 7 on the CybICS recording (v6 alone: 3 of 7). All 18 live scenarios were also correct under v7.</p>
+
+<h1>8. The Kaveri plant</h1>
+<div class="box dumb"><b class="t">In plain words</b>Kaveri Process Industries is a pretend drinks factory (Line 2, bottle filling). It exists so the assistant has something safe to investigate. It has real-looking controls: a heated mixing tank, a pump, a conveyor belt, a controller and a safety system. We can deliberately switch on weaknesses (like a default password) and then launch an attack or a harmless maintenance job and see whether the assistant tells them apart.</div>
+<ul><li><b>Physics.</b> A Python model changes temperature, pressure, tank level, conveyor speed and motor current over time, so a changed setting really moves the numbers (<span class="mono">range/kaveri/plant/sim.py</span>).</li>
+<li><b>Controller.</b> Built-in PLC over Modbus (port 5020) or a <b>real OpenPLC v3 runtime</b> in a Docker container (<span class="mono">scripts/openplc_testbed.sh</span>, Modbus 1503). The website can switch between them live (<span class="mono">plc_bridge.switch()</span>); <span class="mono">scripts/compare_plc.py</span> checks the two behave alike.</li>
+<li><b>People.</b> Six real demo accounts (seed in <span class="mono">range/kaveri/seed.py</span>): Pranav Nair (operator), Sneha Iyer (process engineer, remote so needs a second login step), Rohan Mehta (maintenance supervisor), Meera Rao (IT administrator), Ananya Kulkarni (planner), Karthik Desai (maintenance technician). There are also deliberately weak accounts (default admin, shared operator, vendor service account).</li>
+<li><b>Breach points.</b> Eleven switchable weaknesses B1 to B11 from the office network down to the machine (for example remote portal without MFA, default ERP admin, vendor credentials left on a file share, work-order approval without authorisation check, dual-homed historian, a route to the safety bypass bit). The developer API turns them on/off; presets include "all vulnerable" and "all patched".</li>
+<li><b>Scenarios.</b> Attacks (unauthorised login, credential theft then script, lateral movement from IT to OT, unauthorised logic download, setpoint abuse, safety bypass over the network...) and normal-but-tricky work (approved temperature adjustment, approved conveyor speed-up...). The website runs 18 of them live (<span class="mono">/agent/demo/*</span>).</li>
+<li><b>Background noise.</b> Simulated staff keep logging in, acknowledging alarms and reading reports (3 to 7 noise events per tick) so an attack hides in realistic traffic.</li></ul>
+<div class="box tech"><b class="t">Technically</b>Two independent services that only talk over the network: plant (API 8000, developer API 8100, Modbus 5020) and agent (API 8200). The agent fetches events and tickets through the plant's evidence API, never the developer token (the demo strips secrets from child processes). Swap the plant for a real log source and the agent is unchanged. The plant came from a teammate's "KPI-main" and should be credited in the licence decision.</div>
