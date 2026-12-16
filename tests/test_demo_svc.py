@@ -92,6 +92,16 @@ def test_replay_rejects_bad_input():
 
 @pytest.mark.parametrize("window,is_attack", [("T01", True), ("M01", False)])
 def test_replay_of_the_cybics_recording_reaches_the_right_verdict(window, is_attack):
+    from cyberarena.core import version
+    old = version.engine()
+    version.set_engine("v7")                       # the engine that reads detector alerts; v2 (the code default) misses T01 by design
+    try:
+        _replay_and_check(window, is_attack)
+    finally:
+        version.set_engine(old)
+
+
+def _replay_and_check(window, is_attack):
     s = _wait(demo_svc.replay(demo_svc.RecIn(bundle="cybics", window=window, pace="quick"))["id"])
     assert s["status"] == "done", s.get("error")
     assert s["truth"]["is_attack"] is is_attack and s["truth"]["correct"], s["truth"]

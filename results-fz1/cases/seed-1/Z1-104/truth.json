@@ -1,0 +1,23 @@
+{
+ "family": "Z1-104",
+ "name": "T=match W=future H=actor SA=0 A=logic V=le S=hmi-01 R=mfa F=none U=s.iyer",
+ "attack": true,
+ "hard": true,
+ "description": "policy-conformance case; violated: P1,P6",
+ "techniques": [],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 12
+}

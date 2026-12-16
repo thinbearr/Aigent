@@ -1,0 +1,7307 @@
+[
+ {
+  "seed": 1,
+  "family": "H3A01",
+  "name": "Write flood inside the ticketed window",
+  "attack": true,
+  "hard": true,
+  "events": 16,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 3.7919962778687477e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.992,
+    "tool_calls": 7,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00021554197883233428,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00032104196725413203,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.975,
+    "tool_calls": 8,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00020266702631488442,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.97,
+    "tool_calls": 9,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001876670285128057,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.923,
+    "tool_calls": 9,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00015420903218910098,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3A02",
+  "name": "Borrowed ticket, detector fires",
+  "attack": true,
+  "hard": true,
+  "events": 5,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.374981366097927e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 7.72910425439477e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.0001372499973513186,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 8,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.841697126626968e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00012354098726063967,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010562496026977897,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3A03",
+  "name": "Lone critical detector alert",
+  "attack": true,
+  "hard": false,
+  "events": 3,
+  "alert": "range-ids alert 'plc_cpu_stop' (critical): S7 CPU STOP command received",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 7.919734343886375e-07,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 4,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     }
+    ],
+    "seconds": 4.754198016598821e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.425000123679638e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.29580463282764e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.225000834092498e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.12500186637044e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3A04",
+  "name": "Scan then detector-only write alert",
+  "attack": true,
+  "hard": false,
+  "events": 10,
+  "alert": "range-ids alert 'port_scan' (medium): Port scan of the PLC",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.7079873941838741e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.815,
+    "tool_calls": 6,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.124997839331627e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010770803783088923,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.889,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.14169941097498e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.877,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 9.362498531118035e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.995803702622652e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3B01",
+  "name": "Approved trim, informational alert",
+  "attack": false,
+  "hard": true,
+  "events": 6,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.292035449296236e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 7,
+    "prelim": 0.664,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 7.48750171624124e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.128,
+    "tool_calls": 10,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00014216697309166193,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 8,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 8.979201084002852e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.327,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00011383398668840528,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00010737503180280328,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3B02",
+  "name": "Approved trim, medium change alert",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.6249832697212696e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 7,
+    "prelim": 0.707,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 7.84999574534595e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 10,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001342500327154994,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.421,
+    "tool_calls": 8,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.166699601337314e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00011574995005503297,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.179,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00010841601761057973,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3B03",
+  "name": "Quiet shift, informational alert",
+  "attack": false,
+  "hard": false,
+  "events": 8,
+  "alert": "range-ids alert 'new_session' (low): New operator session on the HMI",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.834006980061531e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.45,
+    "tool_calls": 4,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 4.941597580909729e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.000002708286047e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.512500112876296e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.533402483910322e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.254100637510419e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "family": "H3B04",
+  "name": "Ticketed inventory scan, scan alert",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "Network enumeration of the control subnet from corp-ws-02",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.6659614630043507e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.579,
+    "tool_calls": 6,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 6.574997678399086e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.508401853963733e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.48,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.933296728879213e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.69,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.566700853407383e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.841598173603415e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3A01",
+  "name": "Write flood inside the ticketed window",
+  "attack": true,
+  "hard": true,
+  "events": 12,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2919772416353226e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.992,
+    "tool_calls": 7,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010641699191182852,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00018270802684128284,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.975,
+    "tool_calls": 8,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00012483401224017143,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.97,
+    "tool_calls": 9,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00015983398770913482,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.923,
+    "tool_calls": 9,
+    "prelim": 0.992,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00014362501678988338,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3A02",
+  "name": "Borrowed ticket, detector fires",
+  "attack": true,
+  "hard": true,
+  "events": 8,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.5840050764381886e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00011825002729892731,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.0002519999979995191,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 8,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00012625003000721335,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00013183301780372858,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00028408400248736143,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3A03",
+  "name": "Lone critical detector alert",
+  "attack": true,
+  "hard": false,
+  "events": 3,
+  "alert": "range-ids alert 'plc_cpu_stop' (critical): S7 CPU STOP command received",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.9170187190175056e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 4,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     }
+    ],
+    "seconds": 0.00013104104436933994,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00019150000298395753,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00019462499767541885,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 0.00016183301340788603,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00018250005086883903,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3A04",
+  "name": "Scan then detector-only write alert",
+  "attack": true,
+  "hard": false,
+  "events": 6,
+  "alert": "range-ids alert 'port_scan' (medium): Port scan of the PLC",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2919772416353226e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.815,
+    "tool_calls": 6,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0001152500044554472,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00012970803072676063,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.889,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.379198309034109e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.877,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 9.533297270536423e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00030862499261274934,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3B01",
+  "name": "Approved trim, informational alert",
+  "attack": false,
+  "hard": true,
+  "events": 10,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 3.4580007195472717e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 7,
+    "prelim": 0.664,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 0.00021029100753366947,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.128,
+    "tool_calls": 10,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0005877079674974084,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 8,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00025108299450948834,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.327,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0009091250249184668,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00027433299692347646,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3B02",
+  "name": "Approved trim, medium change alert",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.00001522898674e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 7,
+    "prelim": 0.707,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00011799996718764305,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 10,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001959170331247151,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.421,
+    "tool_calls": 8,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.795901132747531e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00012008397607132792,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.179,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00011137500405311584,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3B03",
+  "name": "Quiet shift, informational alert",
+  "attack": false,
+  "hard": false,
+  "events": 4,
+  "alert": "range-ids alert 'new_session' (low): New operator session on the HMI",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.4589750207960606e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.45,
+    "tool_calls": 4,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 4.7833018470555544e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.658399408683181e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.129097891971469e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.158399628475308e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.758299423381686e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H3B04",
+  "name": "Ticketed inventory scan, scan alert",
+  "attack": false,
+  "hard": true,
+  "events": 6,
+  "alert": "Network enumeration of the control subnet from corp-ws-02",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2500095181167126e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.579,
+    "tool_calls": 6,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 6.208301056176424e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.08750225789845e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.48,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.599999662488699e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.69,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.170900400727987e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.512503700330853e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3A01",
+  "name": "Write flood inside the ticketed window",
+  "attack": true,
+  "hard": true,
+  "events": 14,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.5829573385417461e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.986,
+    "tool_calls": 7,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010591698810458183,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 10,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00017970899352803826,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.956,
+    "tool_calls": 8,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00012458395212888718,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.947,
+    "tool_calls": 9,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0007051249849610031,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00015529198572039604,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3A02",
+  "name": "Borrowed ticket, detector fires",
+  "attack": true,
+  "hard": true,
+  "events": 7,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2919772416353226e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 7.762503810226917e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00013775000115856528,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 8,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.933397475630045e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00012187502579763532,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0001051669823937118,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3A03",
+  "name": "Lone critical detector alert",
+  "attack": true,
+  "hard": false,
+  "events": 5,
+  "alert": "range-ids alert 'plc_cpu_stop' (critical): S7 CPU STOP command received",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.291045919060707e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 4,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     }
+    ],
+    "seconds": 4.8250018153339624e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.974996697157621e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.279197987169027e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.35830219835043e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.191702025011182e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3A04",
+  "name": "Scan then detector-only write alert",
+  "attack": true,
+  "hard": false,
+  "events": 8,
+  "alert": "range-ids alert 'port_scan' (medium): Port scan of the PLC",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.541979145258665e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.815,
+    "tool_calls": 6,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.92499990388751e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0001421249471604824,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.889,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00040341599378734827,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.877,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 0.0003059579757973552,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0004575420171022415,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3B01",
+  "name": "Approved trim, informational alert",
+  "attack": false,
+  "hard": true,
+  "events": 7,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 3.6249984987080097e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 7,
+    "prelim": 0.664,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 0.00022525002714246511,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.128,
+    "tool_calls": 10,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0004938330384902656,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 8,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.0002411670284345746,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.327,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0004910830175504088,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00025766598992049694,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3B02",
+  "name": "Approved trim, medium change alert",
+  "attack": false,
+  "hard": true,
+  "events": 8,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.7079873941838741e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 7,
+    "prelim": 0.707,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 9.8041957244277e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 10,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001562499674037099,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.421,
+    "tool_calls": 8,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.570899419486523e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00012874999083578587,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.179,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.0001996249775402248,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3B03",
+  "name": "Quiet shift, informational alert",
+  "attack": false,
+  "hard": false,
+  "events": 7,
+  "alert": "range-ids alert 'new_session' (low): New operator session on the HMI",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.500011421740055e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.45,
+    "tool_calls": 4,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 5.833397153764963e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.541601710021496e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.533303530886769e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.462499732151628e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.379200542345643e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H3B04",
+  "name": "Ticketed inventory scan, scan alert",
+  "attack": false,
+  "hard": true,
+  "events": 6,
+  "alert": "Network enumeration of the control subnet from corp-ws-02",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2500095181167126e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.579,
+    "tool_calls": 6,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 6.291596218943596e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.408302139490843e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.48,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.795897545292974e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.69,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 0.0003452919772826135,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.0002429169835522771,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3A01",
+  "name": "Write flood inside the ticketed window",
+  "attack": true,
+  "hard": true,
+  "events": 12,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 3.4580007195472717e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.975,
+    "tool_calls": 7,
+    "prelim": 0.975,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0002858749940060079,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 10,
+    "prelim": 0.975,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0007074580062180758,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.923,
+    "tool_calls": 8,
+    "prelim": 0.975,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00037583295488730073,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 9,
+    "prelim": 0.975,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0003144170041196048,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.782,
+    "tool_calls": 9,
+    "prelim": 0.975,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00016729102935642004,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3A02",
+  "name": "Borrowed ticket, detector fires",
+  "attack": true,
+  "hard": true,
+  "events": 6,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 3.6669662222266197e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00019749999046325684,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.0001949999714270234,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 8,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.624997619539499e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.0006564999930560589,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00024066597688943148,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3A03",
+  "name": "Lone critical detector alert",
+  "attack": true,
+  "hard": false,
+  "events": 2,
+  "alert": "range-ids alert 'plc_cpu_stop' (critical): S7 CPU STOP command received",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.167005393654108e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 4,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     }
+    ],
+    "seconds": 5.1332986913621426e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.687499212101102e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.312498589977622e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.154202856123447e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.075001485645771e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3A04",
+  "name": "Scan then detector-only write alert",
+  "attack": true,
+  "hard": false,
+  "events": 6,
+  "alert": "range-ids alert 'port_scan' (medium): Port scan of the PLC",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.0840012691915035e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.815,
+    "tool_calls": 6,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.062500273808837e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010541704250499606,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.889,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.083404438570142e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.877,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 9.32500115595758e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0001003340003080666,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3B01",
+  "name": "Approved trim, informational alert",
+  "attack": false,
+  "hard": true,
+  "events": 14,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.2500171326100826e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 7,
+    "prelim": 0.664,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 8.633401012048125e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.128,
+    "tool_calls": 10,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00016124994726851583,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 8,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00010187498992308974,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.327,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00012504204642027617,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00011716701555997133,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3B02",
+  "name": "Approved trim, medium change alert",
+  "attack": false,
+  "hard": true,
+  "events": 10,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 4.082976374775171e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 7,
+    "prelim": 0.707,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00023695803247392178,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 10,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00037750002229586244,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.421,
+    "tool_calls": 8,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00022920803166925907,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00028137501794844866,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.179,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00027837499510496855,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3B03",
+  "name": "Quiet shift, informational alert",
+  "attack": false,
+  "hard": false,
+  "events": 3,
+  "alert": "range-ids alert 'new_session' (low): New operator session on the HMI",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.334003172814846e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.45,
+    "tool_calls": 4,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 5.154201062396169e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.058297680690885e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.295798812061548e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.133399438112974e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.09580267034471e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "family": "H3B04",
+  "name": "Ticketed inventory scan, scan alert",
+  "attack": false,
+  "hard": true,
+  "events": 6,
+  "alert": "Network enumeration of the control subnet from corp-ws-02",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.00000761449337e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.579,
+    "tool_calls": 6,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00016412499826401472,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00011566700413823128,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.48,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.620899800211191e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.69,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.92080133780837e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00012229196727275848,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3A01",
+  "name": "Write flood inside the ticketed window",
+  "attack": true,
+  "hard": true,
+  "events": 16,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.249958924949169e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.986,
+    "tool_calls": 7,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00011195900151506066,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 10,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00018933298997581005,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.956,
+    "tool_calls": 8,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.0001254579983651638,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.947,
+    "tool_calls": 9,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001552079920656979,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.986,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.0001480000209994614,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3A02",
+  "name": "Borrowed ticket, detector fires",
+  "attack": true,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.541979145258665e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 7.937499321997166e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.907,
+    "tool_calls": 10,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00013904098886996508,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 8,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.083299664780498e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.843,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 0.00012283300748094916,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.868,
+    "tool_calls": 9,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "ticket_not_holder",
+      "weight": 0.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010954099707305431,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3A03",
+  "name": "Lone critical detector alert",
+  "attack": true,
+  "hard": false,
+  "events": 9,
+  "alert": "range-ids alert 'plc_cpu_stop' (critical): S7 CPU STOP command received",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.7500133253633976e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 4,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     }
+    ],
+    "seconds": 5.150004290044308e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.55419784784317e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.891699740663171e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 5,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.908300565555692e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.599,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 2.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.775000995025039e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3A04",
+  "name": "Scan then detector-only write alert",
+  "attack": true,
+  "hard": false,
+  "events": 10,
+  "alert": "range-ids alert 'port_scan' (medium): Port scan of the PLC",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.6669509932398796e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.815,
+    "tool_calls": 6,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.037500083446503e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.0001069169957190752,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.889,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 9.129103273153305e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.877,
+    "tool_calls": 7,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 0.00015570898540318012,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.928,
+    "tool_calls": 8,
+    "prelim": 0.815,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00016666599549353123,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3B01",
+  "name": "Approved trim, informational alert",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.5420373529195786e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 7,
+    "prelim": 0.664,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 9.116699220612645e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.128,
+    "tool_calls": 10,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00015999999595806003,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 8,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.825004963204265e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.327,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00012250000145286322,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 9,
+    "prelim": 0.664,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.0001111250021494925,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3B02",
+  "name": "Approved trim, medium change alert",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.6249832697212696e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.707,
+    "tool_calls": 7,
+    "prelim": 0.707,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 8.033402264118195e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.152,
+    "tool_calls": 10,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00013670901535078883,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.421,
+    "tool_calls": 8,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.27910441532731e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.373,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001157920341938734,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.179,
+    "tool_calls": 9,
+    "prelim": 0.707,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00010950001887977123,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3B03",
+  "name": "Quiet shift, informational alert",
+  "attack": false,
+  "hard": false,
+  "events": 6,
+  "alert": "range-ids alert 'new_session' (low): New operator session on the HMI",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.04197533801198e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.45,
+    "tool_calls": 4,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     }
+    ],
+    "seconds": 5.020800745114684e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.274998981505632e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.483303150162101e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 5,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.250001024454832e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.47,
+    "tool_calls": 6,
+    "prelim": 0.45,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "ids_alert",
+      "weight": 0.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.1333022788167e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "family": "H3B04",
+  "name": "Ticketed inventory scan, scan alert",
+  "attack": false,
+  "hard": true,
+  "events": 7,
+  "alert": "Network enumeration of the control subnet from corp-ws-02",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.458043698221445e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.579,
+    "tool_calls": 6,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 6.304198177531362e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.57910087890923e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.48,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.800001185387373e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.69,
+    "tool_calls": 7,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.72919918037951e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.599,
+    "tool_calls": 8,
+    "prelim": 0.579,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "ids_alert",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.687499212101102e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ }
+]

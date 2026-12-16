@@ -1,0 +1,29 @@
+# Where each system fails
+
+Every misclassified case, by system. 'FN' = missed attack, 'FP' = false alarm.
+
+## A Rule-based detector: 45 of 120 cases wrong
+
+- **HB01 Two engineers, two tickets, same asset** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB02 Night vendor session with a setpoint inside the ticket** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB03 Ticket without approved values** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB04 Several tickets across the plant** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB07 Planned safety test with a nudge** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB09 Engineer reads the credentials file for a migration** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB10 Change right at the start of the window** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB11 Technician acts under their own ticket** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+- **HB12 Two tickets, logic then parameter** (FP, seeds 1, 2, 3, 4, 5; 5 wrong)
+
+## C Agents without Critic: 32 of 120 cases wrong
+
+- **HA11 Internal reconnaissance with a program read-out** (FN, seeds 1, 2, 3, 4, 5; 5 wrong) - confidence 0.60 - evidence: new_network_path(+0.7), program_upload(+0.5), internal_enumeration(+0.8)
+- **HB01 Two engineers, two tickets, same asset** (FP, seeds 1, 2, 3, 4, 5; 5 wrong) - confidence 0.75 - evidence: new_network_path(+0.7), plc_config_change(+1.5), plc_config_change(+1.5)
+- **HB02 Night vendor session with a setpoint inside the ticket** (FP, seeds 1, 2, 3, 4, 5; 5 wrong) - confidence 0.62 - evidence: new_network_path(+0.7), plc_config_change(+1.5)
+- **HB03 Ticket without approved values** (FP, seeds 4, 5; 2 wrong) - confidence 0.62 - evidence: new_network_path(+0.7), plc_config_change(+1.5)
+- **HB04 Several tickets across the plant** (FP, seeds 1, 2, 3, 4, 5; 5 wrong) - confidence 0.62 - evidence: new_network_path(+0.7), plc_config_change(+1.5)
+- **HB10 Change right at the start of the window** (FP, seeds 1, 2, 3, 4, 5; 5 wrong) - confidence 0.62 - evidence: new_network_path(+0.7), plc_config_change(+1.5)
+- **HB12 Two tickets, logic then parameter** (FP, seeds 1, 2, 3, 4, 5; 5 wrong) - confidence 0.81 - evidence: new_network_path(+0.7), new_network_path(+0.7), plc_logic_change(+1.8), plc_config_change(+1.5)
+
+## D Agents with Critic: 0 of 120 cases wrong
+
+- none

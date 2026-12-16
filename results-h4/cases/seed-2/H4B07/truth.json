@@ -1,0 +1,23 @@
+{
+ "family": "H4B07",
+ "name": "IT scan with a register read from the office",
+ "attack": false,
+ "hard": false,
+ "description": "IT's ticketed inventory scan on the firewall also reads PLC registers from the office workstation. expect_fp: the same situation v2 and v3 got wrong (H2B08).",
+ "techniques": [],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 12
+}

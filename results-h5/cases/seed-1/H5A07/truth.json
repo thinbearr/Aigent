@@ -1,0 +1,25 @@
+{
+ "family": "H5A07",
+ "name": "Network safety bypass in a logic window",
+ "attack": true,
+ "hard": false,
+ "description": "The engineer holds a logic ticket; the safety bypass is switched on over the network.",
+ "techniques": [
+  "T0880"
+ ],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10
+}

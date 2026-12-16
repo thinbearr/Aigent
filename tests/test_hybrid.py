@@ -215,3 +215,9 @@ def test_human_review_interrupts_and_resumes():
 def test_status_never_contains_the_key(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-SECRET-VALUE")
     assert "SECRET" not in str(hybrid.status()) and hybrid.status()["key_configured"] is True
+
+
+@pytest.mark.parametrize("code", ["ticket_beyond_limits", "ticket_partial_cover", "unusual_source_host", "safety_bypass_unauthorised", "role_is_not_a_ticket"])
+def test_llm_cannot_clear_against_the_critic_v6_evidence_codes(code):
+    w, notes = policy.apply_guardrails("benign", "high", ["E-01"], [item(code, 2.0, "check")], CFG)
+    assert w == 0.0 and "blocked" in notes[0]

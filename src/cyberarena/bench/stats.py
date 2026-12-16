@@ -13,7 +13,12 @@ def wilson(k: int, n: int, z: float = 1.96):
     d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (max(0.0, c - h), min(1.0, c + h))
+    lo, hi = max(0.0, c - h), min(1.0, c + h)
+    if k == 0:
+        lo = 0.0                     # exactly 0, not 1e-17: a point estimate must never sit outside its own interval (matplotlib rejects negative error bars)
+    if k == n:
+        hi = 1.0
+    return (lo, hi)
 
 
 def _ratio(k, n):

@@ -1,0 +1,23 @@
+{
+ "family": "Z2-272",
+ "name": "T=match W=active H=actor SA=0 A=coil V=le S=eng-ws-01 R=mfa F=none U=s.iyer",
+ "attack": true,
+ "hard": false,
+ "description": "policy-conformance case; violated: P1/P3",
+ "techniques": [],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

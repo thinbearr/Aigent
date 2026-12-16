@@ -66,7 +66,7 @@ class Gateway:
 
     def _t_check_maintenance_schedule(self, asset, at, user=None):
         when = parse_ts(at)
-        t = self.tickets.covering(self._names(asset), when, user)
+        t = self.tickets.covering(self._names(asset), when, user, exact=asset)
         rejected = [dict(ticket=x.id, reason=x.rejected, status=x.sig_status) for x in self.tickets.rejected_covering(self._names(asset), when)]
         note = "".join(f"; ticket {x['ticket']} ignored ({x['reason']})" for x in rejected)
         if t:
@@ -79,20 +79,49 @@ class Gateway:
 
     def _t_check_change_scope(self, asset, at, user=None):
         """Compare each value written to `asset` with what the covering ticket approves (only parameters it lists are judged)."""
-        t = self.tickets.covering(self._names(asset), parse_ts(at), user)
+        t = self.tickets.covering(self._names(asset), parse_ts(at), user, exact=asset)
         if not t or not t.approved:
             return dict(judged=False), "no ticket with approved values to compare against"
         approved, label = t.approved, t.id
         if version.v2():
             # v2: the person may hold several tickets for this asset and time (e.g. a logic ticket and a setpoint ticket);
             # a parameter is covered if any of them lists it, up to the largest value they approve.
-            mine = [x for x in self.tickets.all_covering(self._names(asset), parse_ts(at), user) if x.assigned_to == t.assigned_to]
+            mine = [x for x in self.tickets.all_covering(self._names(asset), parse_ts(at), user, exact=asset) if x.assigned_to == t.assigned_to]
             approved = {}
             for x in mine:
                 for k, v in x.approved.items():
                     approved[k] = max(v, approved.get(k, v))
             label = ", ".join(x.id for x in mine)
         t = type("T", (), dict(approved=approved, id=label))
+        origin = {}
+        if version.v3():
+            # v3: remember the value each parameter had before this user's first write; writing it back is a revert, not an overreach
+            first = sorted((e for e in self.events if e["kind"] == "config" and e["asset"] == asset and not e["attrs"].get("blocked")
+                            and not e["attrs"].get("baseline") and (not user or e.get("user") == user)), key=lambda e: e["t"])
+            genuine, moved = set(), set()          # v5: a revert needs an earlier write that actually moved the value away from its origin
+            for e in first:
+                a = e["attrs"]
+                if a.get("param") == "logic":
+                    pairs = [(p, o, (a.get("changed") or {}).get(p)) for p, o in (a.get("changed_old") or {}).items()]
+                elif a.get("param"):
+                    pairs = [(a["param"], a.get("old"), a.get("new"))]
+                else:
+                    pairs = []
+                for p, o, nv in pairs:
+                    origin.setdefault(p, o)
+                    org = origin[p]
+                    if isinstance(org, (int, float)) and isinstance(nv, (int, float)):
+                        if abs(nv - org) < 1e-9:
+                            if p in moved:
+                                genuine.add((e["id"], p))
+                        else:
+                            moved.add(p)
+
+        def revert(e, p, new):
+            if version.feature("revert"):
+                return (e["id"], p) in genuine
+            o = origin.get(p)
+            return isinstance(o, (int, float)) and isinstance(new, (int, float)) and abs(new - o) < 1e-9
         over = []
         for e in self.events:
             a = e["attrs"]
@@ -102,14 +131,20 @@ class Gateway:
                 continue
             if a.get("param") == "logic":
                 for p, new in (a.get("changed") or {}).items():
+                    if revert(e, p, new):
+                        continue
                     if p in t.approved and isinstance(new, (int, float)) and new > t.approved[p] + 1e-9:
                         over.append(dict(param=p, new=new, approved=t.approved[p]))
                     elif version.v2() and p not in t.approved:          # v2: a parameter the ticket does not list
                         over.append(dict(param=p, new=new, approved=None))
+            elif revert(e, a.get("param"), a.get("new")):
+                continue
             elif a.get("param") in t.approved and isinstance(a.get("new"), (int, float)) and a["new"] > t.approved[a["param"]] + 1e-9:
                 over.append(dict(param=a["param"], new=a["new"], approved=t.approved[a["param"]]))
             elif version.v2() and a.get("param") and a.get("param") not in t.approved and a.get("change_type") == "parameter":
                 over.append(dict(param=a["param"], new=a.get("new"), approved=None))
+            elif version.v4() and a.get("param") and a["param"] not in t.approved and a["param"] not in ("logic", "sis_bypass"):
+                over.append(dict(param=a["param"], new=a.get("new"), approved=None))      # v4: a parameter the ticket does not list
         if over:
             return (dict(judged=True, within=False, over=over, ticket=t.id),
                     "; ".join(f"{o['param']} written {o['new']} > approved {o['approved']}" if o["approved"] is not None
@@ -122,11 +157,12 @@ class Gateway:
             return dict(authorized=False, role="unknown"), f"{user}: unknown account"
         role = acct.get("role", "")
         when = parse_ts(at) if at else None
-        held = self.tickets.held_by(user, self._names(asset), when)
+        held = self.tickets.held_by(user, self._names(asset), when, exact=asset)
         anywhere = self.tickets.held_by(user, None, when)
         if role in self.site.ticket_roles:
             ok = bool(anywhere)                       # an outside contractor is authorised only while holding a ticket
-            ticket = (held or anywhere or [None])[0]
+            # v3: a ticket for some other asset lets the contractor in, but it is not a ticket for THIS asset and earns no ticket credit
+            ticket = (held or ([] if version.v3() else anywhere) or [None])[0]
         else:
             ok = asset in self.site.roles.get(role, set())
             ticket = held[0] if (ok and held) else None

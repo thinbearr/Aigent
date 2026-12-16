@@ -85,7 +85,7 @@ If you fix them: make it a **new version**, keep the old results, report before/
 
 ## Update 2026-12-16 (read this first)
 
-Added since the notes above were written: engine v3 and set H3; Triage, Sources/Replay and controller-comparison screens in the agent console; the static Digital twin
+Added since the notes above were written: the alert-reading fix (engine v2a, merged into v7; set HD; both were called v3 / H3 before the merge with critic-v6); Triage, Sources/Replay and controller-comparison screens in the agent console; the static Digital twin
 and Results pages (served by the agent console under /twin and /results); a verified OpenPLC controller source; `scripts/compare_plc.py`; learned-weights experiment
 (negative). Full list and numbers: README "Update 2026-12-16", docs/CHANGELOG-ENGINE.md (v3), docs/OPENPLC.md. Repo map: docs/INDEX.md.
 

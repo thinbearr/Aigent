@@ -17,7 +17,7 @@ dated log of everything that was seen before each run, are in `paper/scenario_fr
 | set 1 | 32 (16 / 16) | before engine v0 was frozen | development set; v0 result pre-registered |
 | set H | 24 (12 / 12) | after v1, before any system ran on it | clean test of v0 and v1 |
 | set H2 | 16 (8 / 8) | after v2, before any system ran on it | clean test of v0, v1 and v2 |
-| set H3 | 8 (4 / 4) | after the v3 defect was diagnosed, before any system ran on it | **targeted**, not a clean generalisation test: all cases carry third-party detector alerts; sets 1, H, H2 have none |
+| set HD (was H3) | 8 (4 / 4) | after the alert-reading defect (engine v2a) was diagnosed, before any system ran on it | **targeted**, not a clean generalisation test: all cases carry third-party detector alerts; sets 1, H, H2 have none |
 
   Every family runs with 5 seeds (values, actors, ticket limits and background noise vary): 360 cases in total. Families marked `expect_miss` /
   `expect_fp` are failures the authors expected and included on purpose. All sets were written by the project's authors (not blind).

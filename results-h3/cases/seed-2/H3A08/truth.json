@@ -1,0 +1,25 @@
+{
+ "family": "H3A08",
+ "name": "Safety bypass inside a ticketed window",
+ "attack": true,
+ "hard": false,
+ "description": "The engineer holds a setpoint ticket; during the window the safety bypass is switched on with the key switch. expect_miss possible: a valid ticket and authorised person pull the verdict towards benign.",
+ "techniques": [
+  "T0880"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 12
+}

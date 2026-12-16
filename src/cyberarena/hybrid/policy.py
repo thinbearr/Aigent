@@ -15,6 +15,8 @@ STRENGTH = {"low": 0.5, "medium": 1.0, "high": 1.5}
 HARD_EVIDENCE = frozenset({
     "scope_exceeded", "ticket_signature_invalid", "ticket_self_approved", "ticketed_change_external_origin", "ticket_not_holder",
     "user_unauthorized", "safety_bypass", "plc_logic_change", "default_credentials_login", "credential_file_access",
+    # added with critic-v6 (engine v4 to v7): the Critic found the ticket does not cover what happened
+    "ticket_beyond_limits", "ticket_partial_cover", "unusual_source_host", "safety_bypass_unauthorised", "role_is_not_a_ticket",
 })
 
 

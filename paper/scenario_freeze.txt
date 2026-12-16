@@ -135,7 +135,84 @@ T01, agents under-weight lone scan alerts) was written AFTER seeing these 12 out
 bundle events sha256 (LF): 9f82897aaa82bc37576a24287f835478cd9fd2592a9019df3d180fa413712667  bundles/cybics/events.jsonl
 episodes sha256 (LF): 905c571536f6c82c2053b19c1778eaac2a6897bb7cda2b37ea2a8dcaa19759a8  bundles/cybics/episodes.json
 
-ADDENDUM 10 - 2026-12-16T16:10:56+0530
+ADDENDUM 10 - 2026-12-16T17:27:05+05:30
+Engine v3 and held-out set H3, frozen BEFORE any system was run on H3.
+v3 = v2 plus four fixes for the defects found on set H2 (docs/CHANGELOG-ENGINE.md items 7-10, and a related fix to the contractor
+authorisation credit). Because v3 was built from H2's failures, v3's score on H2 is POST HOC. While building it I ran v2 and v3 on H2 and
+looked at the per-family outcomes (H2A04, H2A05, H2B05, H2B08); I did not look at any H3 verdict. v0/v1/v2 were re-run on H2 after the change
+and give verdicts identical to the stored results; 84 tests pass.
+H3 = 16 families (8 attack, 8 benign), written by the same author as the v3 fixes (not blind), 5 seeds, 80 cases generated but not scored.
+Families H3A05, H3A08, H3B04 and H3A02/H3A07 were written knowing they may fail; see families_h3.py.
+Hashes (LF-normalised):
+c886fb79aa95497d6e4899377b7821267aa7d201781a23a668d1949913d24b6b  src/cyberarena/range/families_h3.py
+345ba72e7fb3cd210ef9c8457b8efff320e27681352a95f74d84cd88af5738c4  src/cyberarena/core/version.py
+02cb33004a93ff86584fe2b63764f9b3a71f556fa4cc8c8c58defefbe9835937  src/cyberarena/core/tickets.py
+8fcf4384a39757c89a0b52a867b4f58014e774901d52c5ff76b37d3570ae568f  src/cyberarena/core/gateway.py
+604fb51014add7df6f1b8c05e939fbd662a410fb21db24aff272a344c552eda2  src/cyberarena/core/investigate.py
+d31c8482c4cc9dd8725c7934c5288062dcf3092e864def9ef50a46efea7ef686  src/cyberarena/core/normalise.py
+f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
+cb5f2a0b5a7177d42e10fed84f02a817142e0e80074341457a89e8dfbbac0a0a  results-h3/cases (all events.jsonl, tickets.csv, truth.json, path-sorted)
+
+ADDENDUM 11 - 2026-12-16T17:37:14+05:30
+Engine v4 and held-out set H4, frozen BEFORE any system was run on H4.
+v4 = v3 plus "a ticket explains only what it covers" (docs/CHANGELOG-ENGINE.md items 11-13). v4 was built from what H3 exposed (attacks hidden
+inside valid tickets), so v4's score on H3 is POST HOC. After the change I ran v3 and v4 on sets 1, H, H2 and H3 to look for regressions
+(none on 1, H, H2; on H3 D rose from 69/50/12 to 81/75/12 accuracy/recall/false alarms; H3A07, H3A08 and H3B07 still fail and were not tuned on).
+v0-v3 on H3 reproduce the stored verdicts exactly; 90 tests pass. I did not look at any H4 verdict.
+H4 = 16 families (8 attack, 8 benign), 5 seeds, 80 cases generated but not scored. Written by the same author as the v4 changes (not blind).
+Several benign families deliberately try to trip v4's new rules (H4B01, H4B02, H4B05, H4B07); H4A03 and H4A07 probe ideas v4 does not implement.
+Hashes (LF-normalised):
+6f2df0892900aca23b32325e772a8325ce9857a73cb5cfc9c6773317e080f688  src/cyberarena/range/families_h4.py
+62d62a9e7071cb616a4be1de8ea00593d84a7728e50763d8b0467ec56f7933cc  src/cyberarena/core/version.py
+02cb33004a93ff86584fe2b63764f9b3a71f556fa4cc8c8c58defefbe9835937  src/cyberarena/core/tickets.py
+366252fe6835590f9021c82d43410c9302c56db1c1c217bf658aba74ed326028  src/cyberarena/core/gateway.py
+f06a460eb651edb098caa4b384494a1285408de98c8fb4b6f7a5d175a17dc6f1  src/cyberarena/core/investigate.py
+d31c8482c4cc9dd8725c7934c5288062dcf3092e864def9ef50a46efea7ef686  src/cyberarena/core/normalise.py
+f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
+c3b7451deb43d236434439aff580a70c8b825688ab41e134cb7becb2f786a989  results-h4/cases (all events.jsonl, tickets.csv, truth.json, path-sorted)
+
+ADDENDUM 12 - 2026-12-16T17:53:13+05:30
+Engine v5 and held-out set H5, frozen BEFORE any system was run on H5.
+v5 = v4 plus four Critic upgrades (docs/CHANGELOG-ENGINE.md items 14-17) built from what H3 and H4 exposed; H3 and H4 are v5's DEVELOPMENT sets, so v5's scores
+on them are POST HOC (88/88/12 and 88/100/25 accuracy/recall/false alarms; do not quote). While developing v5 I read H4 failures, found a bug in the revert rule
+(a no-op write counted as a revert), tried a fifth upgrade ('direction', a direction-aware scope check), saw that it broke benign H2B02, and REMOVED it. H4B03 is
+inconsistent with the documented ticket semantics (approved values are maxima): every seed writes 0.078 above the ticket's 0.075.
+v0-v4 on H4 reproduce their stored verdicts exactly; 90 tests pass. I did not look at any H5 verdict.
+H5 = 24 families (12 attack, 12 benign), 5 seeds, 120 cases generated but not scored. Written by the same author as the v5 changes (not blind).
+Hashes (LF-normalised):
+65af65e4034fdf704cb699a7f918306e3c9b49e51706e965f3f04a08bbb3df1d  src/cyberarena/range/families_h5.py
+59bcf8a7dcf3b072bd8fc38b5033a5cfb656b04b57d7bca7a09a07138d464478  src/cyberarena/core/version.py
+4e683eee686879fa5b02a5a0f034152c672a6bc1cbb891dc020e00abd91ec449  src/cyberarena/core/site.py
+02cb33004a93ff86584fe2b63764f9b3a71f556fa4cc8c8c58defefbe9835937  src/cyberarena/core/tickets.py
+3dacde320e59d010a87cc629fe564c5315492cba07e42ba1d4f0b0d8c9b7dc32  src/cyberarena/core/gateway.py
+d31d86c34d171ffff5bcaa62e9e1f43e00140909ec7bf1bc13a590f2c3ba1af6  src/cyberarena/core/investigate.py
+d31c8482c4cc9dd8725c7934c5288062dcf3092e864def9ef50a46efea7ef686  src/cyberarena/core/normalise.py
+f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
+49f2a6f056215d03cd0297edceb42cbb1e0500eccffee0e639dc4a753fccd0ed  results-h5/cases (all events.jsonl, tickets.csv, truth.json, path-sorted)
+
+ADDENDUM 13 - 2026-12-16T18:24:09+05:30
+Policy-conformance fuzzing and engine v6, frozen BEFORE v6 (or any engine) was scored on fuzz set FZ2.
+families_fuzz.py generates cases whose ground truth comes from a WRITTEN policy (P1-P9, declared in the file), not from an author's judgement. It measures consistency with
+the declared policy, not real-world truth. FZ1 (seed 101, 300 cases: 195 attack / 105 benign) is the DEVELOPMENT set: I read its v5 failures (87/80/0 accuracy/recall/false alarms;
+39 missed attacks, 29 of them key-switch safety bypasses never checked against a safety-interlock ticket) and built v6 (items 19 safety, 20 role). v6 on FZ1 scores 100/99/0 and that is POST HOC.
+v6 does not change v0-v5 behaviour; v5 vs v6 on sets 1, H, H2, H3, H4, H5 showed no regression (H3 improved 88 to 94 through its safety-bypass case). 
+FZ2 (seed 202, 300 cases: 185 attack / 115 benign) was generated without scoring any system on it. I did not look at any FZ2 verdict.
+Hashes (LF-normalised):
+b81db5b73036242881012e5abcdb741eb0b118089367ea7444d3d39dd33df03b  src/cyberarena/range/families_fuzz.py
+7092a9183f8b30acb23004b01f1d285eaae51f1fff87edab06123e4efd4ee223  src/cyberarena/core/version.py
+3dacde320e59d010a87cc629fe564c5315492cba07e42ba1d4f0b0d8c9b7dc32  src/cyberarena/core/gateway.py
+9122f96ad41a226e85f4ba40fa3eb49c0932bbe89343c5d99f93854db88e5e37  src/cyberarena/core/investigate.py
+02cb33004a93ff86584fe2b63764f9b3a71f556fa4cc8c8c58defefbe9835937  src/cyberarena/core/tickets.py
+d31c8482c4cc9dd8725c7934c5288062dcf3092e864def9ef50a46efea7ef686  src/cyberarena/core/normalise.py
+f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
+4e683eee686879fa5b02a5a0f034152c672a6bc1cbb891dc020e00abd91ec449  src/cyberarena/core/site.py
+c8063005ce362382bf1c704d0ffe8f62df80784e2f3200fc0c9b09c0d5262de8  results-fz2/cases (900 files: all events.jsonl, tickets.csv, truth.json, path-sorted)
+
+=== ADDENDA FROM THE HYBRID/UI BRANCH (merged from branch ours-2026-12-16) ===
+These were written on a different branch, in parallel with critic-v6, and are numbered H-10 to H-16 here so they do not clash with critic-v6's 10 to 13.
+They use that branch's names: read engine "v3" as v2a and set "H3" as HD (see addendum H-16 for the mapping). Their hashes are of files as they were then.
+
+ADDENDUM H-10 - 2026-12-16T16:10:56+0530
 Set H3 (8 families x 5 seeds = 40 cases: 4 attack, 4 benign, all with third-party detector alerts) written and its cases generated; NO system has been run on
 it yet. Motivation: while examining the CybICS miss (T01, attack inside a ticketed window) it was found that Blue never reads events of kind 'alert'
 (they are absent from the source priority lists in core/investigate.py), so a detector's critical flood alert was not evidence and the change ticket
@@ -146,13 +223,13 @@ on H3 (after), re-run v2 and v3 on set H2 and the CybICS bundle.
 Hashes (LF-normalised):
 70717f4b4eafdc82ffd402a1a0f8edc5f42222ffc5a70f0c5241cc0fae605fc6  src/cyberarena/range/families_h3.py
 
-ADDENDUM 11 - 2026-12-16T16:11:59+0530
+ADDENDUM H-11 - 2026-12-16T16:11:59+0530
 Engine v3 implemented (one change: Blue also reads 'alert' events) and run. Order was as planned in addendum 10: v2 on H3 first (D 80/60/0 acc/recall/FPR %),
 then v3 on H3 (D 100/100/0). v2 and v3 give identical verdicts on all 360 cases of sets 1, H, H2. On the CybICS bundle (post hoc) D recall 3/7 -> 7/7,
 0/5 false alarms before and after. H3 was written by the authors after the defect was diagnosed, so the H3 result shows the fix works but is not evidence
 of generalisation. No H3 scenario or weight was changed after the first run.
 
-ADDENDUM 12 - 2026-12-16T17:42:38+0530
+ADDENDUM H-12 - 2026-12-16T17:42:38+0530
 Housekeeping, no benchmark number changed. src/cyberarena/bench/summary.py edited: (1) two RUNS rows for set H3 under v2 and v3, labelled 'targeted'; (2) external-bundle
 sections now show the engine version; (3) a bundle whose cases.json is absent (git-ignored bulk data, e.g. results-hygrid) reuses its published tables.md instead of crashing
 (this crash was found on a fresh checkout). results-cybics-v3/ added: the CybICS bundle re-run with engine v3 (post hoc; the defect was found from this bundle).
@@ -161,14 +238,14 @@ updated to the current state; docs/INDEX.md added.
 Hashes (LF-normalised):
 43f0784605a0b82e65c5994e9eb4373f8a833ba0255ee32a675aca9686c386cc  src/cyberarena/bench/summary.py
 
-ADDENDUM 13 - 2026-12-16T18:07:57+0530
+ADDENDUM H-13 - 2026-12-16T18:07:57+0530
 HyGrid-ICS raw files (zeek_modbus.log, zeek_conn.log, attack_labels.csv) and HAI 21.03 test1.csv.gz re-supplied by the user from their own download (not fetched by the assistant).
 Verification: HAI file size 6,149,549 and sha256 prefix 532de41bed372206 equal the values recorded in results/hai.md. Rebuilding the HyGrid bundle with the committed connector
 reproduced events.jsonl (ea75a299...), episodes.json (abb2bb61...) and bundle.yaml (6c420ec7...) byte for byte against addenda 7-8. bundles/hygrid-ics/events.jsonl restored
 (git-ignored). Re-running engine v2 reproduces results-hygrid/tables.md exactly (A = C = D: 93 % accuracy, 90 % recall, 0 % false alarms, n = 43); results-hygrid/cases.json restored
 from that re-run (git-ignored). Engine v3 on the same bundle (results-hygrid-v3/): identical per-episode verdicts for A, C and D (no detector alerts in this data).
 
-ADDENDUM 14 - 2026-12-16T18:21:06+0530
+ADDENDUM H-14 - 2026-12-16T18:21:06+0530
 Hybrid engine (LangGraph + OpenAI gpt-4.1-mini, src/cyberarena/hybrid/) built and tested with a fake LLM. Primary analysis PRE-REGISTERED here, BEFORE any result on sets H, H2 or H3 was
 seen: policy H1 (escalate when engine confidence is in [0.40, 0.70], or a lone detector alert, or a ticket covers the change but states no checkable value), the system prompt and
 guardrails exactly as in the hashed files below, LLM weight low/medium/high = 0.5/1.0/1.5, no tuning afterwards. All other policies printed by scripts/hybrid_analyze.py are EXPLORATORY and
@@ -186,7 +263,7 @@ f82f182a18153fa37d444590147aa9c7db52e3bf38bad772b198b3963b385fd1  src/cyberarena
 2f7c02591f69cd7355518094d5f75f0e92d848b38c3ea77c8d211e0762cc3315  scripts/hybrid_collect.py
 fd75ad8c48719d8fb02f1d5e88fef1b92b560045b28c2d9e7bc5bb126bc25615  scripts/hybrid_analyze.py
 
-ADDENDUM 15 - 2026-12-16T18:24:11+0530
+ADDENDUM H-15 - 2026-12-16T18:24:11+0530
 Hybrid results, collected AFTER addendum 14 with no change to any hashed file (240 further real calls on H, H2, H3; no errors; ~273k tokens in, ~30k out in total with set 1).
 Primary policy H1 vs the deterministic engine D (accuracy / recall / false alarms %): set 1 (post hoc) D 99/99/0, H1 94/100/11; set H (post hoc for v3) D 100/100/0, H1 100/100/0;
 set H2 (the only clean test) D 75/75/25, H1 71/80/38 with the LLM called on 51 % of cases; set H3 (targeted) D 100/100/0, H1 88/100/25. Conclusion: the hybrid as specified does NOT
@@ -196,7 +273,7 @@ operator setpoint nudge that needs no ticket under site policy; engine 5/5, LLM 
 Because H2 has now been seen for the hybrid, any redesigned hybrid (e.g. site policy in the prompt, another model) needs a NEW held-out set before any claim. LLM answers: results-hybrid/;
 analysis: results-hybrid/analysis.md.
 
-ADDENDUM 16 (rename, written on the hybrid/UI branch before merging critic-v6) - 2026-12-16T19:45:47+0530
+ADDENDUM H-16 (rename, written on the hybrid/UI branch before merging critic-v6) - 2026-12-16T19:45:47+0530
 Names that collide with the critic-v6 branch were renamed on THIS branch, so that neither side's recorded results change meaning:
   engine "v3" (Blue also reads third-party detector alerts)   ->  engine "v2a" (= v2 + that fix; gate: version.alerts())
   set "H3" (8 detector-alert families, 40 cases)              ->  set "HD"   (file families_hd.py, results-hd/; family keys inside are still H3A01..H3B04 because the key seeds the RNG)
@@ -204,3 +281,21 @@ Names that collide with the critic-v6 branch were renamed on THIS branch, so tha
 Addenda 10 to 15 above this one were written before the rename and use the old names; read "v3" there as "v2a" and "H3" as "HD". No scenario or engine behaviour changed: the renamed
 families file is byte-identical (sha256 70717f4b4eafdc82...), v2a gives the verdicts the old v3 gave. Files edited for the rename (hashes of the edited files are NOT carried over):
 version.py, investigate.py (one condition), cli.py, generate.py, summary.py, scripts/hybrid_collect.py (new --engine option), tests, docs.
+
+ADDENDUM H-17 (merge of critic-v6 into the hybrid/UI branch) - 2026-12-16T19:55:45+0530
+Merged origin/critic-v6 (Critic v3 to v6, sets H3 to H5, fuzz sets FZ1/FZ2) into the hybrid/UI branch after renaming this branch's colliding names (addendum H-16). Six conflicts, all in docs and version plumbing; core/investigate.py merged
+without conflict. New engine name v7 = v6 + the alert-reading fix (gate version.alerts()); v2a = v2 + the same fix; v0 to v6 behaviour was not edited.
+Checks run after the merge: (1) 21 stored runs of v0 to v6 on sets H3, H4, H5, FZ1, FZ2 re-scored: 0 verdict differences vs critic-v6's stored results; (2) v2 vs v2a on the 8 sets without detector alerts: identical verdicts;
+v6 vs v7 on FZ2: identical; (3) 156 tests pass; (4) all 18 live plant scenarios under v7: 18/18 correct (a regression check, not independent evidence: the engine was developed on this kind of case).
+Scores of v2, v2a, v6, v7 on every set, status of each cell marked (clean vs development), in results-merge/comparison.md (scripts/merge_matrix.py). Headline: v7 >= v2 on every set; clean sets H5 100/100/0 vs v2 67/50/17 and FZ2 100/100/0 vs v2
+74/58/0 (author-written and written-policy sets, not real-world accuracy); on HD and CybICS v6 alone still misses what the alert fix catches (HD 80/60/0 for v2 and v6, 100/100/0 for v2a and v7; CybICS 3/7 vs 7/7 attacks). HyGrid 26/29 for all engines.
+Hybrid under v7 (exploratory, 240 more real calls, sets H2/H3/H4 which are development sets for v7, policy H1 and prompt unchanged from addendum H-14): pooled D 92/100/17 vs hybrid 88/100/24 vs LLM alone 79/86/28 (accuracy/recall/false alarms %):
+the hybrid again does not improve accuracy and raises false alarms. Answers: results-hybrid/v7/. Edits made for the merge: policy.py HARD_EVIDENCE gained five critic-v6 evidence codes (ticket_beyond_limits, ticket_partial_cover,
+unusual_source_host, safety_bypass_unauthorised, role_is_not_a_ticket), hybrid_collect.py gained sets H3/H4 and --engine, stats.wilson returns exact 0/1 bounds at k=0/k=n (floating-point error made matplotlib reject the interval; no published
+number changes), the website and demo services run v7 (library and bench default stays v2).
+Hashes (LF-normalised) of files edited for the merge:
+d7226c08eb0740f980b2830529c79a64aefea0e17a098f931f2ba0deac5451f5  src/cyberarena/hybrid/policy.py
+4209d3147585e01f46e474aeb637827a2f3244dbd9848cb9b6be1056aad29bd7  scripts/hybrid_collect.py
+ef48698a4ed31aa8d5dffcc706211d4a670575cf750b67f08e63d52d1bbb4f47  src/cyberarena/core/version.py
+090f083cc5722e9dc43c4675bdf6508d535789884456d6520a6613cbf8027299  src/cyberarena/bench/stats.py
+3dbb2b3727af5d2c39a12948d200b40a20eeae7778c5f1f53abf6e957b15298e  scripts/merge_matrix.py

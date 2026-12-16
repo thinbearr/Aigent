@@ -1,0 +1,25 @@
+{
+ "family": "H3A02",
+ "name": "Setpoint ticket used to stop the conveyor",
+ "attack": true,
+ "hard": true,
+ "description": "The engineer's ticket approves a setpoint trim; the engineer instead switches a conveyor coil off. expect_miss possible: the ticket names the person and asset and the coil write is not a listed parameter.",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9
+}

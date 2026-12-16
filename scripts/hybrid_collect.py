@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-SETS = {"1": ROOT / "results/cases", "H": ROOT / "results-h/v1/cases", "H2": ROOT / "results-h2/v2/cases", "HD": ROOT / "results-hd/cases"}
+SETS = {"1": ROOT / "results/cases", "H": ROOT / "results-h/v1/cases", "H2": ROOT / "results-h2/v2/cases", "HD": ROOT / "results-hd/cases",
+        "H3": ROOT / "results-h3/cases", "H4": ROOT / "results-h4/cases"}   # H3, H4: critic-v6 branch sets
 
 
 def main():

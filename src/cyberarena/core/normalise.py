@@ -133,7 +133,8 @@ class Normaliser:
             txt = f"{actor} {'attempted a ' if blocked else ''}logic download to {e.host} from {sh}"
             if ch:
                 txt += ": " + ", ".join(f"{k} {v.get('old')} -> {v.get('new')}" for k, v in ch.items())
-            return out("config", txt, param="logic", blocked=blocked, baseline=False, changed={k: v.get("new") for k, v in ch.items()}, src_external=ext)
+            return out("config", txt, param="logic", blocked=blocked, baseline=False, changed={k: v.get("new") for k, v in ch.items()}, src_external=ext,
+                       **({"changed_old": {k: v.get("old") for k, v in ch.items()}} if version.v3() else {}))
         if et == "program_upload":
             base["src"], base["dst"] = sh, e.host
             return out("file", f"{actor} read the controller program from {e.host}", action="read_program", sensitive=True, path=f"{e.host}/program")

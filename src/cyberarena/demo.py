@@ -53,6 +53,8 @@ def up(a):
     npm = shutil.which("npm") or shutil.which("npm.cmd")
     exe = [sys.executable, "-m", "cyberarena.cli"]
     env = dict(os.environ, PLANT_URL=URLS["plant"], CYBERARENA_RANGE_DB=str(ROOT / "demo-range.db"))
+    env.setdefault("CYBERARENA_ENGINE", "v7")        # the website and agent run the merged engine (v6 Critic + alert reading); the library default stays v2
+    print(f"  engine: {env['CYBERARENA_ENGINE']}")
     port = int(getattr(a, "openplc_port", 1503))
     env.update(OPENPLC_HOST="127.0.0.1", OPENPLC_PORT=str(port))          # always set, so the UI can switch controllers while running
     want = getattr(a, "plc", "auto")

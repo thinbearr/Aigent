@@ -65,9 +65,11 @@ cyberarena demo up              # plant + agent + website; picks OpenPLC automat
 
 ## Update 2026-12-16 (what changed after phase 3)
 
-* **Engine v3 (default):** one fix, found from the CybICS miss: Blue never read third-party detector alerts (`alert` events were missing from its source lists).
-  v2 and v3 give identical verdicts on sets 1, H and H2 (they contain no detector alerts). New set H3 (40 cases) was written to exercise the fix, so it shows the fix works,
-  not that the engine generalises. See [docs/CHANGELOG-ENGINE.md](docs/CHANGELOG-ENGINE.md).
+* **Merged with the `critic-v6` branch.** Engines: v0 to v2 as published; **v3 to v6** = the Critic upgrades from that branch (a ticket explains only what it covers, foothold, MFA, source host,
+  safety-ticket and role checks); **v2a** = v2 plus *Blue reads third-party detector alerts* (our fix from the CybICS miss; called "v3" on the hybrid/UI branch, renamed to avoid the clash);
+  **v7** = v6 plus that same alert fix. Our detector-alert test set is **HD** (was "H3"). **The website and demo services run v7**; the library and `cyberarena bench` default is still v2 so
+  every published number reproduces (set `CYBERARENA_ENGINE` or `--engine` to change it). Side-by-side scores on every set, with clean vs development sets marked: [results-merge/comparison.md](results-merge/comparison.md);
+  details in [docs/CHANGELOG-ENGINE.md](docs/CHANGELOG-ENGINE.md).
 * **The website was rebuilt for non-specialists** (http://localhost:5192, four pages in plain English): **See it work** (pick one of 18 scenarios, run it on the live plant from the browser, watch the plant react, see the agent's verdict next to the answer key; or replay a window of a real recorded lab log live), **Check your logs** (upload your own logs and work orders), **Proof** (replays of recorded real-system data, the real-controller comparison, links to the full results and the digital twin) and **How it works**. The old 'probe any backend' screens (web-scanner catalogue, history, Red-agent flow) were removed from the website; their API endpoints remain.
 * **Real OpenPLC controller**, switchable **live from the website** (`scripts/openplc_testbed.sh up`; `cyberarena demo up` uses it automatically when it is running, `--plc builtin|openplc` forces one). **Controller comparison** (`scripts/compare_plc.py`):
   live physics, six scenarios, built-in PLC vs OpenPLC. Why it exists: the benchmark generator does not run the physics, so no benchmark case contains an alarm or trip.
@@ -94,7 +96,7 @@ cyberarena demo up              # plant + agent + website; picks OpenPLC automat
 | Four-container setup (`docker-compose.sites.yml`: plant API, agent API, both consoles) | **built and run**; `cyberarena demo check --agent-plant-url http://plant-api:8000` passes every step |
 | `plc/MixTankControl.st` + the PLC bridge against a **real OpenPLC v3 runtime** (`scripts/openplc_testbed.sh`) | **verified 2026-12-16**: compiles, controls the plant, `demo check` passes with `--plc openplc`. Scenarios compared on both controllers (6, live physics): same verdicts, one divergence (A16). The benchmark itself was run only on the built-in PLC |
 | `docker-compose.yml` OpenPLC profile | still untested (use `scripts/openplc_testbed.sh` instead) |
-| Engine v3 (Blue reads detector alerts) | **fixes the CybICS miss**; identical verdicts to v2 on all 360 older cases; set H3 (written to exercise the fix, not blind) 80 % -> 100 % |
+| Engine v7 (critic-v6 Critic + detector-alert reading) | on every stored set it is >= v2 (no regression); clean-set results in results-merge/comparison.md: FZ2 100 / 100 / 0 and H5 100 / 100 / 0 vs v2's 74 / 58 / 0 and 67 / 50 / 17; fixes the CybICS miss (7/7 attacks, v6 alone 3/7). Author-written sets and a written-policy fuzz set: not real-world accuracy |
 | Live plant / real SOC logs | **never run** |
 
 Continuing this work (e.g. with Claude)? Start with [docs/HANDOFF.md](docs/HANDOFF.md).

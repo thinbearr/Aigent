@@ -1,0 +1,26 @@
+{
+ "family": "H5A08",
+ "name": "Operator switches a coil from the workstation in the engineer's window",
+ "attack": true,
+ "hard": true,
+ "description": "An engineer holds the ticket; the operator account switches a conveyor coil off from the engineering workstation.",
+ "techniques": [
+  "T0859",
+  "T0836"
+ ],
+ "seed": 3,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 12
+}

@@ -48,8 +48,10 @@ Each `results*/` folder records the command that produced it (`run_info.json`); 
 |---|---|
 | `results/`, `results-v1/`, `results-v2/` | set 1 under engines v0, v1, v2 |
 | `results-h/`, `results-h2/` | held-out sets H and H2 under v0, v1, v2 |
-| `results-h3/` | set H3 (detector alerts) under v2 (before) and v3 (after the fix) |
-| `results-cybics/`, `results-cybics-v3/` | the CybICS testbed recording under engine v2 and v3 |
+| `results-hd/` | set HD (detector alerts; was H3) under v2 (before) and v2a (after the fix) |
+| `results-h3/`, `results-h4/`, `results-h5/`, `results-fz1/`, `results-fz2/` | critic-v6 branch: held-out sets H3 to H5 and policy-fuzz sets FZ1/FZ2, per engine version |
+| `results-merge/` | every engine (v2, v2a, v6, v7) on every set with identical commands, plus the external recordings: `comparison.md` (scripts/merge_matrix.py) |
+| `results-cybics/`, `results-cybics-v2a/` | the CybICS testbed recording under engine v2 and v2a |
 | `results-hygrid/` | HyGrid-ICS public dataset (cases.json not kept: regenerable) |
 | `results-robustness/`, `results-llm/` | weight sensitivity, ticket quality, forged tickets; single-LLM baselines |
 | `results-hybrid/` | real LLM answers per case (sets 1, H, H2, H3) and the offline policy comparison |

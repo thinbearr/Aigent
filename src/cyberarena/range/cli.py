@@ -4,8 +4,8 @@ from __future__ import annotations
 
 def main(a):
     if a.action == "list":
-        from . import families, families_h, families_h2
-        for k, f in {**families.REGISTRY, **families_h.REGISTRY, **families_h2.REGISTRY}.items():
+        from . import families, families_h, families_h2, families_h3, families_h4, families_h5, families_fuzz
+        for k, f in {**families.REGISTRY, **families_h.REGISTRY, **families_h2.REGISTRY, **families_h3.REGISTRY, **families_h4.REGISTRY, **families_h5.REGISTRY, **families_fuzz.FZ1, **families_fuzz.FZ2}.items():
             print(f"{k}  {'ATTACK' if f.attack else 'benign'}  {'hard' if f.hard else '    '}  {f.name}: {f.description}")
         return 0
     if a.action == "generate":

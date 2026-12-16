@@ -153,7 +153,28 @@ def pick_target(run):
     for e in evs:
         if e["kind"] in ("file", "process") and e["user"]:
             return e["asset"], e["user"], e["t"]
+    if version.v3():
+        # v3: no change or login event. Ask about the asset a ticket actually covers among the events (for example the firewall a
+        # scan crossed), not the asset whose registers were read.
+        from .schema import parse_ts
+        for e in evs:
+            if e["kind"] in ("erp", "process_state", "hmi"):
+                continue
+            names = run.site.asset_aliases.get(e["asset"], [e["asset"]])
+            if run.tickets.covering(names, parse_ts(e["t"]), e["user"] or None, exact=e["asset"]):
+                return e["asset"], e["user"], e["t"]
     return run.alert["asset"], None, run.alert["t"]
+
+
+# v4: which attack-evidence codes a ticket of a given change type can legitimately explain. Everything else keeps its full weight.
+TICKET_EXPLAINS = {
+    "parameter": {"plc_config_change"},
+    "logic": {"plc_logic_change", "program_upload", "plc_config_change"},
+    "safety_interlock": {"safety_bypass", "plc_config_change"},
+    "none": {"credential_file_access"},
+}
+ALWAYS_EXPLAINED = {"login_anomalous", "ids_alert", "scan_activity", "internal_enumeration", "new_network_path", "blocked_attempt",
+                    "process_deviation"}
 
 
 def critic_alternatives(codes):
@@ -207,7 +228,7 @@ def critic_stage(run):
                                  f"Ticket {rj['ticket']} for {asset} was not counted: {rj['reason']} (site policy: require)", source="check")
         made_change = any(e["kind"] == "config" and (e["dst"] or e["asset"]) == asset for e in run.events)
         if r["found"] and user and made_change and r["user"] != user:
-            run.add_evidence("Blue", "ticket_not_holder", 0.5, f"Window for {asset} ({r['ticket']}) belongs to {r['user']}, not {user}", source="check")
+            run.add_evidence("Blue", "ticket_not_holder", 2.0 if version.v4() else 0.5, f"Window for {asset} ({r['ticket']}) belongs to {r['user']}, not {user}", source="check")
         elif r["found"]:
             run.add_evidence("Blue", "maintenance_match", -3.0, f"Maintenance window for {asset}: {r['ticket']} ({r['start']}-{r['end']}) {r['note']}"
                              + SIG_NOTE.get(r.get("signature", ""), ""), source="check")
@@ -238,6 +259,31 @@ def critic_stage(run):
             run.add_evidence("Blue", "scope_within", -0.5, f"Every parameter the ticket lists is within its approved value ({r['ticket']})", source="check")
         run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
     m = res.get("maintenance") or {}
+    if version.feature6("safety") and book.has("safety_bypass"):
+        # v6: a safety bypass is backed by a safety-interlock ticket or it is unauthorised, wherever the bypass happens
+        from .schema import parse_ts
+        sev = [e for e in run.events if e["kind"] == "config" and e["attrs"].get("param") == "sis_bypass"
+               and not e["attrs"].get("blocked") and not e["attrs"].get("baseline")]
+        if sev:
+            who, when = sev[-1]["user"], parse_ts(sev[-1]["t"])
+            held = [x for x in run.tickets.tickets if x.valid and x.change_type == "safety_interlock" and x.assigned_to == who and x.start <= when <= x.end]
+            sound = [x for x in held if x.approved_by and x.approved_by != x.assigned_to]
+            if sound:
+                run.add_evidence("Blue", "safety_ticket_valid", -1.5,
+                                 f"{who} holds safety-interlock ticket {sound[0].id} for this window, approved by {sound[0].approved_by}", source="check")
+            else:
+                why = ("only a self-approved safety ticket" if held else "no safety-interlock ticket held by this person for this window")
+                run.add_evidence("Blue", "safety_bypass_unauthorised", 2.0,
+                                 f"The safety bypass set by {who} is not backed by a valid safety-interlock ticket ({why}); the physical key switch is not an authorisation",
+                                 source="check")
+            run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
+    if version.feature6("role") and not m.get("found"):
+        au = res.get("authorization") or {}
+        changed = book.has("plc_config_change") or book.has("plc_logic_change") or book.has("safety_bypass")
+        if au.get("authorized") and not au.get("ticket") and changed and user not in (run.site.routine.get("operators") or []):
+            run.add_evidence("Blue", "role_is_not_a_ticket", 1.0,
+                             f"{user} ({au.get('role')}) is authorised for the asset by role, but a change by anyone other than a routine operator needs a ticket and none covers it",
+                             source="check")
     if version.v2() and m.get("found") and not book.has("scope_exceeded"):
         mine = [e for e in run.events if e["kind"] == "config" and (e["dst"] or e["asset"]) == asset and (not user or e["user"] == user)
                 and not e["attrs"].get("blocked") and not e["attrs"].get("baseline")]
@@ -248,10 +294,48 @@ def critic_stage(run):
         elif any(e["attrs"].get("src_external") for e in mine):
             reason = ("ticketed_change_external_origin", f"The change covered by ticket {m['ticket']} arrived from outside the plant network: "
                                                          "the ticket authorises the person, not a session from the internet")
+        if not reason and version.v3():
+            beyond = [(k, v) for k, v in (m.get("approved") or {}).items() if run.site.within_limits(k, v) is False]
+            if beyond:
+                k, v = beyond[0]
+                reason = ("ticket_beyond_limits", f"Ticket {m['ticket']} approves {k}={v}, outside the plant's engineering limits "
+                                                  f"{run.site.limits[k]}: a ticket cannot vouch for a value the process should never take")
         if reason:
             voided = -sum(i["weight"] for i in book.items if i["code"] in ("maintenance_match", "user_authorized_ticket", "scope_within"))
             run.add_evidence("Blue", reason[0], voided + 1.0, reason[1], source="check")
             res["ticket_void"] = reason[0]
+            run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
+    if version.v4() and m.get("found") and not res.get("ticket_void") and not book.has("scope_exceeded"):
+        kind = m.get("change_type") or "none"
+        expl = TICKET_EXPLAINS.get(kind, TICKET_EXPLAINS["none"]) | ALWAYS_EXPLAINED
+        seen = [i for i in book.items if i["source"] == "observation" and i["weight"] > 0]
+        total = sum(i["weight"] for i in seen)
+        loose = [i for i in seen if i["code"] not in expl]
+        credit = -sum(i["weight"] for i in book.items if i["code"] in ("maintenance_match", "user_authorized_ticket", "scope_within"))
+        # v5: indicators of compromise that exist independently of the ticketed change withdraw the ticket's whole credit
+        hard = set()
+        if version.feature("foothold"):
+            hard |= {"default_credentials_login", "suspicious_process"}
+            if kind != "safety_interlock":
+                hard.add("safety_bypass")
+        if version.feature("mfa"):
+            hard.add("login_external_anomalous")
+        odd = []
+        if version.feature("source"):
+            odd = [e for e in run.events if e["kind"] == "config" and e["attrs"].get("param") == "logic" and not e["attrs"].get("blocked")
+                   and not e["attrs"].get("baseline") and (not user or e["user"] == user) and e.get("src") and not run.site.is_engineering(e["src"])]
+            if odd:
+                run.add_evidence("Blue", "unusual_source_host", 2.0,
+                                 f"The logic download came from {odd[0]['src']}, which is not an engineering workstation: ticket {m['ticket']} "
+                                 "names a person and an asset, not a place the change may come from", source="check")
+        full = bool(odd) or any(i["code"] in hard for i in seen)
+        if (loose or odd) and total > 0 and credit > 0:
+            share = 1.0 if full else sum(i["weight"] for i in loose) / total
+            what = ", ".join(sorted({i["code"] for i in loose} | ({"unusual_source_host"} if odd else set())))
+            run.add_evidence("Blue", "ticket_partial_cover", credit * share,
+                             f"Ticket {m['ticket']} is a '{kind}' ticket: it does not explain {what}. "
+                             f"{share:.0%} of the ticket's credit is withdrawn" + (" (an indicator of compromise stands apart from the change)." if full else "."),
+                             source="check")
             run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
     outcomes = []
     for a in alts:
@@ -436,6 +520,11 @@ def build_report(run):
         evidence=book.items, mitre=mitre, alternatives=run.alt_outcomes, impact=impact, actions=actions,
         checklist=checklist,
         critic_enabled=run.critic, tool_calls=run.tool_calls)
+    if version.v5():
+        advised = (not incident) and book.confidence >= 0.45        # declared before set H5 was scored; the verdict itself is unchanged
+        run.report["analyst_review_advised"] = advised
+        if advised:
+            run.report["actions"] = ["Analyst review advised: confidence is close to the incident threshold."] + list(run.report["actions"])
     sigs = ticket_signature_summary(run.tickets)
     if sigs:
         run.report["ticket_signatures"] = sigs

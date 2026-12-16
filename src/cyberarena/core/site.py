@@ -74,6 +74,11 @@ class Site:
     def known_asset(self, a: str | None) -> bool:
         return a in self.assets or a == "external"
 
+    def is_engineering(self, asset: str | None) -> bool:
+        """True for an engineering workstation (the asset's role names engineering work). Used by the v5 source-host check."""
+        a = self.assets.get(asset or "")
+        return bool(a and "engineer" in (a.role or "").lower())
+
     def within_limits(self, param: str | None, value) -> bool | None:
         lim = self.limits.get(param or "")
         if lim is None or not isinstance(value, (int, float)):

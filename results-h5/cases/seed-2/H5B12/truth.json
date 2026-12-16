@@ -1,0 +1,23 @@
+{
+ "family": "H5B12",
+ "name": "Two engineers, two ticket types",
+ "attack": false,
+ "hard": true,
+ "description": "One engineer holds a logic ticket, another a setpoint ticket; the logic engineer downloads within their own ticket.",
+ "techniques": [],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 13
+}

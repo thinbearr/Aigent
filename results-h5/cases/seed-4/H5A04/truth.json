@@ -1,0 +1,26 @@
+{
+ "family": "H5A04",
+ "name": "Engineer's account from the internet without MFA",
+ "attack": true,
+ "hard": true,
+ "description": "An engineer account logs in from an outside address with no MFA challenge, then makes an in-scope ticketed trim.",
+ "techniques": [
+  "T0859",
+  "T0836"
+ ],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10
+}

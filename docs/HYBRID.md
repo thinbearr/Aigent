@@ -71,7 +71,7 @@ Accuracy / recall / false alarms, %, primary policy H1 (pre-registered in `paper
 | set 1 | post hoc (engine developed here) | 99 / 99 / 0 | 94 / 100 / 11 | 43 % |
 | set H | post hoc for v3 | 100 / 100 / 0 | 100 / 100 / 0 | 25 % |
 | **set H2** | **clean** | **75 / 75 / 25** | **71 / 80 / 38** | 51 % |
-| set H3 | targeted at engine v3 | 100 / 100 / 0 | 88 / 100 / 25 | 38 % |
+| set HD (was H3) | targeted at the alert fix (engine v2a) | 100 / 100 / 0 | 88 / 100 / 25 | 38 % |
 
 Latency: about 1.0 s per alert on average at a 36 % call rate (one call is 3 to 5 s, ~1,000 tokens) against ~0.01 s deterministic.
 
@@ -80,3 +80,9 @@ What the LLM is good and bad at (H2, descriptive): it **fixes** a ticket-context
 
 **Next experiment (needs a NEW held-out set, because H2 has been seen):** put the site's policy into the prompt (who may change what without a ticket, `trivial` thresholds), compare a stronger
 model, and restrict escalation to the one place it helped (tickets whose text the engine cannot check). Report against the same deterministic baseline.
+
+## After the merge with critic-v6 (engine v7), exploratory
+
+With the stronger Critic the deterministic engine leaves even less room. Same pre-registered policy H1 and prompt, 240 further real calls on sets H2, H3, H4 (development sets for v7, so post hoc; `results-hybrid/v7/`):
+pooled accuracy / recall / false alarms: deterministic 92 / 100 / 17, hybrid 88 / 100 / 24, LLM alone 79 / 86 / 28. The hybrid again does not help and raises false alarms. The clean sets H5 and FZ2 have no headroom (the
+deterministic engine is already 100 %). The guardrail list of "hard evidence" was extended with the five new Critic evidence codes so the LLM cannot clear what the new Critic flags.
