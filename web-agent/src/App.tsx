@@ -75,7 +75,7 @@ export default function App() {
   const link = ([k, label]: any) => <a key={k} href={`#/${k}`} aria-current={page === k ? "page" : undefined} className="topbar-link text-ink">{label}</a>;
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 p-2 bg-bg">
+      <header className={`sticky top-0 z-40 p-2 ${page === "home" ? "" : "bg-bg"}`}>
         <div className="max-w-[1500px] mx-auto rounded-[14px] bg-surface shadow-soft px-3 h-[58px] grid grid-cols-[1fr_auto_1fr] items-center" style={{ border: "2px solid rgb(var(--ink))" }}>
           <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5">{left.map(link)}</nav>
           <button onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog" className="xl:hidden w-11 h-11 grid place-items-center text-ink cursor-pointer justify-self-start">

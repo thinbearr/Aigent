@@ -56,7 +56,7 @@
   --figure-line: #F4EEE9; --figure-fill: #2C2826; --figure-skin: #F2D3BD;
 }
 /* full-bleed colour bands (one per page, like product sections on the reference) */
-:root { --band-rose: 190 123 108; --band-red: 196 62 48; --band-mustard: 222 170 56; --band-teal: 46 112 106; --band-plum: 104 54 82; --band-cream: 233 226 218; --band-blue: 58 92 140; }
+:root { --band-rose: 190 123 108; --band-blush: 236 201 189; --band-red: 196 62 48; --band-mustard: 222 170 56; --band-teal: 46 112 106; --band-plum: 104 54 82; --band-cream: 233 226 218; --band-blue: 58 92 140; }
 [data-product="kaveri"] { --font-display: "Inter"; --font-body: "Inter"; }
 [data-product="kaveri"][data-theme="dark"] {
   --bg: 12 12 13; --surface: 22 22 24; --surface2: 33 33 36; --line: 46 46 50; --line2: 78 78 84;

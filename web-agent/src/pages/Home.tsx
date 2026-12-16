@@ -58,9 +58,9 @@ export default function Home() {
   const { data: mode } = usePoll(() => api("/agent/hybrid/mode"), 8000);
   return (
     <div>
-      <section className="band" style={{ background: "rgb(var(--band-rose))" }}>
+      <section className="band" style={{ background: "rgb(var(--band-blush))" }}>
         <div className="max-w-[1240px] mx-auto px-4 md:px-8 pt-12 pb-6 text-center">
-          <h1 className="text-[#F8F3EE] text-[15vw] md:text-[10.5vw] xl:text-[9.6rem] leading-[.9] animate-rise">Attack, or<br />just maintenance?</h1>
+          <h1 className="text-[#1C1B1B] text-[15vw] md:text-[10.5vw] xl:text-[9.6rem] leading-[.9] animate-rise">Attack, or<br />just maintenance?</h1>
         </div>
         <div className="relative flex justify-center -mb-1">
           <div className="absolute inset-x-0 top-10 bottom-0 flex items-end justify-between px-[6%] opacity-95 pointer-events-none hidden md:flex" aria-hidden="true">
