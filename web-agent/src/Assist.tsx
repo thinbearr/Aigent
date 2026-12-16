@@ -29,7 +29,7 @@ export function Assist({ alert, reading }: { alert: any; reading?: any[] }) {
   return (
     <div className="mt-5 space-y-3">
       {alert.plain && (
-        <div className="rounded-3xl bg-white/70 border border-ink/10 p-4">
+        <div className="rounded-3xl bg-card/70 border border-line p-4">
           <div className="label">In plain English</div>
           <p className="mt-1 leading-relaxed">{alert.plain}</p>
         </div>)}
@@ -51,12 +51,12 @@ export function Assist({ alert, reading }: { alert: any; reading?: any[] }) {
           <div className="text-xs text-faint mt-1">The AI only turned the sentence into a limit. The agent's rules did the checking.</div>
         </div>)}
 
-      <div className="rounded-3xl border border-ink/10 p-4">
+      <div className="rounded-3xl border border-line p-4">
         <div className="label">Ask why</div>
         <div className="flex flex-wrap gap-2 mt-2">{SUGGEST.map((s) => <button key={s} className="pill text-xs" disabled={busy} onClick={() => { setQ(s); ask(s); }}>{s}</button>)}</div>
         <div className="flex gap-2 mt-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && q.trim() && ask(q)} placeholder="Ask in your own words…"
-            className="flex-1 border border-ink/15 rounded-full px-4 py-2 bg-white/70 text-sm" />
+            className="flex-1 border border-line rounded-full px-4 py-2 bg-card/70 text-sm" />
           <button className="btn-dark px-5 py-2 text-sm" disabled={busy || !q.trim()} onClick={() => ask(q)}>{busy ? "Thinking…" : "Ask"}</button>
         </div>
         {err && <div className="text-xs text-rose mt-2">{err}</div>}

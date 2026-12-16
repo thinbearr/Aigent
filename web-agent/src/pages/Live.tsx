@@ -80,7 +80,7 @@ export default function Live() {
 
   return (
     <div className="space-y-6">
-      <Title sub="The agent watches the plant's logs all the time. While things are normal it stays quiet. When something looks worth checking it investigates by itself and, if it matters, tells the owner through n8n. Make something happen below and watch it notice.">Live monitoring</Title>
+      <Title kicker="Live" tech="A monitor polls the evidence API, treats detection-rule hits and process alarms as triggers, waits for the burst to settle, runs the same LangGraph investigation, and posts a signed webhook to n8n." sub="The agent watches the plant's logs all the time. While things are normal it stays quiet. When something looks worth checking it investigates by itself and, if it matters, tells the owner through n8n. Make something happen below and watch it notice.">Live monitoring</Title>
       {error && <div className="text-rose text-sm font-semibold">Cannot reach the agent. Start everything with: cyberarena demo up</div>}
 
       <Card>
@@ -107,9 +107,9 @@ export default function Live() {
         <Card>
           <div className="label">Live log from the plant</div>
           <div className="text-xs text-faint">Routine activity scrolls by quietly. Lines the agent finds worth checking turn orange.</div>
-          <div ref={box} className="mt-2 h-[260px] overflow-y-auto rounded-2xl border border-ink/10 bg-white/70">
+          <div ref={box} className="mt-2 h-[260px] overflow-y-auto rounded-2xl border border-line bg-card/70">
             <table className="w-full text-xs"><tbody>{lines.map((l) => (
-              <tr key={l.id} className={`border-t border-ink/10 align-top ${l.trigger ? "bg-amber/20" : ""}`}><td className="p-1.5 mono whitespace-nowrap">{l.time}</td><td>{l.where}</td><td className="font-semibold">{l.what}</td><td>{l.who || ""}</td><td className="text-sub">{l.note}</td></tr>))}</tbody></table>
+              <tr key={l.id} className={`border-t border-line align-top ${l.trigger ? "bg-amber/20" : ""}`}><td className="p-1.5 mono whitespace-nowrap">{l.time}</td><td>{l.where}</td><td className="font-semibold">{l.what}</td><td>{l.who || ""}</td><td className="text-sub">{l.note}</td></tr>))}</tbody></table>
             {!lines.length && <div className="p-4 text-sm text-faint">Waiting for log lines…</div>}
           </div>
         </Card>
@@ -124,7 +124,7 @@ export default function Live() {
         <div className="font-display font-semibold text-xl">Make something happen</div>
         <div className="text-sm text-sub mt-1">This changes the live plant directly. The monitor is not told: it has to notice by itself. Normal work should stay quiet; attacks should reach the owner in about 10 seconds.</div>
         <div className="mt-3 flex flex-wrap gap-3 items-center">
-          <select value={sel} onChange={(e) => setSel(e.target.value)} className="border border-ink/15 rounded-full px-4 py-2 bg-white/70 text-sm min-w-[320px]">
+          <select value={sel} onChange={(e) => setSel(e.target.value)} className="border border-line rounded-full px-4 py-2 bg-card/70 text-sm min-w-[320px]">
             <option value="">Choose what happens on the plant…</option>
             <optgroup label="Normal work (should stay quiet)">{cards.filter((c) => c.kind === "normal").map((c) => <option key={c.key} value={c.key}>{c.title}</option>)}</optgroup>
             <optgroup label="Attacks (should alert the owner)">{cards.filter((c) => c.kind === "attack").map((c) => <option key={c.key} value={c.key}>{c.title}</option>)}</optgroup>

@@ -4,18 +4,21 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
   return <div className={`card p-6 ${className}`}>{children}</div>;
 }
 
-export function Title({ children, sub }: { children: React.ReactNode; sub?: React.ReactNode }) {
+/** Page title: plain-language line first, then (optionally) a short "technically" note for the experts in the room. */
+export function Title({ children, sub, tech, kicker }: { children: React.ReactNode; sub?: React.ReactNode; tech?: React.ReactNode; kicker?: string }) {
   return (
-    <div className="mb-5">
-      <h1 className="font-display font-semibold text-3xl md:text-4xl tracking-tight">{children}</h1>
-      {sub && <p className="mt-2 text-sub max-w-[720px] leading-relaxed">{sub}</p>}
+    <div className="mb-6">
+      {kicker && <div className="label mb-2 text-iris">{kicker}</div>}
+      <h1 className="font-display font-semibold text-3xl md:text-5xl tracking-tight leading-[1.05]">{children}</h1>
+      {sub && <p className="mt-3 text-sub max-w-[720px] leading-relaxed text-[17px]">{sub}</p>}
+      {tech && <p className="tech"><span className="text-iris font-semibold">Technically: </span>{tech}</p>}
     </div>
   );
 }
 
 export function Seg<T extends string>({ value, options, onChange, disabled }: { value: T; options: { v: T; label: string; off?: boolean; hint?: string }[]; onChange: (v: T) => void; disabled?: boolean }) {
   return (
-    <div className="inline-flex rounded-full border border-ink/15 p-1 bg-white/60">
+    <div className="inline-flex rounded-full border border-line p-1 bg-card/70">
       {options.map((o) => (
         <button key={o.v} disabled={disabled || o.off} title={o.hint} onClick={() => onChange(o.v)}
           className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${value === o.v ? "bg-ink text-canvas" : "text-sub hover:text-ink"}`}>{o.label}</button>

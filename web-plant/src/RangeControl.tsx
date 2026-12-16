@@ -50,24 +50,24 @@ function Switchboard({ onChange }: { onChange: () => void }) {
       <div className="tile-h"><span className="tile-t">Breach-point switchboard</span><Chip tone="neutral">11 · L4→L0</Chip>
         <div className="ml-auto flex gap-1.5"><button className="btn-bad h-7" onClick={() => bulk("vulnerable")}>All open</button>
           <button className="btn-good h-7" onClick={() => bulk("patched")}>All safe</button></div></div>
-      <div className="px-4 py-2.5 border-b border-line flex items-center gap-1.5 flex-wrap bg-gray-50/60">
+      <div className="px-4 py-2.5 border-b border-line flex items-center gap-1.5 flex-wrap bg-surface2/60/60">
         <span className="sub mr-1">Presets:</span>
         {Object.entries(data?.presets || {}).map(([k, v]: any) => <button key={k} title={v.description} onClick={() => preset(k)}
-          className="text-xs px-2.5 py-1 rounded-full border border-line2 bg-white hover:border-brand text-sub">{v.label}</button>)}
+          className="text-xs px-2.5 py-1 rounded-full border border-line2 bg-card hover:border-brand text-sub">{v.label}</button>)}
       </div>
       <div className="divide-y divide-line max-h-[480px] overflow-auto">
         {data?.breach_points?.map((b: any) => {
           const vuln = b.mode === "vulnerable";
           return (
             <div key={b.key} className="px-4 py-3 flex items-start gap-3">
-              <span className="font-mono text-xs text-sub bg-gray-100 rounded px-1.5 py-0.5 mt-0.5">{b.key}</span>
+              <span className="font-mono text-xs text-sub bg-surface2 rounded px-1.5 py-0.5 mt-0.5">{b.key}</span>
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium">{b.title}</div>
                 <div className="sub mt-0.5">{vuln ? b.vulnerable : b.patched}</div>
                 <div className="flex gap-1 mt-1 flex-wrap"><Chip tone="neutral">{b.layer}</Chip><Chip tone="neutral">{b.asset}</Chip></div>
               </div>
               <button onClick={() => set(b.key, vuln ? "patched" : "vulnerable")}
-                className={`shrink-0 w-24 h-8 rounded text-xs font-semibold border ${vuln ? "border-bad/40 bg-red-50 text-bad" : "border-good/40 bg-green-50 text-good"}`}>
+                className={`shrink-0 w-24 h-8 rounded text-xs font-semibold border ${vuln ? "border-bad/40 bg-surface2 text-bad" : "border-good/40 bg-good/10 text-good"}`}>
                 <span className="flex items-center justify-center gap-1"><Dot tone={vuln ? "bad" : "good"} />{vuln ? "Vulnerable" : "Patched"}</span></button>
             </div>);
         })}

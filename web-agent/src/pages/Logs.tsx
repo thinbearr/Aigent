@@ -14,7 +14,7 @@ const readFile = (f: File): Promise<{ name: string; b64: string }> => new Promis
 
 function Slot({ n, label, hint, value, onPick, required }: { n: number; label: string; hint: string; value: Pick; onPick: (p: Pick) => void; required?: boolean }) {
   return (
-    <label className="block border-2 border-dashed border-ink/15 rounded-3xl p-4 cursor-pointer hover:border-iris transition-colors bg-white/50">
+    <label className="block border-2 border-dashed border-line rounded-3xl p-4 cursor-pointer hover:border-iris transition-colors bg-card/70">
       <div className="flex items-center gap-2"><span className="w-6 h-6 rounded-full bg-ink text-canvas grid place-items-center text-xs font-bold">{n}</span><span className="font-semibold">{label}</span><span className="text-xs text-faint">{required ? "needed" : "optional"}</span></div>
       <div className="mt-2 text-sm text-sub">{value ? <b className="text-ink">{value.name}</b> : hint}</div>
       <input type="file" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; onPick(f ? await readFile(f) : null); }} />
@@ -51,7 +51,7 @@ export default function Logs() {
 
   return (
     <div className="space-y-6">
-      <Title sub="Have logs from a real plant? Upload them with the matching work orders (change tickets) and the agent will go through every alert, say which look like attacks and which look like normal approved work, and show its reasoning. Nothing is changed anywhere, and your files are deleted as soon as the answer is shown.">Check your own logs</Title>
+      <Title kicker="Your data" tech="Adapters turn CSV, JSON, syslog or Zeek logs into one event format; work orders are optional but are what lets the Critic clear approved changes." sub="Have logs from a real plant? Upload them with the matching work orders (change tickets) and the agent will go through every alert, say which look like attacks and which look like normal approved work, and show its reasoning. Nothing is changed anywhere, and your files are deleted as soon as the answer is shown.">Check your own logs</Title>
       <Card>
         <div className="grid md:grid-cols-3 gap-3">
           <Slot n={1} required label="Log file" hint="CSV, JSON or syslog export" value={events} onPick={setEvents} />
@@ -60,7 +60,7 @@ export default function Logs() {
         </div>
         <details className="mt-4 text-sm"><summary className="cursor-pointer text-sub font-semibold">Advanced options</summary>
           <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3 items-center">
-            <label className="flex items-center gap-2 text-sub">Treat alerts within <input type="number" min={1} value={gap} onChange={(e) => setGap(+e.target.value || 300)} className="w-20 border border-ink/15 rounded-lg px-2 py-1 bg-transparent text-ink" /> seconds as one incident</label>
+            <label className="flex items-center gap-2 text-sub">Treat alerts within <input type="number" min={1} value={gap} onChange={(e) => setGap(+e.target.value || 300)} className="w-20 border border-line rounded-lg px-2 py-1 bg-transparent text-ink" /> seconds as one incident</label>
             <label className="flex items-center gap-2 text-sub"><input type="checkbox" checked={readT} onChange={(e) => setReadT(e.target.checked)} />Let an AI read work orders written as free text <span className="text-faint">(sends only the ticket sentence, names removed, to OpenAI; the agent's rules still decide)</span></label>
           </div></details>
         <div className="mt-4 flex gap-2 items-center">

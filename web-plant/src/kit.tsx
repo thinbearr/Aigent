@@ -8,7 +8,7 @@ export function Chip({ tone, children }: { tone: string; children: React.ReactNo
   return <span className={`chip font-mono uppercase tracking-wider text-[10px] ${m[tone] || m.neutral}`}>{children}</span>;
 }
 export function Dot({ tone }: { tone: string }) {
-  const c: Record<string, string> = { good: "#2f6b4f", warn: "#b5703a", bad: "#a23b2e", crit: "#6c4a8f", info: "#1a1a1e", off: "#c3bcae" };
+  const c: Record<string, string> = { good: "rgb(var(--mint))", warn: "rgb(var(--amber))", bad: "rgb(var(--rose))", crit: "rgb(var(--crit))", info: "rgb(var(--ink))", off: "rgb(var(--faint))" };
   return <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: c[tone] || c.off }} />;
 }
 const TC = createContext<(t: string, k?: "ok" | "err" | "info") => void>(() => {});
@@ -19,7 +19,7 @@ export function Toasts({ children }: { children: React.ReactNode }) {
   return <TC.Provider value={push}>{children}
     <div className="fixed bottom-4 right-4 z-50 space-y-2 w-80">
       {it.map(x => <div key={x.id} className="tile shadow-pop px-4 py-3 text-sm flex items-center gap-2 border-l-4"
-        style={{ borderLeftColor: x.k === "err" ? "#a23b2e" : x.k === "ok" ? "#2f6b4f" : "#1a1a1e" }}>
+        style={{ borderLeftColor: x.k === "err" ? "rgb(var(--rose))" : x.k === "ok" ? "rgb(var(--mint))" : "rgb(var(--ink))" }}>
         <Dot tone={x.k === "err" ? "bad" : x.k === "ok" ? "good" : "info"} />{x.t}</div>)}
     </div></TC.Provider>;
 }

@@ -33,7 +33,7 @@ export default function Operations({ role }: { role: string }) {
         {s.tags.map((t: any) => (
           <div key={t.key} className="tile p-4">
             <div className="flex items-center justify-between"><span className="sub">{t.label}</span><Dot tone={stateTone[t.state] || "good"} /></div>
-            <div className="objnum mt-3" style={{ color: t.state === "trip" ? "#a23b2e" : t.state === "alarm" || t.state === "outside_normal" ? "#b5703a" : "#1a1a1e" }}>
+            <div className="objnum mt-3" style={{ color: t.state === "trip" ? "rgb(var(--rose))" : t.state === "alarm" || t.state === "outside_normal" ? "rgb(var(--amber))" : "rgb(var(--ink))" }}>
               {t.value}<span className="text-sm font-sans font-normal text-sub ml-1">{t.unit}</span></div>
             <div className="sub mt-2 font-mono text-[11px]">{t.tag} · nom {t.normal[0]}–{t.normal[1]}</div>
           </div>
@@ -58,7 +58,7 @@ export default function Operations({ role }: { role: string }) {
             <div className="p-4 grid grid-cols-3 gap-3">
               {[["heater_enable", "Heater", s.actuators.heater_enable], ["pump_run", "Pump", s.actuators.pump_run], ["conveyor_run", "Conveyor", s.actuators.conveyor_run]].map(([k, l, on]: any) => (
                 <button key={k} disabled={!can} onClick={() => coil(k, !on)}
-                  className={`py-3 rounded-lg border text-sm font-medium transition disabled:opacity-40 ${on ? "border-good/40 bg-green-50 text-good" : "border-line2 bg-gray-50 text-sub"}`}>
+                  className={`py-3 rounded-lg border text-sm font-medium transition disabled:opacity-40 ${on ? "border-good/40 bg-good/10 text-good" : "border-line2 bg-surface2/60 text-sub"}`}>
                   <div className="flex items-center justify-center gap-1.5"><Dot tone={on ? "good" : "off"} />{l}</div>
                   <div className="text-[11px] mt-1">{on ? "Running" : "Off"}</div></button>))}
             </div>

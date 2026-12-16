@@ -43,7 +43,7 @@ function Replay() {
               <div className="text-sm">False alarms on normal windows: <b>{pct(m[k].fpr)}</b></div>
               <div className="text-sm">Right overall: <b>{pct(m[k].accuracy)}</b></div></Card>))}</div>}
           <Card className="mt-3 !p-0 overflow-hidden"><table className="w-full text-sm"><thead><tr className="text-left text-faint text-xs uppercase"><th className="p-3">What happened</th><th>Truth</th>{job.systems.map((k: string) => <th key={k}>{SYS[k]}</th>)}</tr></thead>
-            <tbody>{job.rows.map((r: any) => (<tr key={r.id} className="border-t border-ink/10"><td className="p-3">{r.name}</td><td><Chip tone={r.attack ? "rose" : "mint"}>{r.attack ? "attack" : "normal"}</Chip></td>
+            <tbody>{job.rows.map((r: any) => (<tr key={r.id} className="border-t border-line"><td className="p-3">{r.name}</td><td><Chip tone={r.attack ? "rose" : "mint"}>{r.attack ? "attack" : "normal"}</Chip></td>
               {job.systems.map((k: string) => <td key={k}>{r.results[k] ? <><Chip tone={r.results[k].incident ? "rose" : "mint"}>{r.results[k].incident ? "alarm" : "quiet"}</Chip> <Mark ok={r.results[k].incident === r.attack} /></> : "–"}</td>)}</tr>))}</tbody></table></Card>
           <div className="text-xs text-faint mt-2">Small samples: treat these as an indication, not proof.</div>
         </div>)}
@@ -59,9 +59,9 @@ function Chart({ a, b, horizon }: { a: any[]; b: any[]; horizon: number }) {
   const path = (rows: any[]) => rows.map((r, i) => `${i ? "L" : "M"}${X(r.t).toFixed(1)} ${Y(r.temperature).toFixed(1)}`).join(" ");
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
-      {[70, 80, 90].map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#1B1310" opacity=".08" /><text x={4} y={Y(v) + 3} fontSize="10" fill="#6E5D57">{v}°</text></g>)}
-      <line x1={L} x2={W - R} y1={Y(85)} y2={Y(85)} stroke="#E07A1C" strokeDasharray="4 3" /><line x1={L} x2={W - R} y1={Y(95)} y2={Y(95)} stroke="#D8381C" strokeDasharray="4 3" />
-      <path d={path(a)} fill="none" stroke="#3A6CA8" strokeWidth="2.4" /><path d={path(b)} fill="none" stroke="#E8551F" strokeWidth="2.4" strokeDasharray="6 3" />
+      {[70, 80, 90].map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="rgb(var(--ink))" opacity=".08" /><text x={4} y={Y(v) + 3} fontSize="10" fill="rgb(var(--sub))">{v}°</text></g>)}
+      <line x1={L} x2={W - R} y1={Y(85)} y2={Y(85)} stroke="rgb(var(--amber))" strokeDasharray="4 3" /><line x1={L} x2={W - R} y1={Y(95)} y2={Y(95)} stroke="rgb(var(--rose))" strokeDasharray="4 3" />
+      <path d={path(a)} fill="none" stroke="rgb(var(--sky))" strokeWidth="2.4" /><path d={path(b)} fill="none" stroke="rgb(var(--brand))" strokeWidth="2.4" strokeDasharray="6 3" />
     </svg>
   );
 }
@@ -90,7 +90,7 @@ function Controllers() {
 export default function Proof() {
   return (
     <div className="space-y-8">
-      <Title sub="A demo is easy to make look good. This page shows the evidence, including where the agent is wrong.">How well does it work?</Title>
+      <Title kicker="Proof" tech="Held-out sets are frozen by hash before scoring; intervals are Wilson 95%; the rule detector, agents without the Critic and a single LLM are the baselines." sub="A demo is easy to make look good. This page shows the evidence, including where the agent is wrong.">How well does it work?</Title>
       <div><div className="font-display font-semibold text-xl mb-3">On recordings from real systems</div><Replay /></div>
       <div><div className="font-display font-semibold text-xl mb-1">With a real controller instead of the built-in one</div>
         <div className="text-sm text-sub mb-3">Does the agent still work when the plant is run by real industrial control software?</div><Controllers /></div>

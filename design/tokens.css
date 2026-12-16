@@ -1,0 +1,37 @@
+/* CyberArena + Kaveri shared design tokens. ONE source for the agent website, the plant console, the results page and the digital twin.
+   Colours are space-separated RGB so Tailwind can apply opacity (rgb(var(--x) / .5)). Dark is the default; light is a switch (data-theme="light").
+   Direction: the dark glass of the Poulo portfolio and the playful characters of Andre Font, checked against the ui-ux-pro-max rules
+   (4.5:1 text contrast, visible focus, reduced motion, 44px touch targets, SVG icons, semantic colour tokens). Notes: design-system/MASTER.md. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 11 15 25;            /* page */
+  --surface: 20 27 45;       /* cards */
+  --surface2: 28 37 60;      /* raised / hover */
+  --line: 46 58 86;          /* hairlines */
+  --line2: 70 84 118;        /* stronger borders */
+  --ink: 241 245 249;        /* main text */
+  --sub: 166 178 199;        /* secondary text (8:1 on page) */
+  --faint: 128 141 166;      /* tertiary text (5:1) */
+  --brand: 255 122 77;       /* the one accent */
+  --brand2: 255 142 104;
+  --on-brand: 18 12 10;      /* text on the accent: 8:1 */
+  --rose: 255 107 107; --amber: 255 176 74; --gold: 240 200 90; --mint: 74 222 158; --sky: 105 170 255; --crit: 190 150 255;
+  --shell: 8 11 19;          /* always-dark panels */
+  --glass: 20 27 45 / .72;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -24px rgba(0,0,0,.7);
+  --figure-skin: #F4D9C4; --figure-line: #F1F5F9; --figure-fill: #1B2336;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: 247 244 238; --surface: 255 255 255; --surface2: 242 238 230; --line: 228 222 210; --line2: 205 196 180;
+  --ink: 22 27 40; --sub: 78 88 108; --faint: 112 120 138;
+  --brand: 210 66 20; --brand2: 183 52 12; --on-brand: 255 255 255;
+  --rose: 196 48 48; --amber: 176 98 8; --gold: 150 112 10; --mint: 22 128 84; --sky: 38 96 190; --crit: 106 70 170;
+  --shell: 22 27 40;
+  --glass: 255 255 255 / .78;
+  --shadow: 0 1px 2px rgba(60,40,20,.06), 0 18px 40px -26px rgba(60,40,20,.35);
+  --figure-skin: #F4D9C4; --figure-line: #161B28; --figure-fill: #FFFFFF;
+}
+* { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

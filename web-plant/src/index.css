@@ -1,45 +1,44 @@
+@import "../../design/tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
 html, body, #root { height: 100%; }
 body {
-  margin: 0; background: #f6f3ec; color: #1a1a1e;
-  font-family: Manrope, Inter, system-ui, sans-serif;
+  margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink));
+  font-family: "Fira Sans", ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 50% at 85% -10%, rgb(var(--brand) / .14), transparent 70%), radial-gradient(45% 40% at 0% 100%, rgb(var(--sky) / .09), transparent 70%); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #ddd6c9; border-radius: 6px; }
-::selection { background: #1a1a1e; color: #fcf8ef; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line2)); border-radius: 6px; border: 2px solid rgb(var(--bg)); }
+::selection { background: rgb(var(--brand)); color: rgb(var(--on-brand)); }
 
 @layer components {
-  /* Editorial surfaces */
-  .tile { @apply bg-tile rounded-xl shadow-tile border border-line; }
+  .glass { background: rgb(var(--glass)); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgb(var(--line) / .9); }
+  .tile { @apply bg-tile/90 rounded-3xl shadow-tile border border-line; }
   .tile-h { @apply px-5 py-3.5 border-b border-line flex items-center gap-2; }
   .tile-t { @apply text-[15px] font-semibold text-ink tracking-tight; }
   .sub { @apply text-xs text-sub; }
-
-  /* Mono uppercase eyebrow label — the Clinia signature */
-  .eyebrow { @apply font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-accent; }
-  /* Serif editorial display */
-  .display { @apply font-serif font-light tracking-tight text-ink; }
-
-  /* Buttons: charcoal primary (boxed-arrow friendly), hairline defaults */
-  .btn { @apply inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-sm font-medium transition-all
-           disabled:opacity-40 disabled:cursor-not-allowed; }
-  .btn-primary { @apply btn bg-brand text-cream hover:bg-brand2; }
-  .btn-emph { @apply btn bg-cream text-ink border border-ink/25 hover:border-ink/60; }
-  .btn-default { @apply btn bg-white text-ink border border-line2 hover:border-ink/40; }
-  .btn-bad { @apply btn bg-bad text-white hover:brightness-95; }
-  .btn-good { @apply btn bg-good text-white hover:brightness-95; }
-
-  .input { @apply w-full h-10 px-3.5 rounded-lg border border-line2 text-sm bg-white
-            focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 transition; }
+  .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent; }
+  .display { @apply font-sans font-semibold tracking-[-0.025em] text-ink; }
+  .tech { @apply font-mono text-[12px] text-faint leading-relaxed border-l-2 border-accent/60 pl-3 mt-3; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 min-h-[40px] px-5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer
+           disabled:opacity-40 disabled:cursor-not-allowed active:translate-y-px; }
+  .btn-primary { @apply btn bg-brand text-onbrand hover:bg-brand2; }
+  .btn-emph { @apply btn bg-transparent text-ink border border-line2 hover:border-brand hover:text-brand; }
+  .btn-default { @apply btn bg-transparent text-ink border border-line2 hover:border-ink/50; }
+  .btn-bad { @apply btn bg-bad text-onbrand hover:brightness-95; }
+  .btn-good { @apply btn bg-good text-onbrand hover:brightness-95; }
+  .input { @apply w-full min-h-[44px] px-4 rounded-2xl border border-line2 text-sm bg-card/70 text-ink placeholder:text-faint
+            focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition; }
   .lbl { @apply block text-[11px] font-mono uppercase tracking-[0.12em] text-sub mb-1.5; }
-  .th { @apply text-left px-4 py-2.5 text-[10.5px] font-mono font-medium text-sub uppercase tracking-[0.12em] bg-cream/60 border-b border-line; }
+  .th { @apply text-left px-4 py-2.5 text-[10.5px] font-mono font-medium text-sub uppercase tracking-[0.12em] bg-surface2/60 border-b border-line; }
   .td { @apply px-4 py-2.5 text-sm text-ink border-b border-line/70; }
   .chip { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium; }
-  /* Big serif stat number (Clinia stat cards) */
-  .objnum { @apply font-serif text-[32px] font-light tabular-nums leading-none tracking-tight; }
+  .objnum { @apply font-sans text-[32px] font-light tabular-nums leading-none tracking-tight; }
+  .figure svg { display: block; width: 100%; height: auto; }
+  .figure svg .eyes { animation: blink 5s infinite; }
 }
+select, option { background: rgb(var(--surface)); color: rgb(var(--ink)); }

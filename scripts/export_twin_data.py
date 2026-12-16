@@ -46,7 +46,7 @@ for o in out[:3]: print(o["key"], o["A"], o["C"], o["D"]["incident"], o["D"]["co
 
 # build the page that the agent console serves at /twin/index.html
 tpl = (root / "scripts/twin/template.html").read_text(encoding="utf8")
-(root / "web-agent/public/twin/index.html").write_text(tpl.replace("/*DATA*/[]", (root / "scripts/twin/data.json").read_text()), encoding="utf8")
+(root / "web-agent/public/twin/index.html").write_text(tpl.replace("/*DATA*/[]", (root / "scripts/twin/data.json").read_text()).replace("/*TOKENS*/", (root / "design/tokens.css").read_text(encoding="utf8")), encoding="utf8")
 print("wrote web-agent/public/twin/index.html, engine", version.engine())
 dist = root / "web-agent/dist/twin"
 if dist.parent.exists():

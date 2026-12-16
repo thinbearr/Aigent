@@ -9,11 +9,11 @@ const STAGES_REPLAY = [["loading", "Load the recording"], ["playing", "Logs play
 
 /* ───────────── process chart (any variable) ───────────── */
 export const METRICS: Record<string, { label: string; unit: string; key: string; target?: string; lo: number; hi: number; normal: [number, number]; lines: [number, string, string][] }> = {
-  temperature: { label: "Temperature", unit: "°C", key: "temperature", target: "temp_sp", lo: 60, hi: 100, normal: [60, 80], lines: [[85, "Warning level", "#E07A1C"], [95, "Safety shutdown", "#D8381C"]] },
-  level: { label: "Tank level", unit: "%", key: "level", lo: 0, hi: 100, normal: [30, 85], lines: [[90, "Too full", "#E07A1C"], [20, "Too empty", "#E07A1C"]] },
-  conveyor_speed: { label: "Conveyor speed", unit: " m/s", key: "conveyor_speed", target: "conveyor_sp", lo: 0, hi: 2.2, normal: [0.8, 1.2], lines: [[1.5, "Warning level", "#E07A1C"]] },
-  pressure: { label: "Pressure", unit: " bar", key: "pressure", lo: 1, hi: 3, normal: [1.6, 2.4], lines: [[2.5, "Warning level", "#E07A1C"], [2.8, "Safety shutdown", "#D8381C"]] },
-  motor_current: { label: "Conveyor motor load", unit: " A", key: "motor_current", lo: 0, hi: 16, normal: [0, 12], lines: [[13.5, "Warning level", "#E07A1C"]] },
+  temperature: { label: "Temperature", unit: "°C", key: "temperature", target: "temp_sp", lo: 60, hi: 100, normal: [60, 80], lines: [[85, "Warning level", "rgb(var(--amber))"], [95, "Safety shutdown", "rgb(var(--rose))"]] },
+  level: { label: "Tank level", unit: "%", key: "level", lo: 0, hi: 100, normal: [30, 85], lines: [[90, "Too full", "rgb(var(--amber))"], [20, "Too empty", "rgb(var(--amber))"]] },
+  conveyor_speed: { label: "Conveyor speed", unit: " m/s", key: "conveyor_speed", target: "conveyor_sp", lo: 0, hi: 2.2, normal: [0.8, 1.2], lines: [[1.5, "Warning level", "rgb(var(--amber))"]] },
+  pressure: { label: "Pressure", unit: " bar", key: "pressure", lo: 1, hi: 3, normal: [1.6, 2.4], lines: [[2.5, "Warning level", "rgb(var(--amber))"], [2.8, "Safety shutdown", "rgb(var(--rose))"]] },
+  motor_current: { label: "Conveyor motor load", unit: " A", key: "motor_current", lo: 0, hi: 16, normal: [0, 12], lines: [[13.5, "Warning level", "rgb(var(--amber))"]] },
 };
 
 export function Chart({ samples, mark, metric }: { samples: any[]; mark?: number | null; metric: string }) {
@@ -27,13 +27,13 @@ export function Chart({ samples, mark, metric }: { samples: any[]; mark?: number
   const step = (hi - lo) / 4;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
-      <rect x={L} y={Y(Math.min(M.normal[1], hi))} width={W - L - R} height={Math.max(0, Y(Math.max(M.normal[0], lo)) - Y(Math.min(M.normal[1], hi)))} fill="#2E8B57" opacity=".07" />
-      {[0, 1, 2, 3, 4].map((i) => lo + step * i).map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#1B1310" opacity=".08" /><text x={6} y={Y(v) + 3} fontSize="11" fill="#6E5D57">{Number.isInteger(v) ? v : v.toFixed(1)}</text></g>)}
+      <rect x={L} y={Y(Math.min(M.normal[1], hi))} width={W - L - R} height={Math.max(0, Y(Math.max(M.normal[0], lo)) - Y(Math.min(M.normal[1], hi)))} fill="rgb(var(--mint))" opacity=".07" />
+      {[0, 1, 2, 3, 4].map((i) => lo + step * i).map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="rgb(var(--ink))" opacity=".08" /><text x={6} y={Y(v) + 3} fontSize="11" fill="rgb(var(--sub))">{Number.isInteger(v) ? v : v.toFixed(1)}</text></g>)}
       {M.lines.filter(([v]) => v >= lo && v <= hi).map(([v, label, col]) => <g key={label + v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke={col} strokeDasharray="5 4" /><text x={W - R - 4} y={Y(v) - 4} fontSize="11" fill={col} textAnchor="end">{label}</text></g>)}
-      {mark != null && <g><line x1={X(mark)} x2={X(mark)} y1={T} y2={H - B} stroke="#E8551F" strokeDasharray="3 3" /><text x={X(mark) + 4} y={T + 11} fontSize="11" fill="#E8551F">scenario starts</text></g>}
-      {M.target && samples.length > 1 && <path d={line(M.target)} fill="none" stroke="#8A756C" strokeWidth="1.8" strokeDasharray="6 4" />}
-      {samples.length > 1 && <path d={line(M.key)} fill="none" stroke="#E8551F" strokeWidth="2.6" />}
-      <text x={L} y={H - 6} fontSize="11" fill="#6E5D57">0 s</text><text x={W - R} y={H - 6} fontSize="11" fill="#6E5D57" textAnchor="end">{Math.round(maxT)} s</text>
+      {mark != null && <g><line x1={X(mark)} x2={X(mark)} y1={T} y2={H - B} stroke="rgb(var(--brand))" strokeDasharray="3 3" /><text x={X(mark) + 4} y={T + 11} fontSize="11" fill="rgb(var(--brand))">scenario starts</text></g>}
+      {M.target && samples.length > 1 && <path d={line(M.target)} fill="none" stroke="rgb(var(--sub))" strokeWidth="1.8" strokeDasharray="6 4" />}
+      {samples.length > 1 && <path d={line(M.key)} fill="none" stroke="rgb(var(--brand))" strokeWidth="2.6" />}
+      <text x={L} y={H - 6} fontSize="11" fill="rgb(var(--sub))">0 s</text><text x={W - R} y={H - 6} fontSize="11" fill="rgb(var(--sub))" textAnchor="end">{Math.round(maxT)} s</text>
     </svg>
   );
 }
@@ -99,7 +99,7 @@ function Picker({ cards, sel, setSel, disabled }: any) {
       <div className="grid gap-2">
         {cards.filter((c: any) => c.kind === kind).map((c: any) => (
           <button key={c.key} disabled={disabled || c.blocked} onClick={() => setSel(c.key)}
-            className={`text-left rounded-3xl border p-4 transition-colors disabled:opacity-50 ${sel === c.key ? "border-iris bg-white shadow-soft" : "border-ink/10 bg-white/60 hover:border-iris/60"}`}>
+            className={`text-left rounded-3xl border p-4 transition-colors disabled:opacity-50 ${sel === c.key ? "border-iris bg-card shadow-soft" : "border-line bg-card/70 hover:border-iris/60"}`}>
             <div className="font-semibold leading-snug">{c.title}</div>
             <div className="text-sm text-sub mt-1">{c.story}</div>
             {c.tricky && <div className="text-xs text-amber mt-1.5">Why it is tricky: {c.tricky}</div>}
@@ -123,7 +123,7 @@ function Progress({ job }: { job: any }) {
     <div className="flex flex-wrap gap-2 items-center">
       {ST.map(([k, label], i) => {
         const done = job.status === "done" || i < at, now = i === at && job.status === "running";
-        return <span key={k} className={`px-3 py-1.5 rounded-full text-sm font-semibold border ${done ? "bg-mint/15 border-mint/30 text-mint" : now ? "bg-iris text-white border-iris animate-pulse" : "border-ink/10 text-faint"}`}>{done ? "✓ " : ""}{label}</span>;
+        return <span key={k} className={`px-3 py-1.5 rounded-full text-sm font-semibold border ${done ? "bg-mint/15 border-mint/30 text-mint" : now ? "bg-iris text-onbrand border-iris animate-pulse" : "border-line text-faint"}`}>{done ? "✓ " : ""}{label}</span>;
       })}
       {job.status === "running" && <span className="text-sm text-sub ml-1">{job.stage_text}…</span>}
     </div>
@@ -144,7 +144,7 @@ function Verdict({ job }: { job: any }) {
   return (
     <Card className={flagged ? "border-rose/40" : "border-mint/40"}>
       <div className="flex flex-wrap items-center gap-3">
-        <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-white ${flagged ? "bg-rose" : "bg-mint"}`}>{flagged ? "⚠ The agent raised an alarm" : "✓ The agent decided this is normal"}</span>
+        <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-onbrand ${flagged ? "bg-rose" : "bg-mint"}`}>{flagged ? "⚠ The agent raised an alarm" : "✓ The agent decided this is normal"}</span>
         {a && <span className="text-sm text-sub">How sure it is that this is an attack: <b>{pct(a.confidence)}</b></span>}
       </div>
       <div className={`mt-4 rounded-3xl p-4 ${tr.correct ? "bg-mint/10" : "bg-rose/10"}`}>
@@ -182,8 +182,8 @@ function Verdict({ job }: { job: any }) {
       {!a && <div className="mt-4 text-sm text-sub">The logs contained nothing that a rule would even look at.</div>}
       {job.kind !== "replay" && job.logs?.length > 0 && (<div className="mt-4">
         <button className="text-sm font-semibold text-iris hover:underline" onClick={() => setShowLogs(!showLogs)}>{showLogs ? "Hide the logs" : `Show the ${job.logs.length} log lines the plant wrote`}</button>
-        {showLogs && <div className="mt-2 overflow-x-auto rounded-2xl border border-ink/10"><table className="w-full text-xs"><thead><tr className="text-left text-faint uppercase"><th className="p-2">Time</th><th>Where</th><th>What happened</th><th>Who</th><th>Result</th><th>Details</th></tr></thead>
-          <tbody>{job.logs.map((l: any) => <tr key={l.id} className="border-t border-ink/10 align-top"><td className="p-2 mono whitespace-nowrap">{l.time}</td><td>{l.where}</td><td className="font-semibold">{l.what}</td><td>{l.who || "–"}{l.from_ip ? <span className="text-faint"> · {l.from_ip}</span> : null}</td><td>{l.result}</td><td className="text-sub">{l.note}</td></tr>)}</tbody></table></div>}
+        {showLogs && <div className="mt-2 overflow-x-auto rounded-2xl border border-line"><table className="w-full text-xs"><thead><tr className="text-left text-faint uppercase"><th className="p-2">Time</th><th>Where</th><th>What happened</th><th>Who</th><th>Result</th><th>Details</th></tr></thead>
+          <tbody>{job.logs.map((l: any) => <tr key={l.id} className="border-t border-line align-top"><td className="p-2 mono whitespace-nowrap">{l.time}</td><td>{l.where}</td><td className="font-semibold">{l.what}</td><td>{l.who || "–"}{l.from_ip ? <span className="text-faint"> · {l.from_ip}</span> : null}</td><td>{l.result}</td><td className="text-sub">{l.note}</td></tr>)}</tbody></table></div>}
       </div>)}
     </Card>
   );
@@ -198,7 +198,7 @@ function Recordings({ recs, sel, setSel, disabled }: any) {
       <div className="grid md:grid-cols-2 gap-3">
         {recs.map((r: any) => (
           <button key={r.id} disabled={disabled} onClick={() => setSel({ bundle: r.id, window: "" })}
-            className={`text-left rounded-3xl border p-4 transition-colors ${sel.bundle === r.id ? "border-iris bg-white shadow-soft" : "border-ink/10 bg-white/60 hover:border-iris/60"}`}>
+            className={`text-left rounded-3xl border p-4 transition-colors ${sel.bundle === r.id ? "border-iris bg-card shadow-soft" : "border-line bg-card/70 hover:border-iris/60"}`}>
             <div className="font-semibold leading-snug">{r.name}</div>
             <div className="text-sm text-sub mt-1">{r.blurb}</div>
             <div className="text-xs text-faint mt-1">{r.windows.length} recorded windows</div>
@@ -207,10 +207,10 @@ function Recordings({ recs, sel, setSel, disabled }: any) {
       </div>
       {rec && (<div>
         <div className="label mb-2">Pick a window of the recording</div>
-        <div className="max-h-[260px] overflow-y-auto rounded-3xl border border-ink/10 bg-white/60 p-2 grid sm:grid-cols-2 gap-1.5">
+        <div className="max-h-[260px] overflow-y-auto rounded-3xl border border-line bg-card/70 p-2 grid sm:grid-cols-2 gap-1.5">
           {rec.windows.map((w: any) => (
             <button key={w.id} disabled={disabled} onClick={() => setSel({ bundle: rec.id, window: w.id })}
-              className={`text-left rounded-2xl px-3 py-2 text-sm border ${sel.window === w.id ? "border-iris bg-white font-semibold" : "border-transparent hover:bg-white"}`}>
+              className={`text-left rounded-2xl px-3 py-2 text-sm border ${sel.window === w.id ? "border-iris bg-card font-semibold" : "border-transparent hover:bg-card"}`}>
               {w.name.replace(/_/g, " ")} <span className="text-xs text-faint">· {w.minutes} min</span></button>))}
         </div>
         <div className="text-xs text-faint mt-1">The window names describe what was recorded; whether the agent gets it right is revealed afterwards.</div>
@@ -230,9 +230,9 @@ function Feed({ job }: { job: any }) {
           <div className="text-sm text-sub">{src ? <>From <b>{src.name}</b>. Showing {job.logs.length}{job.total_events > job.logs.length ? ` of ${job.total_events}` : ""} log lines; the agent reads all {job.total_events ?? "of them"}.</> : "Loading…"}</div></div>
         <Chip tone="amber">recorded lab data</Chip>
       </div>
-      <div ref={box} className="mt-3 max-h-[300px] overflow-y-auto rounded-2xl border border-ink/10 bg-white/70">
-        <table className="w-full text-xs"><thead className="sticky top-0 bg-white"><tr className="text-left text-faint uppercase"><th className="p-2">Time</th><th>Where</th><th>What happened</th><th>Who</th><th>Details</th></tr></thead>
-          <tbody>{(job.logs || []).map((l: any) => <tr key={l.id} className="border-t border-ink/10 align-top"><td className="p-2 mono whitespace-nowrap">{l.time}</td><td>{l.where}</td><td className="font-semibold">{l.what}</td><td>{l.who || "–"}{l.from_ip ? <span className="text-faint"> · {l.from_ip}</span> : null}</td><td className="text-sub">{l.note}</td></tr>)}</tbody></table>
+      <div ref={box} className="mt-3 max-h-[300px] overflow-y-auto rounded-2xl border border-line bg-card/70">
+        <table className="w-full text-xs"><thead className="sticky top-0 bg-card"><tr className="text-left text-faint uppercase"><th className="p-2">Time</th><th>Where</th><th>What happened</th><th>Who</th><th>Details</th></tr></thead>
+          <tbody>{(job.logs || []).map((l: any) => <tr key={l.id} className="border-t border-line align-top"><td className="p-2 mono whitespace-nowrap">{l.time}</td><td>{l.where}</td><td className="font-semibold">{l.what}</td><td>{l.who || "–"}{l.from_ip ? <span className="text-faint"> · {l.from_ip}</span> : null}</td><td className="text-sub">{l.note}</td></tr>)}</tbody></table>
         {!job.logs?.length && (job.total_events === 0
           ? <div className="p-4 text-sm text-sub">This window of the recording contains no log lines the agent can use. In this dataset normal traffic leaves nothing unusual to look at, and some attacks (such as quiet port scans) leave no trace in the logs it was given. An agent that reads logs cannot catch what the logs do not show. The Proof page lists these cases.</div>
           : <div className="p-4 text-sm text-faint">Waiting for the first log line…</div>)}
@@ -304,7 +304,7 @@ export default function Demo() {
 
   return (
     <div className="space-y-6">
-      <Title sub={<>Pick something that could happen on a factory floor. We make it happen on a simulated plant, let the agent read the plant's logs, and see whether it can tell <b>normal approved work</b> from <b>a real attack</b>. The agent can only read: it never changes anything.</>}>
+      <Title kicker="Try it" tech="Each card runs a scripted scenario on the simulated Kaveri plant (built-in or real OpenPLC controller); the agent reads only the plant's logs and tickets through a read-only gateway." sub={<>Pick something that could happen on a factory floor. We make it happen on a simulated plant, let the agent read the plant's logs, and see whether it can tell <b>normal approved work</b> from <b>a real attack</b>. The agent can only read: it never changes anything.</>}>
         See it work, live
       </Title>
       <Seg value={tab} disabled={running} onChange={(v) => { setTab(v); setJob(null); setJobId(null); setErr(""); }}

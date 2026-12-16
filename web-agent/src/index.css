@@ -1,63 +1,47 @@
+@import "../../design/tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-html, body, #root { height: 100%; }
+html, body, #root { min-height: 100%; }
 body {
-  margin: 0;
-  background: #F6E7E2;
-  color: #1B1310;
-  font-family: Inter, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink));
+  font-family: "Fira Sans", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+body::before { /* soft glow behind everything, like the reference portfolios */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 50% at 80% -10%, rgb(var(--brand) / .16), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgb(var(--sky) / .10), transparent 70%);
 }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #E3C7BD; border-radius: 10px; border: 2px solid #F6E7E2; }
-::-webkit-scrollbar-thumb:hover { background: #E8551F; }
-::selection { background: #E8551F; color: #fff; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line2)); border-radius: 10px; border: 2px solid rgb(var(--bg)); }
+::selection { background: rgb(var(--brand)); color: rgb(var(--on-brand)); }
 
 @layer components {
-  .card { @apply bg-card rounded-4xl border border-line shadow-soft; }
-  .mono { font-family: "JetBrains Mono", monospace; }
-  .display { @apply font-display font-semibold tracking-[-0.02em] leading-[0.92]; }
-
-  /* small-caps editorial micro-label */
-  .label { @apply font-sans text-[11px] font-bold text-faint uppercase tracking-[0.14em]; }
-
+  .card { @apply bg-card/90 rounded-4xl border border-line shadow-soft; }
+  .glass { background: rgb(var(--glass)); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgb(var(--line) / .9); }
+  .mono { font-family: "Fira Code", ui-monospace, monospace; }
+  .display { @apply font-display font-semibold tracking-[-0.025em] leading-[1.02]; }
+  .label { @apply text-[11px] font-semibold text-faint uppercase tracking-[0.14em]; }
   .chip { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold; }
-
-  /* pills — the two26 signature */
-  .pill { @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold border border-ink/15; }
+  .pill { @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold border border-line2 min-h-[36px]; }
   .pill-dark { @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-ink text-canvas; }
-  .pill-accent { @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-iris text-white; }
-
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all
+  .pill-accent { @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-iris text-onbrand; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 cursor-pointer min-h-[44px]
            disabled:opacity-40 disabled:cursor-not-allowed active:translate-y-px; }
-  .btn-accent { @apply btn bg-iris text-white hover:bg-iris2; }
-  .btn-dark   { @apply btn bg-ink text-canvas hover:bg-[#2c2018]; }
-  .btn-soft   { @apply btn bg-transparent border border-ink/20 text-ink hover:border-iris hover:text-iris; }
-  /* back-compat alias used in older markup */
+  .btn-accent { @apply btn bg-iris text-onbrand hover:bg-iris2; }
+  .btn-dark   { @apply btn bg-ink text-canvas hover:opacity-90; }
+  .btn-soft   { @apply btn bg-transparent border border-line2 text-ink hover:border-iris hover:text-iris; }
   .btn-iris   { @apply btn-accent; }
+  .tech { @apply mono text-[12px] text-faint leading-relaxed border-l-2 border-iris/60 pl-3 mt-3 max-w-[720px]; }
+  .figure svg { display: block; width: 100%; height: auto; }
+  .figure svg .eyes { animation: blink 5s infinite; }
 }
-
-/* gradient-of-emphasis text: solid vermilion → faded salmon (two26 look) */
-.grad-text { color: #E8551F; }
-.fade-ink { color: #E8551F; opacity: 0.42; }
-
-/* scrolling marquee band */
+.grad-text { color: rgb(var(--brand)); }
+.fade-ink { color: rgb(var(--brand) / .45); }
 .marquee-mask { overflow: hidden; }
-.marquee-track { display: inline-flex; white-space: nowrap; will-change: transform; animation: marquee 22s linear infinite; }
-
-/* hand-drawn squiggle accents sit behind content */
-.squiggle { position: absolute; pointer-events: none; z-index: 0; opacity: .9; }
-
-/* page intro wipe */
-.intro {
-  position: fixed; inset: 0; z-index: 10000; background: #E8551F; color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  animation: introOut .7s cubic-bezier(.7,0,.3,1) .5s forwards;
+.marquee-track { display: inline-flex; white-space: nowrap; will-change: transform; animation: marquee 28s linear infinite; }
+select, input[type=text], input[type=password], input[type=number], textarea {
+  background: rgb(var(--surface) / .8); color: rgb(var(--ink)); border-color: rgb(var(--line2));
 }
-@keyframes introOut { to { transform: translateY(-100%); } }
+option, optgroup { background: rgb(var(--surface)); color: rgb(var(--ink)); }

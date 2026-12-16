@@ -1,20 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CyberArena Results</title>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberArena · All results</title>
 <style>
-:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#5c6370;--line:#e4e1da;--acc:#1f7a5c}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16181b;--fg:#e8e6e1;--mut:#a3a8b0;--line:#2c3036;--acc:#4fc79c}}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:28px;margin:8px 0 4px} h3{font-size:16px;margin:22px 0 6px} h2{font-size:19px;margin:36px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
-p{color:var(--mut);margin:6px 0} .tw{overflow-x:auto;margin:10px 0}
+/* CyberArena + Kaveri shared design tokens. ONE source for the agent website, the plant console, the results page and the digital twin.
+   Colours are space-separated RGB so Tailwind can apply opacity (rgb(var(--x) / .5)). Dark is the default; light is a switch (data-theme="light").
+   Direction: the dark glass of the Poulo portfolio and the playful characters of Andre Font, checked against the ui-ux-pro-max rules
+   (4.5:1 text contrast, visible focus, reduced motion, 44px touch targets, SVG icons, semantic colour tokens). Notes: design-system/MASTER.md. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 11 15 25;            /* page */
+  --surface: 20 27 45;       /* cards */
+  --surface2: 28 37 60;      /* raised / hover */
+  --line: 46 58 86;          /* hairlines */
+  --line2: 70 84 118;        /* stronger borders */
+  --ink: 241 245 249;        /* main text */
+  --sub: 166 178 199;        /* secondary text (8:1 on page) */
+  --faint: 128 141 166;      /* tertiary text (5:1) */
+  --brand: 255 122 77;       /* the one accent */
+  --brand2: 255 142 104;
+  --on-brand: 18 12 10;      /* text on the accent: 8:1 */
+  --rose: 255 107 107; --amber: 255 176 74; --gold: 240 200 90; --mint: 74 222 158; --sky: 105 170 255; --crit: 190 150 255;
+  --shell: 8 11 19;          /* always-dark panels */
+  --glass: 20 27 45 / .72;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -24px rgba(0,0,0,.7);
+  --figure-skin: #F4D9C4; --figure-line: #F1F5F9; --figure-fill: #1B2336;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: 247 244 238; --surface: 255 255 255; --surface2: 242 238 230; --line: 228 222 210; --line2: 205 196 180;
+  --ink: 22 27 40; --sub: 78 88 108; --faint: 112 120 138;
+  --brand: 210 66 20; --brand2: 183 52 12; --on-brand: 255 255 255;
+  --rose: 196 48 48; --amber: 176 98 8; --gold: 150 112 10; --mint: 22 128 84; --sky: 38 96 190; --crit: 106 70 170;
+  --shell: 22 27 40;
+  --glass: 255 255 255 / .78;
+  --shadow: 0 1px 2px rgba(60,40,20,.06), 0 18px 40px -26px rgba(60,40,20,.35);
+  --figure-skin: #F4D9C4; --figure-line: #161B28; --figure-fill: #FFFFFF;
+}
+* { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+*{box-sizing:border-box}
+body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.6 "Fira Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% -10%,rgb(var(--brand)/.14),transparent 70%)}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 72px}
+h1{font-size:34px;letter-spacing:-.025em;margin:6px 0 4px;line-height:1.1} h2{font-size:22px;margin:44px 0 10px;border-bottom:1px solid rgb(var(--line));padding-bottom:8px;letter-spacing:-.01em}
+h3{font-size:16px;margin:24px 0 6px}
+p{color:rgb(var(--sub));margin:6px 0} strong,b{color:rgb(var(--ink))}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid rgb(var(--line));border-radius:18px;background:rgb(var(--surface)/.9)}
 table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap} th{color:var(--mut);font-weight:600}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid rgb(var(--line));white-space:nowrap} tr:last-child td{border-bottom:0}
+th{color:rgb(var(--faint));font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:rgb(var(--surface2)/.6)}
+tbody tr:hover td{background:rgb(var(--surface2)/.5)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:12px}
-figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff} figure img{width:100%;height:auto}
-figcaption{font-size:12.5px;color:#5c6370;margin-top:6px}
-.note{border-left:3px solid var(--acc);padding:8px 12px;margin:14px 0;color:var(--fg)}
-</style></head><body><main>
-<div class="note">Simulated range plus one public dataset. No live-plant validation. Held-out = clean test; post hoc = engine changed after seeing that set.</div>
+figure{margin:0;border:1px solid rgb(var(--line));border-radius:18px;padding:12px;background:#fff} figure img{width:100%;height:auto}
+figcaption{font-size:12.5px;color:#4a5260;margin-top:6px}
+.note{border-left:3px solid rgb(var(--brand));padding:10px 14px;margin:14px 0;color:rgb(var(--ink));background:rgb(var(--surface)/.7);border-radius:0 14px 14px 0}
+.tech{font:12px/1.5 "Fira Code",ui-monospace,monospace;color:rgb(var(--faint));border-left:2px solid rgb(var(--brand)/.6);padding-left:10px;margin:8px 0}
+.embed .note.top,.embed h1:first-of-type{display:none} .embed main{padding-top:8px}
+:focus-visible{outline:2px solid rgb(var(--brand));outline-offset:2px}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}
+addEventListener("storage",e=>{if(e.key==="ca-theme")document.documentElement.dataset.theme=e.newValue||"dark"});
+if(location.search.includes("embed=1"))document.documentElement.classList.add("embed");</script></head><body><main>
+<div class="note top">Simulated range plus one public dataset. No live-plant validation. <b>Held-out</b> = clean test; <b>post hoc</b> = engine changed after seeing that set.</div>
+<p class="tech"><b style="color:rgb(var(--brand))">Technically:</b> generated by <code>cyberarena summary</code> from the run folders and rebuilt on every <code>demo up</code>. Each cell is accuracy / recall / false-alarm rate unless stated.</p>
 <h1>CyberArena: all results</h1>
 <p>Generated by `cyberarena summary` from the run folders. Simulated range only; no live-plant data.</p>
 <h2>1. Every scenario set and engine version</h2>

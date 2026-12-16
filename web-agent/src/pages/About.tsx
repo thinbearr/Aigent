@@ -19,9 +19,9 @@ const WORDS = [
 export default function About() {
   return (
     <div className="space-y-8">
-      <Title sub="Factories, water plants and power stations are run by industrial control systems. When their security alarms go off, most of the time it is only routine work that looks suspicious. CyberArena is an assistant that tells the two apart, so people can focus on the real attacks.">How it works</Title>
+      <Title kicker="How it works" tech="Blue gathers weighted evidence, the Critic checks ticket, authorisation and scope, Forensics builds a timeline; the verdict is a weighted sum against a 0.6 threshold, not a language-model opinion." sub="Factories, water plants and power stations are run by industrial control systems. When their security alarms go off, most of the time it is only routine work that looks suspicious. CyberArena is an assistant that tells the two apart, so people can focus on the real attacks.">How it works</Title>
       <div className="grid md:grid-cols-2 gap-4">{STEPS.map(([n, t, d]) => (
-        <Card key={n}><div className="flex gap-4"><span className="w-10 h-10 shrink-0 rounded-full bg-iris text-white grid place-items-center font-display font-semibold text-lg">{n}</span><div><div className="font-semibold text-lg">{t}</div><p className="text-sm text-sub mt-1 leading-relaxed">{d}</p></div></div></Card>))}</div>
+        <Card key={n}><div className="flex gap-4"><span className="w-10 h-10 shrink-0 rounded-full bg-iris text-onbrand grid place-items-center font-display font-semibold text-lg">{n}</span><div><div className="font-semibold text-lg">{t}</div><p className="text-sm text-sub mt-1 leading-relaxed">{d}</p></div></div></Card>))}</div>
       <div>
         <div className="font-display font-semibold text-xl mb-3">Words you will see</div>
         <Card><dl className="grid md:grid-cols-[200px_1fr] gap-x-6 gap-y-3 text-sm">{WORDS.map(([k, v]) => <><dt key={k} className="font-semibold">{k}</dt><dd className="text-sub">{v}</dd></>)}</dl></Card>

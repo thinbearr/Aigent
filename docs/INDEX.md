@@ -66,7 +66,7 @@ Each `results*/` folder records the command that produced it (`run_info.json`); 
 ## Documentation (`docs/`)
 
 BENCHMARK (design, numbers) · LIMITATIONS (read before citing any number) · CHANGELOG-ENGINE (v0-v3) · HANDOFF (continuing the work, gotchas) · CONFIG / ADAPTERS (your own plant) ·
-DEMO (script for a live demo) · LIVE (always-on monitor, n8n alerts) · STANDARDS (frameworks, baselines, dual-mode results) · OPENPLC (real controller, comparison) · HYBRID (LangGraph + LLM, guardrails, measured results) · CYBICS (third-party testbed) · AUDIT / TICKETS (signed logs and tickets) · SITES (two-service deployment) · PAPER_OUTLINE.
+DEMO (script for a live demo) · LIVE (always-on monitor, n8n alerts) · STANDARDS (frameworks, baselines, dual-mode results) · UI (the shared design) · OPENPLC (real controller, comparison) · HYBRID (LangGraph + LLM, guardrails, measured results) · CYBICS (third-party testbed) · AUDIT / TICKETS (signed logs and tickets) · SITES (two-service deployment) · PAPER_OUTLINE.
 `paper/` holds the draft and `scenario_freeze.txt` (hashes and a dated log of what was seen before each run).
 
 ## Other
