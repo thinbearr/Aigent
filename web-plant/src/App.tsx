@@ -3,6 +3,7 @@ import { authApi, getToken, setToken, dev, useLive } from "./api";
 import { Dot, useToast } from "./kit";
 import Operations from "./Operations";
 import RangeControl from "./RangeControl";
+import Home from "./Home";
 import { PEOPLE, personSvg, type Look } from "../../design/avatars";
 
 const PASS: Record<string, string> = { "p.nair": "Oper#2025p", "s.iyer": "Eng#2025s", "r.mehta": "Super#2025r", "m.rao": "Admin#2025m", "a.kulkarni": "Plan#2025a", "k.desai": "Main#2025k" };
@@ -35,7 +36,7 @@ export default function App() {
   if (!user) {
     if (route === "login") return <Login onIn={signedIn} />;
     if (route === "about") return <PublicPage active="about"><About /></PublicPage>;
-    return <PublicPage active="home"><Landing /></PublicPage>;
+    return <PublicPage active="home"><Home go={go} /></PublicPage>;
   }
   const tab = route === "range" ? "range" : route === "about" ? "about" : "ops";
   return (
@@ -50,23 +51,32 @@ export default function App() {
   );
 }
 
+const ICON: Record<string, string> = {
+  home: "M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
+  about: "M12 8v.01M11 12h1v5h1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  ops: "M3 12h4l3-8 4 16 3-8h4", range: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",
+};
 function PublicPage({ children, active }: { children: React.ReactNode; active: "home" | "about" }) {
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 pt-3 px-3">
-        <div className="max-w-[1180px] mx-auto flex items-center gap-3">
-          <a href="#/home" className="glass rounded-full h-11 pl-1.5 pr-4 flex items-center gap-2" aria-label="Kaveri home">
-            <span className="w-8 h-8 rounded-full bg-brand text-onbrand grid place-items-center font-semibold">K</span><span className="font-semibold tracking-tight">Kaveri Process Industries</span></a>
-          <nav aria-label="Main" className="glass rounded-full p-1 flex gap-0.5 mx-auto">
-            {([["home", "Home"], ["about", "About the plant"]] as const).map(([k, l]) => (
-              <a key={k} href={`#/${k}`} aria-current={active === k ? "page" : undefined} className={`px-4 h-9 inline-flex items-center rounded-full text-sm font-semibold transition-colors ${active === k ? "bg-brand text-onbrand" : "text-sub hover:text-ink hover:bg-surface2"}`}>{l}</a>))}
-          </nav>
-          <button onClick={() => go("login")} className="btn-primary h-11 hidden sm:inline-flex">Sign in</button><ThemeToggle />
+      <header className="sticky top-0 z-40 pt-3 px-3 pointer-events-none">
+        <div className="max-w-[1320px] mx-auto grid grid-cols-[1fr_auto_1fr] items-center">
+          <a href="#/home" className="pointer-events-auto justify-self-start font-semibold tracking-tight hidden md:inline-flex items-center gap-2 text-sm text-sub hover:text-ink" aria-label="Kaveri home"><span className="w-7 h-7 rounded-full bg-ink text-bg grid place-items-center font-bold">K</span>Kaveri</a>
+          <div className="pointer-events-auto flex items-center gap-2 col-start-2">
+            <nav aria-label="Main" className="glass rounded-full p-1 flex gap-1">
+              {([["home", "Home"], ["about", "About the plant"]] as const).map(([k, l]) => (
+                <a key={k} href={`#/${k}`} title={l} aria-label={l} aria-current={active === k ? "page" : undefined}
+                  className={`w-10 h-10 rounded-full grid place-items-center transition-colors ${active === k ? "bg-surface2 text-ink" : "text-sub hover:text-ink"}`}><Svg d={ICON[k]} /></a>))}
+            </nav>
+            <button onClick={() => go("login")} className="h-12 px-5 rounded-full bg-ink text-bg font-semibold text-sm inline-flex items-center gap-2 hover:opacity-90 cursor-pointer">
+              <span className="w-7 h-7 rounded-full bg-bg/20 grid place-items-center"><Svg d="M5 12h14M13 6l6 6-6 6" size={14} /></span>Sign in</button>
+          </div>
+          <div className="pointer-events-auto justify-self-end"><ThemeToggle /></div>
         </div>
       </header>
       <div className="flex-1">{children}</div>
-      <footer className="border-t border-line py-5 px-6"><div className="max-w-[1180px] mx-auto text-sm text-sub flex flex-wrap justify-between gap-2">
-        <span>Sandboxed simulation · deliberate weaknesses · not a live plant.</span><a className="hover:text-brand" href="http://localhost:5192/" target="_blank" rel="noreferrer">Open CyberArena, the agent that watches this plant</a></div></footer>
+      {active === "about" && <footer className="border-t border-line py-5 px-6"><div className="max-w-[1180px] mx-auto text-sm text-sub flex flex-wrap justify-between gap-2">
+        <span>Sandboxed simulation · deliberate weaknesses · not a live plant.</span><a className="hover:text-ink" href="http://localhost:5192/" target="_blank" rel="noreferrer">Open CyberArena, the agent that watches this plant</a></div></footer>}
     </div>
   );
 }

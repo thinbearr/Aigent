@@ -11,9 +11,9 @@ export default {
         shell: c("shell"), shell2: c("shell"),
       },
       fontFamily: {
-        display: ["'Fira Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
-        sans: ["'Fira Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["'Fira Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-rounded", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["'Fira Code'", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       borderRadius: { "4xl": "1.75rem" },

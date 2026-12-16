@@ -1,6 +1,6 @@
 # Look and feel (one design for everything)
 
-CyberArena (port 5192), the Kaveri plant (5191), the results page and the digital twin share one design.
+CyberArena (port 5192), the Kaveri plant (5191), the results page and the digital twin share one set of design tokens, with a look per product (`data-product` on the page): **arena** follows the Andre Font lab (black stage, cream type, yellow scalloped card, round display face, hamburger + full-screen menu, falling-log game with the agent mascot); **kaveri** follows the Poulo portfolio (graphite, white pills, floating icon pill, rain backdrop, rotating headline, big monochrome line-art portrait, right-hand text list, notice card, edge tab, chat bubble). The layouts and behaviours are recreated with our own drawings and words, with the reference owners' agreement (as told by the project owner); no image files were copied.
 Direction: dark glass with a single warm accent and friendly line-art characters, chosen from the two reference sites and checked against the `ui-ux-pro-max` rules (contrast 4.5:1, visible focus, reduced motion, 44px targets, SVG icons not emoji, semantic colour tokens, responsive at 375/768/1024/1440).
 
 | What | Where |

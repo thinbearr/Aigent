@@ -24,7 +24,7 @@ const fromHash = (): Key => (PAGES.find(([k]) => `#/${k}` === window.location.ha
 function ThemeToggle() {
   const [t, setT] = useState(() => document.documentElement.dataset.theme || "dark");
   const flip = () => { const n = t === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("ca-theme", n); } catch {} setT(n); };
-  return <button onClick={flip} aria-label={`Switch to ${t === "dark" ? "light" : "dark"} mode`} className="w-11 h-11 rounded-full grid place-items-center glass hover:border-iris text-ink cursor-pointer"><Icon name={t === "dark" ? "sun" : "moon"} /></button>;
+  return <button onClick={flip} aria-label={`Switch to ${t === "dark" ? "light" : "dark"} mode`} className="w-11 h-11 grid place-items-center text-ink hover:text-iris cursor-pointer"><Icon name={t === "dark" ? "sun" : "moon"} /></button>;
 }
 
 function AiMode() {
@@ -34,37 +34,53 @@ function AiMode() {
   const off = data.mode === "off";
   const flip = async () => { setBusy(true); try { await api("/agent/hybrid/mode", { method: "POST", body: { mode: off ? "hybrid" : "off" } }); } finally { setBusy(false); } };
   return (
-    <button onClick={flip} disabled={busy || (off && !data.key_configured)} title={data.note} aria-pressed={!off}
-      className={`hidden md:inline-flex items-center gap-2 px-4 h-11 rounded-full text-xs font-semibold glass cursor-pointer ${off ? "text-sub" : "text-iris border-iris/50"}`}>
-      <Icon name="bot" size={16} /> AI helper: {off ? "off" : data.will_call_ai ? "on" : "on, no key"}
+    <button onClick={flip} disabled={busy || (off && !data.key_configured)} title={data.note} aria-pressed={!off} aria-label={`AI helper is ${off ? "off" : "on"}. Press to switch.`}
+      className={`h-11 px-3 inline-flex items-center gap-2 text-xs font-semibold cursor-pointer ${off ? "text-sub" : "text-iris"}`}>
+      <Icon name="bot" size={18} /><span className="hidden sm:inline">AI helper: {off ? "off" : data.will_call_ai ? "on" : "no key"}</span>
     </button>
+  );
+}
+
+function Menu({ open, onClose, page }: { open: boolean; onClose: () => void; page: Key }) {
+  useEffect(() => { if (!open) return; const f = (e: KeyboardEvent) => e.key === "Escape" && onClose(); window.addEventListener("keydown", f); document.body.style.overflow = "hidden"; return () => { window.removeEventListener("keydown", f); document.body.style.overflow = ""; }; }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 bg-bg animate-pop overflow-y-auto" role="dialog" aria-modal="true" aria-label="All pages">
+      <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-4 flex items-center"><button onClick={onClose} aria-label="Close menu" className="w-11 h-11 grid place-items-center text-ink hover:text-iris cursor-pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg></button></div>
+      <nav aria-label="Pages" className="max-w-[1240px] mx-auto px-5 md:px-8 pb-16">
+        {PAGES.map(([k, label, icon], i) => (
+          <a key={k} href={`#/${k}`} onClick={onClose} aria-current={page === k ? "page" : undefined}
+            className={`group flex items-baseline gap-5 py-3 border-b border-line font-display font-bold text-[11vw] md:text-[5.2rem] leading-[1.05] tracking-[-0.02em] transition-colors ${page === k ? "text-iris" : "text-ink hover:text-iris"}`}>
+            <span className="font-mono text-sm font-medium text-faint w-8">{String(i + 1).padStart(2, "0")}</span>{label}
+            <Icon name={icon} size={28} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity self-center" />
+          </a>))}
+        <a href="http://localhost:5191/" target="_blank" rel="noreferrer" className="flex items-baseline gap-5 py-3 font-display font-bold text-[11vw] md:text-[5.2rem] leading-[1.05] text-ink hover:text-iris transition-colors"><span className="font-mono text-sm font-medium text-faint w-8">↗</span>Kaveri plant</a>
+      </nav>
+    </div>
   );
 }
 
 export default function App() {
   const [page, setPage] = useState<Key>(fromHash());
+  const [menu, setMenu] = useState(false);
   useEffect(() => { const f = () => { setPage(fromHash()); window.scrollTo({ top: 0 }); }; window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
   const Page = PAGES.find(([k]) => k === page)![3];
+  const label = PAGES.find(([k]) => k === page)![1];
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 pt-3 px-3">
-        <div className="max-w-[1240px] mx-auto flex flex-wrap items-center gap-2 md:gap-3 justify-between md:justify-start">
-          <a href="#/home" className="glass rounded-full h-11 pl-1.5 pr-4 flex items-center gap-2 shrink-0" aria-label="CyberArena home">
-            <span className="w-8 h-8 rounded-full bg-iris text-onbrand grid place-items-center"><Icon name="shield" size={18} /></span>
-            <span className="font-display font-semibold tracking-tight">Cyber<span className="text-iris">Arena</span></span></a>
-          <nav aria-label="Main" className="glass rounded-full p-1 flex gap-0.5 overflow-x-auto order-last w-full md:order-none md:w-auto md:mx-auto max-w-full">
-            {PAGES.map(([k, label, icon]) => (
-              <a key={k} href={`#/${k}`} title={label} aria-current={page === k ? "page" : undefined}
-                className={`px-3.5 h-9 inline-flex items-center gap-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${page === k ? "bg-iris text-onbrand" : "text-sub hover:text-ink hover:bg-surface2"}`}>
-                <Icon name={icon} size={16} /><span className={page === k ? "" : "hidden lg:inline"}>{label}</span></a>))}
-          </nav>
-          <AiMode /><ThemeToggle />
+      <header className="sticky top-0 z-40 bg-bg/80 backdrop-blur">
+        <div className="max-w-[1240px] mx-auto px-3 md:px-6 h-14 grid grid-cols-[1fr_auto_1fr] items-center">
+          <button onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog" className="w-11 h-11 grid place-items-center text-ink hover:text-iris cursor-pointer justify-self-start">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 9h16M4 15h16" /></svg></button>
+          <a href="#/home" className="font-display font-bold text-xl tracking-tight text-ink" aria-label="CyberArena home">Cyber<span className="text-iris">Arena</span>{page !== "home" && <span className="hidden md:inline font-medium text-sub text-base"> · {label}</span>}</a>
+          <div className="flex items-center justify-self-end"><AiMode /><ThemeToggle /></div>
         </div>
       </header>
-      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 md:px-6 py-10"><Page /></main>
+      <Menu open={menu} onClose={() => setMenu(false)} page={page} />
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 md:px-6 py-8"><Page /></main>
       <footer className="border-t border-line text-sm text-sub">
-        <div className="max-w-[1240px] mx-auto px-5 py-6 flex flex-wrap gap-x-8 gap-y-2 justify-between">
-          <span>Read-only assistant · simulated plant and recorded lab data · not yet tested on a live factory.</span>
+        <div className="max-w-[1240px] mx-auto px-5 py-5 flex flex-wrap gap-x-8 gap-y-2 justify-between">
+          <span>© CyberArena · read-only assistant · simulated plant and recorded lab data · not yet tested on a live factory.</span>
           <span className="flex gap-5"><a className="hover:text-iris" href="http://localhost:5191/" target="_blank" rel="noreferrer">Kaveri plant</a><a className="hover:text-iris" href="#/about">How it works</a></span>
         </div>
       </footer>

@@ -292,7 +292,7 @@ def _dashboard(root: Path, md: str):
 body{{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.6 "Fira Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
 body::before{{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% -10%,rgb(var(--brand)/.14),transparent 70%)}}
 main{{max-width:1120px;margin:0 auto;padding:28px 20px 72px}}
-h1{{font-size:34px;letter-spacing:-.025em;margin:6px 0 4px;line-height:1.1}} h2{{font-size:22px;margin:44px 0 10px;border-bottom:1px solid rgb(var(--line));padding-bottom:8px;letter-spacing:-.01em}}
+h1,h2,h3{{font-family:var(--font-display),system-ui,sans-serif}} h1{{font-size:34px;letter-spacing:-.025em;margin:6px 0 4px;line-height:1.1}} h2{{font-size:22px;margin:44px 0 10px;border-bottom:1px solid rgb(var(--line));padding-bottom:8px;letter-spacing:-.01em}}
 h3{{font-size:16px;margin:24px 0 6px}}
 p{{color:rgb(var(--sub));margin:6px 0}} strong,b{{color:rgb(var(--ink))}}
 .tw{{overflow-x:auto;margin:12px 0;border:1px solid rgb(var(--line));border-radius:18px;background:rgb(var(--surface)/.9)}}
@@ -307,7 +307,7 @@ figcaption{{font-size:12.5px;color:#4a5260;margin-top:6px}}
 .tech{{font:12px/1.5 "Fira Code",ui-monospace,monospace;color:rgb(var(--faint));border-left:2px solid rgb(var(--brand)/.6);padding-left:10px;margin:8px 0}}
 .embed .note.top,.embed h1:first-of-type{{display:none}} .embed main{{padding-top:8px}}
 :focus-visible{{outline:2px solid rgb(var(--brand));outline-offset:2px}}
-</style><script>try{{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}}catch(e){{document.documentElement.dataset.theme="dark"}}
+</style><script>document.documentElement.dataset.product="arena";try{{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}}catch(e){{document.documentElement.dataset.theme="dark"}}
 addEventListener("storage",e=>{{if(e.key==="ca-theme")document.documentElement.dataset.theme=e.newValue||"dark"}});
 if(location.search.includes("embed=1"))document.documentElement.classList.add("embed");</script></head><body><main>
 <div class="note top">Simulated range plus one public dataset. No live-plant validation. <b>Held-out</b> = clean test; <b>post hoc</b> = engine changed after seeing that set.</div>

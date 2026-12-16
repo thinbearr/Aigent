@@ -8,7 +8,7 @@ body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:14px/1.5 "Fir
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% -10%,rgb(var(--brand)/.14),transparent 70%)}
 .embed header{display:none}.embed main{height:calc(100vh - 16px)}
 header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid rgb(var(--line))}
-header h1{font-size:17px;margin:0;font-weight:600;letter-spacing:-.01em}header h1 b{color:rgb(var(--brand))}
+header h1,h2{font-family:var(--font-display),system-ui,sans-serif}header h1{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em}header h1 b{color:rgb(var(--brand))}
 header .note{color:rgb(var(--sub));font-size:13px;margin-left:auto;max-width:560px;text-align:right}
 .tech{font:12px/1.5 "Fira Code",ui-monospace,monospace;color:rgb(var(--faint));border-left:2px solid rgb(var(--brand)/.6);padding-left:10px;margin:8px 0 0}
 .tech b{color:rgb(var(--brand));font-weight:600}
@@ -44,7 +44,7 @@ footer{color:rgb(var(--faint));font-size:12px;padding:0 16px 10px}
 :focus-visible{outline:2px solid rgb(var(--brand));outline-offset:2px}
 @media(max-width:1000px){main{grid-template-columns:1fr;height:auto}}
 </style>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}
+<script>document.documentElement.dataset.product="arena";try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}
 addEventListener("storage",e=>{if(e.key==="ca-theme"){document.documentElement.dataset.theme=e.newValue||"dark";if(window.draw)try{draw()}catch(_){}}});
 if(location.search.includes("embed=1"))document.documentElement.classList.add("embed");
 const tok=n=>`rgb(${getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim()})`;</script></head><body>
