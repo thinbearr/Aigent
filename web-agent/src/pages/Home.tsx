@@ -1,37 +1,54 @@
+import { useState } from "react";
+import { Band, Marquee } from "../Band";
+import { Confusion, CountUp, GroupedBars, Legend, SERIES } from "../Charts";
+import { Obj } from "../Objects";
+import { Mascot } from "../Figure";
 import LogRain from "../LogRain";
 import { Icon } from "../Icons";
-import { usePoll, api } from "../lib";
+import { usePoll, api, useJson } from "../lib";
 import { Dot } from "../ui";
 
 const go = (k: string) => (window.location.hash = `#/${k}`);
-
-const PATHS: { k: string; icon: string; t: string; plain: string; tech: string }[] = [
-  { k: "try", icon: "play", t: "See it work", plain: "Pick something that happens in a factory, press a button, and watch the agent decide: attack or normal work?", tech: "18 scripted scenarios on the simulated Kaveri plant; the verdict comes from a weighted-evidence model, not a chatbot." },
-  { k: "live", icon: "pulse", t: "Live monitoring", plain: "The agent watches the plant's logs by itself and messages the owner only when something matters.", tech: "Trigger rules, a settle window, an investigation per burst, and a signed webhook to n8n." },
-  { k: "logs", icon: "file", t: "Check your logs", plain: "Upload your own log and work-order files and get a plain-English answer for each alert.", tech: "CSV, JSON, syslog and Zeek adapters normalise events; tickets are optional." },
-  { k: "twin", icon: "cube", t: "Digital twin", plain: "A replica of the plant's network where you can replay every test scenario and see what each system said.", tech: "Scenario verdicts are recomputed with the current engine each time the demo starts." },
-  { k: "proof", icon: "shield", t: "Proof", plain: "How often it is right, how often it is wrong, and how it compares with simpler tools.", tech: "Held-out sets frozen by hash, Wilson intervals, exact McNemar tests, dual-mode benchmark." },
-  { k: "results", icon: "chart", t: "All results", plain: "Every table in one place, labelled by how trustworthy each number is.", tech: "Generated from the run folders; clean (held-out) versus post-hoc sets are marked." },
-];
-
+const TICKER = ["Read-only: never changes the plant", "Works with your own logs", "Every answer shows its evidence", "AI helper is optional", "Tested on a simulated factory", "Plain words first, technical notes second"];
 const STEPS = [
   ["Something looks odd", "A detection rule notices an unusual change and raises an alert. Most alerts are routine work."],
   ["Blue collects clues", "The first agent scores the evidence in the logs."],
   ["The Critic checks the paperwork", "Was there a work order, is this person allowed, did they stay inside the approval?"],
   ["A person reviews", "A short report with every claim tied to evidence. The agent never changes the plant."],
 ];
+const SETS = ["H5", "FZ2", "HD", "MT"];
+const SUB: Record<string, string> = { H5: "clean test, 24 cases", FZ2: "clean test, 300 cases", HD: "purpose-built, 8", MT: "free-text orders, 8" };
 
-/** A scalloped "cloud" card in the lab's yellow: a rounded rectangle with circles along its edge, drawn once and scaled. */
-function Blob({ children }: { children: React.ReactNode }) {
-  const W = 1000, H = 330, r = 34, circles: [number, number][] = [];
-  for (let x = r + 20; x < W - r; x += r * 1.35) { circles.push([x, 40], [x, H - 40]); }
-  for (let y = 40 + r; y < H - 40; y += r * 1.35) { circles.push([20 + r * 0.2, y], [W - 20 - r * 0.2, y]); }
+function Numbers() {
+  const dual = useJson<any>("/data/dual.json");
+  const [metric, setMetric] = useState<"accuracy" | "fpr">("accuracy");
+  const [pick, setPick] = useState("FZ2");
+  if (!dual) return <div className="text-sub">Loading the numbers…</div>;
+  const keys = ["A", "C", "D", "G-off", "G-hyb", "E"];
+  const groups = SETS.filter(s => dual.sets[s]).map(s => ({ label: s, sub: SUB[s], bars: keys.map(k => ({ key: k, value: dual.sets[s].table[k][metric] == null ? null : dual.sets[s].table[k][metric] * 100 })) }));
+  const t = dual.sets[pick].table, rule = t.A, crit = t.D;
   return (
-    <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block" aria-hidden="true" preserveAspectRatio="none">
-        <g fill="rgb(var(--yellow))"><rect x="30" y="40" width={W - 60} height={H - 80} rx="60" />{circles.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r + 8} />)}</g>
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6" style={{ color: "#11110F" }}>{children}</div>
+    <div className="grid lg:grid-cols-[1.35fr_1fr] gap-8 items-start">
+      <div className="card p-6">
+        <div className="flex flex-wrap items-center gap-3 mb-1"><h3 className="font-display text-3xl">How the systems compare</h3>
+          <div className="ml-auto inline-flex rounded-[10px] border-2 border-ink overflow-hidden" role="group" aria-label="Metric">
+            {([["accuracy", "Accuracy"], ["fpr", "False alarms"]] as const).map(([k, l]) => <button key={k} onClick={() => setMetric(k)} aria-pressed={metric === k} className={`px-4 py-2 font-label uppercase tracking-wider text-sm font-bold cursor-pointer ${metric === k ? "bg-ink text-canvas" : "bg-transparent"}`}>{l}</button>)}</div></div>
+        <p className="text-sub">{metric === "accuracy" ? "Out of 100 alerts, how many does each system get right? Higher is better." : "Out of 100 harmless alerts, how many does each system wrongly call an attack? Lower is better."}</p>
+        <div className="mt-3"><GroupedBars groups={groups} /></div>
+        <div className="mt-2"><Legend keys={keys} /></div>
+        <p className="tech">Technically: engine v7, seed 1, from results-dual/report.md. H5 and FZ2 are clean tests but are consistency checks against our own written policy, not accuracy on unseen real attacks. MT is 8 cases.</p>
+      </div>
+      <div className="space-y-6">
+        <div className="card p-6">
+          <div className="flex items-center gap-2 mb-3"><h3 className="font-display text-2xl">Pick a test set</h3>
+            <select value={pick} onChange={e => setPick(e.target.value)} className="ml-auto border-2 border-ink rounded-[10px] px-3 py-2 bg-transparent font-label uppercase tracking-wider text-sm font-bold" aria-label="Test set">{SETS.filter(s => dual.sets[s]).map(s => <option key={s} value={s}>{s}</option>)}</select></div>
+          <div className="grid grid-cols-2 gap-4 text-center">
+            <div><div className="label">Rule detector false alarms</div><div className="font-display text-6xl" style={{ color: "#B4301F" }}><CountUp key={pick + "a"} to={(rule.fpr ?? 0) * 100} suffix="%" /></div></div>
+            <div><div className="label">With the Critic</div><div className="font-display text-6xl" style={{ color: "#2E7D78" }}><CountUp key={pick + "b"} to={(crit.fpr ?? 0) * 100} suffix="%" /></div></div></div>
+          <p className="text-sm text-sub mt-3">Share of harmless alerts wrongly called an attack, on {pick} ({SUB[pick]}).</p>
+        </div>
+        <div className="card p-6"><h3 className="font-display text-2xl mb-3">What the full engine did on {pick}</h3><Confusion tp={crit.tp} fp={crit.fp} tn={crit.tn} fn={crit.fn} /></div>
+      </div>
     </div>
   );
 }
@@ -40,72 +57,81 @@ export default function Home() {
   const { data: live } = usePoll(() => api("/agent/live/status"), 4000);
   const { data: mode } = usePoll(() => api("/agent/hybrid/mode"), 8000);
   return (
-    <div className="space-y-24 -mt-6">
-      <section className="pt-2">
-        <h1 className="font-display font-bold text-ink leading-[0.9] tracking-[-0.02em] text-[15.5vw] md:text-[13.4vw] xl:text-[11.2rem] text-center whitespace-nowrap overflow-hidden animate-rise">CyberArena</h1>
-        <div className="mt-10 max-w-[1100px] mx-auto"><Blob>
-          <div className="font-display font-bold text-[8.5vw] md:text-[5.6rem] leading-none">Attack, or normal?</div>
-          <div className="font-display font-medium text-[2.6vw] md:text-[1.15rem] mt-3 max-w-[780px]">An assistant that reads the logs and the paperwork, then tells a person which few alerts really matter.</div>
-        </Blob></div>
-        <p className="mt-8 text-center text-lg text-sub max-w-[720px] mx-auto leading-relaxed">Factories raise hundreds of security alerts, and almost all are engineers doing approved work. CyberArena checks the logs <i>and</i> the work orders, then explains its answer in plain words.</p>
-        <p className="tech mx-auto text-left">Technically: a read-only three-agent triage engine (Blue, Critic, Forensics) over a transparent weighted-evidence model, orchestrated with LangGraph, with an AI helper you can switch off.</p>
-        <div className="mt-8 flex flex-wrap gap-3 justify-center">
-          <button className="btn-accent px-8" onClick={() => go("try")}>See it work <Icon name="arrow" size={18} /></button>
-          <button className="btn-soft px-6" onClick={() => go("about")}>How it works</button>
-          <a className="btn-soft px-6" href="http://localhost:5191/" target="_blank" rel="noreferrer">Visit the Kaveri plant <Icon name="ext" size={16} /></a>
+    <div>
+      <section className="band" style={{ background: "rgb(var(--band-rose))" }}>
+        <div className="max-w-[1240px] mx-auto px-4 md:px-8 pt-12 pb-6 text-center">
+          <h1 className="text-[#F8F3EE] text-[15vw] md:text-[10.5vw] xl:text-[9.6rem] leading-[.9] animate-rise">Attack, or<br />just maintenance?</h1>
         </div>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-sub justify-center">
-          <span className="inline-flex items-center gap-2"><Dot tone={live?.stats?.running ? "ok" : "idle"} />{live?.stats?.running ? "Watching the demo plant now" : "Demo plant ready"}</span>
-          <span><b className="text-ink">Read-only:</b> never changes the plant</span>
-          <span><b className="text-ink">AI helper:</b> {mode ? (mode.mode === "off" ? "off" : "on") : "…"}</span>
+        <div className="relative flex justify-center -mb-1">
+          <div className="absolute inset-x-0 top-10 bottom-0 flex items-end justify-between px-[6%] opacity-95 pointer-events-none hidden md:flex" aria-hidden="true">
+            <Obj name="ticket" size={190} tilt={-10} float /><Obj name="lock" size={170} tilt={8} float className="self-center" /></div>
+          <Mascot size={360} className="relative animate-bob" />
+          <div className="absolute right-[7%] bottom-6 hidden md:block" aria-hidden="true"><Obj name="shield" size={170} tilt={10} float /></div>
+        </div>
+        <Marquee items={TICKER} />
+      </section>
+
+      <section className="py-14" style={{ background: "rgb(var(--band-cream))" }}>
+        <div className="max-w-[1000px] mx-auto px-6 text-center">
+          <p className="text-xl leading-relaxed">Factories raise hundreds of security alerts, and almost all are engineers doing approved work. CyberArena checks the logs <i>and</i> the work orders, then explains its answer in plain words.</p>
+          <p className="tech mx-auto text-left">Technically: a read-only three-agent triage engine (Blue, Critic, Forensics) over a transparent weighted-evidence model, orchestrated with LangGraph, with an AI helper you can switch off.</p>
+          <div className="mt-7 flex flex-wrap gap-3 justify-center">
+            <button className="btn-accent px-8" onClick={() => go("try")}>See it work <Icon name="arrow" size={18} /></button>
+            <button className="btn-soft px-6" onClick={() => go("about")}>How it works</button>
+            <a className="btn-soft px-6" href="http://localhost:5191/" target="_blank" rel="noreferrer">Visit the Kaveri plant <Icon name="ext" size={16} /></a></div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm justify-center">
+            <span className="inline-flex items-center gap-2"><Dot tone={live?.stats?.running ? "ok" : "idle"} />{live?.stats?.running ? "Watching the demo plant now" : "Demo plant ready"}</span>
+            <span><b>Read-only:</b> never changes the plant</span><span><b>AI helper:</b> {mode ? (mode.mode === "off" ? "off" : "on") : "…"}</span></div>
         </div>
       </section>
 
-      <section>
-        <div className="label text-iris mb-2">Play with it</div>
-        <h2 className="display text-3xl md:text-5xl mb-3">The agent is always on watch</h2>
-        <p className="text-sub max-w-[680px] text-lg">Log lines fall like rain. Drag the agent sideways to catch the suspicious ones, and leave the normal ones alone. That is exactly the job, just much slower than the real thing.</p>
-        <p className="tech">Technically: a toy model of triage. The real engine does not guess from a word; it scores evidence (who, what, when, which work order) and the Critic checks authorisation and scope.</p>
-        <div className="mt-6"><LogRain /></div>
-      </section>
-
-      <section>
-        <div className="label text-iris mb-2">Where to go</div>
-        <h2 className="display text-3xl md:text-5xl mb-8">Six rooms, one story</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {PATHS.map((p, i) => (
-            <button key={p.k} onClick={() => go(p.k)} style={{ animationDelay: `${i * 60}ms` }}
-              className="card p-6 text-left hover:border-iris hover:-translate-y-0.5 transition-all duration-200 animate-rise cursor-pointer group">
-              <span className="w-11 h-11 rounded-2xl bg-iris text-onbrand grid place-items-center"><Icon name={p.icon} /></span>
-              <div className="font-display font-semibold text-2xl mt-4 flex items-center gap-2">{p.t}<Icon name="arrow" size={16} className="opacity-0 group-hover:opacity-100 transition-opacity text-iris" /></div>
-              <p className="text-sub mt-1.5 text-[15px] leading-relaxed">{p.plain}</p>
-              <p className="tech !mt-3">{p.tech}</p>
-            </button>
-          ))}
+      <section className="py-16" style={{ background: "rgb(var(--band-rose))" }}>
+        <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+          <div className="tag-tilt mb-4">The numbers</div>
+          <h2 className="text-5xl md:text-7xl text-[#F8F3EE] mb-8">Does it actually work?</h2>
+          <Numbers />
         </div>
       </section>
 
-      <section>
-        <div className="label text-iris mb-2">The idea in four steps</div>
-        <div className="grid md:grid-cols-4 gap-4 mt-4">
-          {STEPS.map(([t, d], i) => (
-            <div key={t}>
-              <div className="flex items-center gap-3"><span className="w-10 h-10 rounded-full bg-iris text-onbrand grid place-items-center font-display font-bold text-lg">{i + 1}</span>{i < 3 && <span className="hidden md:block flex-1 h-px bg-line2" />}</div>
-              <div className="font-display font-semibold text-xl mt-3">{t}</div>
-              <p className="text-sub text-[15px] mt-1">{d}</p>
-            </div>
-          ))}
+      <Band color="--band-red" light ghost="LIVE" tag="Live monitoring" title="It watches by itself" obj="bell" to="live"
+        text="The agent reads the plant's logs all day, stays quiet while things are normal, and messages the owner only when something matters."
+        tech="trigger rules, a settle window, one investigation per burst, then a signed webhook to n8n." />
+      <Band color="--band-mustard" ghost="TRY" tag="See it work" title="Make something happen" obj="shield" to="try" flip
+        text="Pick an event on the factory floor, press play, and watch the agent decide: attack or normal work?"
+        tech="18 scripted scenarios on the simulated Kaveri plant, built-in or real OpenPLC controller." />
+      <Band color="--band-teal" light ghost="LOGS" tag="Your logs" title="Bring your own files" obj="ticket" to="logs"
+        text="Upload your own logs and work orders and get a plain-English answer for every alert."
+        tech="CSV, JSON, syslog and Zeek adapters normalise events; tickets are optional." />
+      <Band color="--band-plum" light ghost="TWIN" tag="Digital twin" title="Replay every scenario" obj="tank" to="twin" flip
+        text="A replica of the plant's network. Pick a scenario and see what each system decided."
+        tech="32 scenario families; verdicts recomputed with the current engine at start-up." />
+      <Band color="--band-blue" light ghost="PROOF" tag="Proof" title="Right, and wrong" obj="gauge" to="proof"
+        text="How often it is right, how often it is wrong, and how it compares with simpler tools."
+        tech="held-out sets frozen by hash, Wilson intervals, exact McNemar tests, dual-mode benchmark." />
+
+      <section className="py-16" style={{ background: "rgb(var(--ink))", color: "rgb(var(--bg))" }}>
+        <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+          <div className="tag-tilt mb-4">Play with it</div>
+          <h2 className="text-5xl md:text-7xl">The agent is always on watch</h2>
+          <p className="max-w-[680px] text-lg mt-3 opacity-90">Log lines fall like rain. Drag the agent sideways to catch the suspicious ones, and leave the normal ones alone. That is exactly the job, just much slower than the real thing.</p>
+          <p className="mono text-[12px] mt-3 opacity-70 max-w-[680px]">Technically: a toy model of triage. The real engine does not guess from a word; it scores evidence (who, what, when, which work order) and the Critic checks authorisation and scope.</p>
+          <div className="mt-8 game-dark"><LogRain /></div>
         </div>
       </section>
 
-      <section className="rounded-[2.5rem] p-8 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 items-center" style={{ background: "rgb(var(--yellow))", color: "#11110F" }}>
-        <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-70 mb-2">Honest about its limits</div>
-          <h2 className="font-display font-bold text-2xl md:text-4xl leading-tight">A strong prototype, not a finished product</h2>
-          <p className="mt-3 max-w-[720px] opacity-80">It has been tested on a simulated factory and on recordings from lab systems, not on a live plant. The Proof page shows its mistakes as well as its successes.</p>
-          <p className="mono text-[12px] mt-3 opacity-70 max-w-[720px]">Technically: clean held-out results are consistency checks against our own written policy, not accuracy on unseen real attacks; a blind set and a plant pilot are still open.</p>
+      <section className="py-16" style={{ background: "rgb(var(--band-cream))" }}>
+        <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+          <h2 className="text-4xl md:text-6xl mb-8">The idea in four steps</h2>
+          <div className="grid md:grid-cols-4 gap-5">
+            {STEPS.map(([t, d], i) => (<div key={t} className="card p-5"><span className="w-11 h-11 rounded-full bg-ink text-canvas grid place-items-center font-display text-xl">{i + 1}</span>
+              <div className="font-display text-2xl mt-3 leading-tight">{t}</div><p className="text-sub mt-2">{d}</p></div>))}
+          </div>
+          <div className="mt-10 card p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center" style={{ background: "rgb(var(--yellow))" }}>
+            <div><div className="label !text-[#1C1B1B]">Honest about its limits</div><h3 className="font-display text-3xl md:text-4xl mt-1 text-[#1C1B1B]">A strong prototype, not a finished product</h3>
+              <p className="mt-3 max-w-[720px] text-[#1C1B1B]">It has been tested on a simulated factory and on recordings from lab systems, not on a live plant. The Proof page shows its mistakes as well as its successes.</p>
+              <p className="mono text-[12px] mt-3 text-[#1C1B1B] opacity-80 max-w-[720px]">Technically: clean held-out results are consistency checks against our own written policy; a blind set and a plant pilot are still open.</p></div>
+            <button className="btn bg-[#1C1B1B] text-[#F4F1EA] px-7 hover:opacity-90" onClick={() => go("proof")}>Read the proof</button></div>
         </div>
-        <button className="btn bg-[#11110F] text-[#F4F1EA] px-7 hover:opacity-90" onClick={() => go("proof")}>Read the proof</button>
       </section>
     </div>
   );

@@ -219,8 +219,44 @@ def _section(root: Path, rel: str, drop: int = 2) -> str:
     return "\n".join(("#" + l if l.startswith("## ") else l) for l in lines)
 
 
+def _site_data(root: Path):
+    """Machine-readable copies of the headline results for the website's charts (web-agent/public/data/*.json, and dist/ when built)."""
+    out = {}
+    cmp = root / "results-merge" / "comparison.md"
+    if cmp.exists():
+        lines = [l for l in cmp.read_text(encoding="utf8").split("\n") if l.startswith("|")]
+        head = [c.strip() for c in lines[0].strip("|").split("|")]
+        rows = []
+        for l in lines[2:]:
+            cells = [c.strip() for c in l.strip("|").split("|")]
+            if len(cells) != len(head) or not cells[1].isdigit():
+                break
+            row = dict(set=cells[0], n=int(cells[1]), cells={})
+            for h, c in zip(head[2:], cells[2:]):
+                clean = c.startswith("**")
+                try:
+                    a, r, f = [float(x) for x in c.replace("*", "").split("/")]
+                    row["cells"][h] = dict(acc=a, rec=r, fpr=f, clean=clean)
+                except ValueError:
+                    pass
+            rows.append(row)
+        out["merge"] = dict(columns=head[2:], rows=rows)
+    dual = root / "results-dual" / "results.json"
+    if dual.exists():
+        d = json.loads(dual.read_text(encoding="utf8"))
+        keep = ("n", "attacks", "status")
+        out["dual"] = dict(engine=d.get("engine"), seed=d.get("seed"), started=d.get("started"),
+                           sets={k: {**{x: v[x] for x in keep}, "table": {s_: {m: t.get(m) for m in ("tp", "fp", "tn", "fn", "accuracy", "precision", "recall", "fpr", "f1", "mcc", "seconds_mean", "tokens", "alert_reduction")} for s_, t in v["table"].items()}} for k, v in d["sets"].items()})
+    for name, data in out.items():
+        for base in (root / "web-agent" / "public" / "data", root / "web-agent" / "dist" / "data"):
+            if base.parent.exists():
+                base.mkdir(exist_ok=True)
+                (base / f"{name}.json").write_text(json.dumps(data), encoding="utf8")
+
+
 def write(root: Path):
     root = Path(root)
+    _site_data(root)
     main = main_table(root)
     clean, _ = clean_pooled(root)
     llm, _ = llm_table(root)
@@ -284,18 +320,18 @@ def _dashboard(root: Path, md: str):
             figs.append(f"<figure><img alt='{html.escape(label)}' src='data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}'><figcaption>{html.escape(label)}</figcaption></figure>")
     tf = root / "design" / "tokens.css"
     tokens = tf.read_text(encoding="utf8") if tf.exists() else ""
-    page = f"""<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CyberArena · All results</title>
+    page = f"""<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberArena · All results</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap">
 <style>
 {tokens}
 *{{box-sizing:border-box}}
-body{{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.6 "Fira Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
+body{{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:16px/1.6 var(--font-body),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
 body::before{{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% -10%,rgb(var(--brand)/.14),transparent 70%)}}
 main{{max-width:1120px;margin:0 auto;padding:28px 20px 72px}}
-h1,h2,h3{{font-family:var(--font-display),system-ui,sans-serif}} h1{{font-size:34px;letter-spacing:-.025em;margin:6px 0 4px;line-height:1.1}} h2{{font-size:22px;margin:44px 0 10px;border-bottom:1px solid rgb(var(--line));padding-bottom:8px;letter-spacing:-.01em}}
+h1,h2,h3{{font-family:var(--font-display),system-ui,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em}} h1{{font-size:34px;letter-spacing:-.025em;margin:6px 0 4px;line-height:1.1}} h2{{font-size:22px;margin:44px 0 10px;border-bottom:1px solid rgb(var(--line));padding-bottom:8px;letter-spacing:-.01em}}
 h3{{font-size:16px;margin:24px 0 6px}}
 p{{color:rgb(var(--sub));margin:6px 0}} strong,b{{color:rgb(var(--ink))}}
-.tw{{overflow-x:auto;margin:12px 0;border:1px solid rgb(var(--line));border-radius:18px;background:rgb(var(--surface)/.9)}}
+.tw{{overflow-x:auto;margin:12px 0;border:2px solid rgb(var(--ink));border-radius:16px;background:rgb(var(--surface))}}
 table{{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}}
 th,td{{text-align:left;padding:9px 12px;border-bottom:1px solid rgb(var(--line));white-space:nowrap}} tr:last-child td{{border-bottom:0}}
 th{{color:rgb(var(--faint));font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:rgb(var(--surface2)/.6)}}
@@ -307,8 +343,8 @@ figcaption{{font-size:12.5px;color:#4a5260;margin-top:6px}}
 .tech{{font:12px/1.5 "Fira Code",ui-monospace,monospace;color:rgb(var(--faint));border-left:2px solid rgb(var(--brand)/.6);padding-left:10px;margin:8px 0}}
 .embed .note.top,.embed h1:first-of-type{{display:none}} .embed main{{padding-top:8px}}
 :focus-visible{{outline:2px solid rgb(var(--brand));outline-offset:2px}}
-</style><script>document.documentElement.dataset.product="arena";try{{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}}catch(e){{document.documentElement.dataset.theme="dark"}}
-addEventListener("storage",e=>{{if(e.key==="ca-theme")document.documentElement.dataset.theme=e.newValue||"dark"}});
+</style><script>document.documentElement.dataset.product="arena";try{{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"light"}}catch(e){{document.documentElement.dataset.theme="light"}}
+addEventListener("storage",e=>{{if(e.key==="ca-theme")document.documentElement.dataset.theme=e.newValue||"light"}});
 if(location.search.includes("embed=1"))document.documentElement.classList.add("embed");</script></head><body><main>
 <div class="note top">Simulated range plus one public dataset. No live-plant validation. <b>Held-out</b> = clean test; <b>post hoc</b> = engine changed after seeing that set.</div>
 <p class="tech"><b style="color:rgb(var(--brand))">Technically:</b> generated by <code>cyberarena summary</code> from the run folders and rebuilt on every <code>demo up</code>. Each cell is accuracy / recall / false-alarm rate unless stated.</p>

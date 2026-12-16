@@ -58,10 +58,10 @@ export function mascotSvg(size = 260): string {
   const L2 = "stroke:var(--figure-line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round";
   return `<svg viewBox="0 0 260 260" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false" aria-label="The CyberArena agent, a friendly watcher with a headset">
    <path d="M70 250c4-54 28-76 60-76s56 22 60 76z" style="fill:var(--figure-fill);${L2}"/>
-   <path d="M60 130c-10-50 22-86 70-86s80 36 70 86" style="fill:rgb(var(--brand));${L2}"/>
+   <path d="M60 130c-10-50 22-86 70-86s80 36 70 86" style="fill:rgb(var(--orange));${L2}"/>
    <path d="M96 52c-8-22 6-38 22-38 4 14 12 22 24 26 14-6 28 0 34 12-14 0-22 4-30 12z" style="fill:var(--figure-line);${L2}"/>
    <ellipse cx="130" cy="136" rx="62" ry="64" style="fill:var(--figure-skin);${L2}"/>
-   <path d="M64 130c-6-46 22-76 66-76s72 30 66 76c-14-22-34-28-66-28s-52 6-66 28z" style="fill:rgb(var(--brand));${L2}"/>
+   <path d="M64 130c-6-46 22-76 66-76s72 30 66 76c-14-22-34-28-66-28s-52 6-66 28z" style="fill:rgb(var(--orange));${L2}"/>
    <g class="eyes" style="transform-origin:130px 140px"><ellipse cx="106" cy="142" rx="7" ry="9" style="fill:var(--figure-line)"/><ellipse cx="156" cy="142" rx="7" ry="9" style="fill:var(--figure-line)"/>
    <circle cx="108" cy="139" r="2.5" style="fill:var(--figure-skin)"/><circle cx="158" cy="139" r="2.5" style="fill:var(--figure-skin)"/></g>
    <path d="M112 166c10 9 26 9 36 0" style="fill:none;${L2}"/>

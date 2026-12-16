@@ -26,3 +26,10 @@ export function usePoll<T>(fn: () => Promise<T>, ms: number, on = true) {
 }
 
 export const pct = (x: number | null | undefined) => (x == null ? "–" : `${Math.round(x * 100)}%`);
+
+/** Load a small static JSON file once (the chart data written by `cyberarena summary`). */
+export function useJson<T = any>(url: string): T | null {
+  const [d, setD] = useState<T | null>(null);
+  useEffect(() => { let on = true; fetch(url).then(r => r.ok ? r.json() : null).then(j => on && setD(j)).catch(() => {}); return () => { on = false; }; }, [url]);
+  return d;
+}

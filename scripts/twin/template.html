@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CyberArena · Digital twin</title>
+<title>CyberArena · Digital twin</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap">
 <style>
 /*TOKENS*/
 *{box-sizing:border-box}
-body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:14px/1.5 "Fira Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.5 var(--font-body),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% -10%,rgb(var(--brand)/.14),transparent 70%)}
 .embed header{display:none}.embed main{height:calc(100vh - 16px)}
 header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid rgb(var(--line))}
-header h1,h2{font-family:var(--font-display),system-ui,sans-serif}header h1{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em}header h1 b{color:rgb(var(--brand))}
+h1,h2{font-family:var(--font-display),system-ui,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em}header h1{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em}header h1 b{color:rgb(var(--brand))}
 header .note{color:rgb(var(--sub));font-size:13px;margin-left:auto;max-width:560px;text-align:right}
 .tech{font:12px/1.5 "Fira Code",ui-monospace,monospace;color:rgb(var(--faint));border-left:2px solid rgb(var(--brand)/.6);padding-left:10px;margin:8px 0 0}
 .tech b{color:rgb(var(--brand));font-weight:600}
-main{display:grid;grid-template-columns:260px 1fr 350px;gap:14px;padding:14px;height:calc(100vh - 66px)}
-.panel{background:rgb(var(--surface)/.92);border:1px solid rgb(var(--line));border-radius:20px;padding:14px;overflow:auto;min-height:0;box-shadow:var(--shadow)}
-h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--faint));margin:0 0 10px;font-weight:600}
+main{display:grid;grid-template-columns:260px 1fr 350px;gap:14px;padding:14px;height:calc(100vh - 66px)}.embed body{background:transparent}
+.panel{background:rgb(var(--surface));border:2px solid rgb(var(--ink));border-radius:16px;padding:14px;overflow:auto;min-height:0;box-shadow:var(--shadow)}
+h2{font-size:15px;letter-spacing:.06em;color:rgb(var(--ink));margin:0 0 10px}
 .sc{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:rgb(var(--ink));padding:7px 9px;border-radius:12px;cursor:pointer;font:inherit;min-height:36px;transition:background .15s,border-color .15s}
 .sc:hover{background:rgb(var(--surface2))}.sc.on{background:rgb(var(--surface2));border-color:rgb(var(--brand))}
 .sc small{color:rgb(var(--sub))}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .dot.a{background:rgb(var(--rose))}.dot.b{background:rgb(var(--mint))}.hard{font-size:10px;border:1px solid rgb(var(--amber));color:rgb(var(--amber));border-radius:6px;padding:0 4px;margin-left:4px}
 .center{display:grid;grid-template-rows:auto auto 1fr;gap:14px;min-height:0}
 .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button.pb{background:rgb(var(--brand));border:0;color:rgb(var(--on-brand));padding:9px 18px;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;min-height:40px}
-button.pb:hover{background:rgb(var(--brand2))}button.pb.sec{background:transparent;border:1px solid rgb(var(--line2));color:rgb(var(--ink))}
+button.pb{background:rgb(var(--brand));border:2px solid rgb(var(--ink));color:rgb(var(--on-brand));padding:9px 18px;border-radius:10px;cursor:pointer;font:inherit;font-family:var(--font-label);text-transform:uppercase;letter-spacing:.06em;font-weight:700;min-height:40px}
+button.pb:hover{background:rgb(var(--brand2))}button.pb.sec{background:transparent;color:rgb(var(--ink))}
 input[type=range]{accent-color:rgb(var(--brand))}
 #desc{color:rgb(var(--sub));margin:8px 0 0}
 svg text{fill:rgb(var(--ink));font:11px "Fira Sans",system-ui}svg .m{fill:rgb(var(--sub))}
@@ -44,8 +44,8 @@ footer{color:rgb(var(--faint));font-size:12px;padding:0 16px 10px}
 :focus-visible{outline:2px solid rgb(var(--brand));outline-offset:2px}
 @media(max-width:1000px){main{grid-template-columns:1fr;height:auto}}
 </style>
-<script>document.documentElement.dataset.product="arena";try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}
-addEventListener("storage",e=>{if(e.key==="ca-theme"){document.documentElement.dataset.theme=e.newValue||"dark";if(window.draw)try{draw()}catch(_){}}});
+<script>document.documentElement.dataset.product="arena";try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}
+addEventListener("storage",e=>{if(e.key==="ca-theme"){document.documentElement.dataset.theme=e.newValue||"light";if(window.draw)try{draw()}catch(_){}}});
 if(location.search.includes("embed=1"))document.documentElement.classList.add("embed");
 const tok=n=>`rgb(${getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim()})`;</script></head><body>
 <header><h1><b>Cyber</b>Arena · Digital twin</h1>

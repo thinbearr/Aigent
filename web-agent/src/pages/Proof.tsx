@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { api, pct } from "../lib";
+import { api, pct, useJson } from "../lib";
+import { Donut, GroupedBars, Heat, Legend } from "../Charts";
 import { Chip } from "../components";
 import { Card, Title } from "../ui";
 
@@ -87,10 +88,38 @@ function Controllers() {
   );
 }
 
+function BigPicture() {
+  const merge = useJson<any>("/data/merge.json"), dual = useJson<any>("/data/dual.json");
+  if (!merge || !dual) return null;
+  const cols = merge.rows.map((r: any) => r.set), eng = ["A (rules)", "C (no Critic) v7", "v2", "v6", "v7"];
+  const rows = eng.filter((e: string) => merge.columns.includes(e));
+  const nice: Record<string, string> = { "A (rules)": "Rule detector", "C (no Critic) v7": "Agents, no Critic", v2: "Engine v2", v6: "Engine v6", v7: "Engine v7" };
+  const cell = (r: string, c: string) => { const row = merge.rows.find((x: any) => x.set === c)?.cells[r]; return row ? { v: row.acc, clean: row.clean } : null; };
+  const clean = ["H5", "FZ2"].filter(k => dual.sets[k]);
+  const fa = clean.map(k => ({ label: k, sub: k === "H5" ? "24 cases" : "300 cases", bars: ["A", "C", "D", "E"].map(sk => ({ key: sk, value: (dual.sets[k].table[sk].fpr ?? 0) * 100 })) }));
+  const t = dual.sets.FZ2.table.D;
+  return (
+    <div className="space-y-6">
+      <div className="card p-6"><h3 className="font-display text-3xl">Every engine on every test set</h3>
+        <p className="text-sub">Each square is how often a system got the alert right. Warm = poor, cool = good. A heavy outline marks a clean test; squares without it are sets the engine was developed on, so they flatter it.</p>
+        <div className="mt-4"><Heat rows={rows.map((r: string) => nice[r] || r)} cols={cols} cell={(rn, c) => { const key = rows.find((r: string) => (nice[r] || r) === rn)!; return cell(key, c); }} /></div>
+        <p className="tech">Technically: results-merge/comparison.md, five seeds per family on sets 1 to HD. v7 = v6 plus reading detector alerts.</p></div>
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="card p-6"><h3 className="font-display text-2xl">False alarms on the two clean tests</h3><p className="text-sub text-sm">Share of harmless alerts wrongly called an attack. Lower is better.</p>
+          <div className="mt-2"><GroupedBars groups={fa} /></div><Legend keys={["A", "C", "D", "E"]} /></div>
+        <div className="card p-6"><h3 className="font-display text-2xl">Outcome of 300 alerts (FZ2)</h3><p className="text-sub text-sm mb-3">What the full engine did with every alert in the biggest clean test.</p>
+          <Donut center={`${Math.round(((t.tp + t.tn) / (t.tp + t.fp + t.tn + t.fn)) * 100)}%`} sub="correct" parts={[{ label: "attacks caught", value: t.tp, color: "#2E7D78" }, { label: "normal left alone", value: t.tn, color: "#3A5C8C" }, { label: "false alarms", value: t.fp, color: "#E6A12B" }, { label: "attacks missed", value: t.fn, color: "#D93A2B" }]} />
+          <p className="tech">Technically: a consistency check against our own written policy (P1 to P9), not accuracy on unseen real attacks.</p></div>
+      </div>
+    </div>
+  );
+}
+
 export default function Proof() {
   return (
     <div className="space-y-8">
       <Title kicker="Proof" tech="Held-out sets are frozen by hash before scoring; intervals are Wilson 95%; the rule detector, agents without the Critic and a single LLM are the baselines." sub="A demo is easy to make look good. This page shows the evidence, including where the agent is wrong.">How well does it work?</Title>
+      <BigPicture />
       <div><div className="font-display font-semibold text-xl mb-3">On recordings from real systems</div><Replay /></div>
       <div><div className="font-display font-semibold text-xl mb-1">With a real controller instead of the built-in one</div>
         <div className="text-sm text-sub mb-3">Does the agent still work when the plant is run by real industrial control software?</div><Controllers /></div>

@@ -3,6 +3,7 @@ import { api, pct, usePoll } from "../lib";
 import { Chip } from "../components";
 import { Card, Dot, Title } from "../ui";
 import { Assist } from "../Assist";
+import { Timeline } from "../Charts";
 import { Chart, METRICS } from "./Demo";
 
 const KIND: Record<string, [string, string]> = { attack_suspected: ["rose", "Possible attack"], needs_review: ["amber", "Needs a human look"], cleared: ["mint", "Approved change, cleared"] };
@@ -136,6 +137,9 @@ export default function Live() {
 
       <div>
         <div className="font-display font-semibold text-xl mb-3">What the agent found by itself</div>
+        <Card className="mb-4"><div className="label mb-1">Alerts over time</div>
+          <Timeline points={[...(st?.alerts || [])].reverse().map((a: any) => ({ t: a.detected_at, conf: a.confidence || 0, incident: !!a.incident, sent: a.notify?.status === "sent" }))} />
+          <p className="text-xs text-sub mt-1">Circle = possible attack, square = approved change cleared, dashed ring = owner messaged.</p></Card>
         {!st?.alerts?.length && <Card className="text-sm text-sub">Nothing yet. That is what normal looks like: the agent keeps watching and only speaks up when something is worth checking.</Card>}
         <div className="space-y-3">{(st?.alerts || []).map((a: any) => <AlertCard key={a.id} a={a} />)}</div>
       </div>

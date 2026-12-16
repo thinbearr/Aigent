@@ -3,6 +3,7 @@
    Direction: the dark glass of the Poulo portfolio and the playful characters of Andre Font, checked against the ui-ux-pro-max rules
    (4.5:1 text contrast, visible focus, reduced motion, 44px touch targets, SVG icons, semantic colour tokens). Notes: design-system/MASTER.md. */
 :root, [data-theme="dark"] {
+  --orange: 255 122 77;
   color-scheme: dark;
   --bg: 11 15 25;            /* page */
   --surface: 20 27 45;       /* cards */
@@ -39,19 +40,23 @@
 /* ---- Per-product looks. CyberArena (the agent site) follows the Andre Font lab: black stage, cream type, yellow blobs, round display face.
    Kaveri (the plant) follows the Poulo portfolio: graphite, white pills, monochrome line-art. Both keep the same token names. ---- */
 :root { --font-display: "Fira Sans"; --font-body: "Fira Sans"; --yellow: 242 233 110; }
-[data-product="arena"] { --font-display: "Fredoka"; --font-body: "Fira Sans"; }
+[data-product="arena"] { --font-display: "Anton"; --font-body: "Barlow"; --font-label: "Barlow Condensed"; --r: 14px; --orange: 232 106 33; }
+[data-product="arena"][data-theme="light"] {  /* default: the warm studio look (dusty terracotta page, off-white bar and cards, charcoal type) */
+  --bg: 190 123 108; --surface: 237 232 229; --surface2: 226 219 214; --line: 28 27 27; --line2: 60 54 52;
+  --ink: 28 27 27; --sub: 42 37 36; --faint: 70 62 60;
+  --brand: 28 27 27; --brand2: 56 52 50; --on-brand: 245 241 238; --glass: 237 232 229 / .96; --yellow: 242 233 110;
+  --shadow: 0 1px 0 rgba(28,27,27,.15), 0 14px 30px -18px rgba(60,20,10,.45);
+  --figure-line: #1C1B1B; --figure-fill: #EDE8E5; --figure-skin: #F2D3BD;
+}
 [data-product="arena"][data-theme="dark"] {
-  --bg: 10 10 10; --surface: 24 24 22; --surface2: 36 36 33; --line: 52 52 48; --line2: 84 84 78;
-  --ink: 244 241 234; --sub: 180 176 165; --faint: 136 132 122;
-  --brand: 242 233 110; --brand2: 250 242 150; --on-brand: 17 17 15; --glass: 24 24 22 / .8;
-  --figure-skin: #F4D9C4; --figure-line: #F4F1EA; --figure-fill: #1b1b19;
+  --bg: 26 23 22; --surface: 44 40 38; --surface2: 58 53 50; --line: 90 82 78; --line2: 120 110 104;
+  --ink: 244 238 233; --sub: 200 190 183; --faint: 160 150 144;
+  --brand: 244 238 233; --brand2: 255 255 255; --on-brand: 26 23 22; --glass: 44 40 38 / .94; --yellow: 242 233 110;
+  --shadow: 0 1px 0 rgba(255,255,255,.06), 0 18px 40px -22px rgba(0,0,0,.8);
+  --figure-line: #F4EEE9; --figure-fill: #2C2826; --figure-skin: #F2D3BD;
 }
-[data-product="arena"][data-theme="light"] {
-  --bg: 244 241 234; --surface: 255 253 248; --surface2: 236 232 222; --line: 222 217 205; --line2: 190 184 170;
-  --ink: 17 17 15; --sub: 84 82 74; --faint: 118 114 104;
-  --brand: 17 17 15; --brand2: 50 50 44; --on-brand: 244 241 234; --glass: 255 253 248 / .85; --yellow: 238 222 70;
-  --figure-line: #11110F; --figure-fill: #FFFDF8;
-}
+/* full-bleed colour bands (one per page, like product sections on the reference) */
+:root { --band-rose: 190 123 108; --band-red: 196 62 48; --band-mustard: 222 170 56; --band-teal: 46 112 106; --band-plum: 104 54 82; --band-cream: 233 226 218; --band-blue: 58 92 140; }
 [data-product="kaveri"] { --font-display: "Inter"; --font-body: "Inter"; }
 [data-product="kaveri"][data-theme="dark"] {
   --bg: 12 12 13; --surface: 22 22 24; --surface2: 33 33 36; --line: 46 46 50; --line2: 78 78 84;

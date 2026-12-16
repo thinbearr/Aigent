@@ -6,32 +6,31 @@
 html, body, #root { min-height: 100%; }
 body {
   margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink));
-  font-family: "Fira Sans", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif; font-size: 17px; line-height: 1.5;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
 }
-body::before { /* soft glow behind everything, like the reference portfolios */
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 50% at 80% -10%, rgb(var(--brand) / .16), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgb(var(--sky) / .10), transparent 70%);
-}
+h1, h2, .display, .font-display { font-family: var(--font-display), ui-rounded, system-ui, sans-serif; text-transform: uppercase; font-weight: 400; font-synthesis: none; letter-spacing: .008em; }
+h1, h2 { line-height: .98; }
+.font-label, .label, .btn, .pill, .chip { font-family: var(--font-label), ui-sans-serif, system-ui, sans-serif; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: rgb(var(--line2)); border-radius: 10px; border: 2px solid rgb(var(--bg)); }
 ::selection { background: rgb(var(--brand)); color: rgb(var(--on-brand)); }
 
 @layer components {
-  .card { @apply bg-card/90 rounded-4xl border border-line shadow-soft; }
+  .card { @apply bg-card rounded-[18px] shadow-soft; border: 2px solid rgb(var(--ink)); }
   .glass { background: rgb(var(--glass)); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgb(var(--line) / .9); }
   .mono { font-family: "Fira Code", ui-monospace, monospace; }
   .display { @apply font-display font-semibold tracking-[-0.025em] leading-[1.02]; }
-  .label { @apply text-[11px] font-semibold text-faint uppercase tracking-[0.14em]; }
+  .label { @apply text-[13px] font-semibold uppercase tracking-[0.12em]; color: rgb(var(--sub)); }
   .chip { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold; }
-  .pill { @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold border border-line2 min-h-[36px]; }
+  .pill { @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold min-h-[36px]; border: 2px solid rgb(var(--ink)); }
   .pill-dark { @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-ink text-canvas; }
   .pill-accent { @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-iris text-onbrand; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 cursor-pointer min-h-[44px]
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold uppercase tracking-[0.06em] text-[15px] transition-all duration-200 cursor-pointer min-h-[44px]
            disabled:opacity-40 disabled:cursor-not-allowed active:translate-y-px; }
   .btn-accent { @apply btn bg-iris text-onbrand hover:bg-iris2; }
   .btn-dark   { @apply btn bg-ink text-canvas hover:opacity-90; }
-  .btn-soft   { @apply btn bg-transparent border border-line2 text-ink hover:border-iris hover:text-iris; }
+  .btn-soft   { @apply btn bg-transparent text-ink hover:bg-ink hover:text-canvas; border: 2px solid rgb(var(--ink)); }
   .btn-iris   { @apply btn-accent; }
   .tech { @apply mono text-[12px] text-faint leading-relaxed border-l-2 border-iris/60 pl-3 mt-3 max-w-[720px]; }
   .figure svg { display: block; width: 100%; height: auto; }
@@ -40,8 +39,22 @@ body::before { /* soft glow behind everything, like the reference portfolios */
 .grad-text { color: rgb(var(--brand)); }
 .fade-ink { color: rgb(var(--brand) / .45); }
 .marquee-mask { overflow: hidden; }
+.marquee { border-block: 2px solid rgb(var(--ink)); overflow: hidden; white-space: nowrap; }
+.marquee-run { display: inline-flex; gap: 2.2rem; padding: .85rem 0; animation: marquee 38s linear infinite; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; font-size: 1.05rem; }
+.marquee-run span::after { content: "●"; margin-left: 2.2rem; font-size: .6em; vertical-align: middle; }
+.marquee:hover .marquee-run { animation-play-state: paused; }
+.band { position: relative; overflow: hidden; }
+.ghost { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-family: var(--font-display); text-transform: uppercase; line-height: .8; white-space: nowrap; pointer-events: none; user-select: none; letter-spacing: .01em; opacity: .28; }
+.sticker-btn { display: grid; place-items: center; text-align: center; border-radius: 9999px; width: 128px; height: 128px; border: 2px solid currentColor; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: 15px; line-height: 1.15; transition: transform .25s, background .25s; cursor: pointer; }
+.sticker-btn:hover { transform: rotate(-8deg) scale(1.06); background: rgb(255 255 255 / .18); }
+.tag-tilt { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; border: 2px solid currentColor; padding: .35rem .8rem; transform: rotate(-9deg); display: inline-block; font-size: 15px; line-height: 1.1; }
 .marquee-track { display: inline-flex; white-space: nowrap; will-change: transform; animation: marquee 28s linear infinite; }
 select, input[type=text], input[type=password], input[type=number], textarea {
   background: rgb(var(--surface) / .8); color: rgb(var(--ink)); border-color: rgb(var(--line2));
 }
 option, optgroup { background: rgb(var(--surface)); color: rgb(var(--ink)); }
+
+.game-dark { --bg: 26 23 22; --surface: 44 40 38; --surface2: 58 53 50; --line: 90 82 78; --line2: 120 110 104; --ink: 244 238 233; --sub: 200 190 183; --faint: 160 150 144;
+  --brand: 244 238 233; --on-brand: 26 23 22; --figure-line: #F4EEE9; --figure-fill: #2C2826; color: rgb(var(--ink)); }
+.topbar-link { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; font-size: 15px; padding: .5rem .55rem; border-radius: 8px; white-space: nowrap; }
+.topbar-link:hover, .topbar-link[aria-current="page"] { background: rgb(var(--ink) / .1); }
