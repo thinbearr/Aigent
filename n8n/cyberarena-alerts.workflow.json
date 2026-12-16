@@ -1,0 +1,174 @@
+[
+ {
+  "id": "cyberarenaAlerts01",
+  "name": "CyberArena alerts",
+  "active": false,
+  "settings": {
+   "executionOrder": "v1"
+  },
+  "pinData": {},
+  "nodes": [
+   {
+    "parameters": {
+     "httpMethod": "POST",
+     "path": "cyberarena-alert",
+     "responseMode": "responseNode",
+     "options": {
+      "rawBody": true
+     }
+    },
+    "id": "n1",
+    "name": "CyberArena webhook",
+    "type": "n8n-nodes-base.webhook",
+    "typeVersion": 2,
+    "position": [
+     0,
+     0
+    ],
+    "webhookId": "cyberarena-alert"
+   },
+   {
+    "parameters": {
+     "jsCode": "const crypto = require('crypto');\nconst item = $input.first();\nconst h = item.json.headers || {};\nconst secret = $env.CYBERARENA_SECRET || '';\nlet raw = '';\ntry { raw = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'); } catch (e) { raw = JSON.stringify(item.json.body || {}); }\nif (secret) {\n  const ts = String(h['x-cyberarena-timestamp'] || '');\n  const sig = String(h['x-cyberarena-signature'] || '');\n  const expect = 'sha256=' + crypto.createHmac('sha256', secret).update(ts + '.' + raw).digest('hex');\n  const fresh = Math.abs(Date.now() / 1000 - Number(ts)) < 300;\n  const a = Buffer.from(sig), b = Buffer.from(expect);\n  if (!fresh || a.length !== b.length || !crypto.timingSafeEqual(a, b)) { throw new Error('Rejected: bad or stale CyberArena signature'); }\n}\nconst p = JSON.parse(raw);\nconst tag = ({ high: 'ALERT', medium: 'REVIEW', info: 'INFO' })[p.severity] || 'INFO';\nlet text = `[${tag}] ${p.title}\\n\\n${p.summary || ''}\\n`;\nif (p.review && p.review.advised) text += `\\nA person should look at this:\\n` + (p.review.why || []).map(x => '  - ' + x).join('\\n') + '\\n';\nif (p.next_steps && p.next_steps.length) text += `\\nSuggested next steps:\\n` + p.next_steps.map(x => '  - ' + x).join('\\n') + '\\n';\ntext += `\\nOpen: ${p.link}\\n`;\nreturn [{ json: { ...p, subject: `[CyberArena] ${p.title}`, text, urgent: p.severity === 'high' } }];"
+    },
+    "id": "n2",
+    "name": "Verify signature and write the message",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     260,
+     0
+    ]
+   },
+   {
+    "parameters": {
+     "fromEmail": "cyberarena@localhost",
+     "toEmail": "owner@localhost",
+     "subject": "={{ $json.subject }}",
+     "emailFormat": "text",
+     "text": "={{ $json.text }}",
+     "options": {}
+    },
+    "id": "n3",
+    "name": "Email the owner (MailHog inbox)",
+    "type": "n8n-nodes-base.emailSend",
+    "typeVersion": 2.1,
+    "position": [
+     520,
+     0
+    ],
+    "continueOnFail": true,
+    "credentials": {
+     "smtp": {
+      "id": "cyberarenaMailhog",
+      "name": "MailHog (local)"
+     }
+    }
+   },
+   {
+    "parameters": {
+     "method": "POST",
+     "url": "={{ $env.CYBERARENA_URL }}/agent/live/ack",
+     "sendHeaders": true,
+     "headerParameters": {
+      "parameters": [
+       {
+        "name": "X-CyberArena-Ack",
+        "value": "={{ $env.CYBERARENA_SECRET }}"
+       }
+      ]
+     },
+     "sendBody": true,
+     "specifyBody": "json",
+     "jsonBody": "={{ JSON.stringify({ id: $('Verify signature and write the message').first().json.id, message: $('Verify signature and write the message').first().json.text, channel: 'n8n email' }) }}",
+     "options": {}
+    },
+    "id": "n4",
+    "name": "Tell CyberArena it arrived",
+    "type": "n8n-nodes-base.httpRequest",
+    "typeVersion": 4.2,
+    "position": [
+     780,
+     0
+    ],
+    "continueOnFail": true
+   },
+   {
+    "parameters": {
+     "respondWith": "json",
+     "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+     "options": {}
+    },
+    "id": "n5",
+    "name": "Answer the webhook",
+    "type": "n8n-nodes-base.respondToWebhook",
+    "typeVersion": 1.1,
+    "position": [
+     1040,
+     0
+    ]
+   },
+   {
+    "parameters": {
+     "content": "Add Slack, Telegram or WhatsApp nodes next to 'Email the owner' to reach the owner on other channels. Webhook messages are signed: the code node rejects anything that is not from CyberArena.",
+     "height": 140,
+     "width": 300
+    },
+    "id": "n6",
+    "name": "Note",
+    "type": "n8n-nodes-base.stickyNote",
+    "typeVersion": 1,
+    "position": [
+     520,
+     -220
+    ]
+   }
+  ],
+  "connections": {
+   "CyberArena webhook": {
+    "main": [
+     [
+      {
+       "node": "Verify signature and write the message",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Verify signature and write the message": {
+    "main": [
+     [
+      {
+       "node": "Email the owner (MailHog inbox)",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Email the owner (MailHog inbox)": {
+    "main": [
+     [
+      {
+       "node": "Tell CyberArena it arrived",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Tell CyberArena it arrived": {
+    "main": [
+     [
+      {
+       "node": "Answer the webhook",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   }
+  }
+ }
+]

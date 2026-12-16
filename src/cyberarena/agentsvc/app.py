@@ -8,14 +8,24 @@ Both modes emit the same result shape, so the report, analyst chat and UI are sh
 """
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
 
-from . import analyst, demo_svc, gpt_report, hybrid_svc, investigate_svc, plant_client, redteam, replay_svc, triage_svc, web_investigate, webscan
+from . import analyst, demo_svc, gpt_report, hybrid_svc, live_svc, investigate_svc, plant_client, redteam, replay_svc, triage_svc, web_investigate, webscan
 
-app = FastAPI(title="CyberArena · Investigation Agent", version="2.0.0",
+@asynccontextmanager
+async def _lifespan(_app):
+    live_svc.autostart()                      # LIVE_MONITOR=on: start watching the plant's log stream
+    yield
+    if live_svc._MON is not None:
+        live_svc._MON.stop()
+
+
+app = FastAPI(title="CyberArena · Investigation Agent", version="2.0.0", lifespan=_lifespan,
               description="Autonomous Red + Blue/Critic/Forensics security investigation. Point it at the ICS "
                           "plant or at any HTTP backend you own; it reasons over the evidence it gathers.")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -23,6 +33,7 @@ app.include_router(triage_svc.router)
 app.include_router(replay_svc.router)
 app.include_router(hybrid_svc.router)
 app.include_router(demo_svc.router)
+app.include_router(live_svc.router)
 
 # One round's memory. `kind` is the connected target type; `scan` holds the last web scan.
 _ROUND: dict = {"baseline_event_id": 0, "red": None, "investigation": None, "scan": None}

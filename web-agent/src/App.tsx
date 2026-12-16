@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import About from "./pages/About";
 import Demo from "./pages/Demo";
+import Live from "./pages/Live";
 import Logs from "./pages/Logs";
 import Proof from "./pages/Proof";
 
-const PAGES = [["try", "See it work", Demo], ["logs", "Check your logs", Logs], ["proof", "Proof", Proof], ["about", "How it works", About]] as const;
+const PAGES = [["try", "See it work", Demo], ["live", "Live", Live], ["logs", "Check your logs", Logs], ["proof", "Proof", Proof], ["about", "How it works", About]] as const;
 type Key = (typeof PAGES)[number][0];
 
 const fromHash = (): Key => (PAGES.find(([k]) => `#/${k}` === window.location.hash)?.[0] ?? "try") as Key;

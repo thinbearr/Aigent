@@ -55,6 +55,9 @@ bench/      the paper         systems A-E, Wilson CIs, McNemar, ablation, figure
   recorder + guide ready in [docs/CYBICS.md](docs/CYBICS.md), not yet run). New `ids_alert` event type accepts third-party detector alerts.
 * **Single strong LLM vs our agents:** tie on the clean held-out set (gpt-oss-120b given the same records, p = 1.0); our agents use no tokens.
 
+## Live monitoring and owner alerts
+The agent can watch the plant's log stream all the time: quiet while things are normal, an automatic investigation when a trigger fires, and a signed message to the owner through n8n (website: the **Live** page). `python scripts/fake_n8n.py` is a no-Docker stand-in for n8n; the real n8n files exist but are untested. See [docs/LIVE.md](docs/LIVE.md).
+
 ## Run the demo (3 steps)
 
 ```bash

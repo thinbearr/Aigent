@@ -53,6 +53,9 @@ def up(a):
     npm = shutil.which("npm") or shutil.which("npm.cmd")
     exe = [sys.executable, "-m", "cyberarena.cli"]
     env = dict(os.environ, PLANT_URL=URLS["plant"], CYBERARENA_RANGE_DB=str(ROOT / "demo-range.db"))
+    env.setdefault("LIVE_MONITOR", "on")                 # the agent watches the plant's log stream all the time (quiet while it is normal)
+    env.setdefault("NOISE_MIN", "3"); env.setdefault("NOISE_MAX", "7")      # a livelier routine log stream for the demo (normal logins, polls, orders)
+    env.setdefault("N8N_WEBHOOK_SECRET", "cyberarena-local-demo")         # shared with the n8n workflow; change it for anything real
     env.setdefault("CYBERARENA_ENGINE", "v7")        # the website and agent run the merged engine (v6 Critic + alert reading); the library default stays v2
     print(f"  engine: {env['CYBERARENA_ENGINE']}")
     port = int(getattr(a, "openplc_port", 1503))
@@ -133,7 +136,14 @@ def check(a):
             results.append((name, False, time.time() - t0, str(e)))
             print(f"  FAIL  {name}  ({time.time() - t0:.1f}s)  {type(e).__name__}: {e}")
 
+    def live(action):                         # the pre-flight runs a real attack: keep it from paging the owner (best effort)
+        try:
+            _http("POST", URLS["agent"] + f"/agent/live/{action}", {})
+        except Exception:
+            pass
+
     print("CyberArena demo pre-flight")
+    live("stop")
     step("plant API answers", lambda: _http("GET", URLS["plant"] + "/api/health"))
     step("developer/range API answers", lambda: list(_http("GET", URLS["dev"] + "/dev/status", headers={"x-dev-token": DEV_TOKEN}).keys())[:4])
     step("reset range to baseline", lambda: _http("POST", URLS["dev"] + "/dev/reset", headers={"x-dev-token": DEV_TOKEN}).get("ok"))
@@ -156,6 +166,7 @@ def check(a):
     for ui in ("plant_ui", "agent_ui"):
         if not a.no_ui:
             step(f"{ui.replace('_', ' ')} serves", lambda u=ui: f"{len(_http('GET', URLS[u]))} bytes")
+    step("leave the plant normal and the monitor watching", lambda: (_http("POST", URLS["dev"] + "/dev/reset", headers={"x-dev-token": DEV_TOKEN}), _http("POST", URLS["dev"] + "/dev/preset", {"preset": "all_vulnerable"}, headers={"x-dev-token": DEV_TOKEN}), live("start"))[0].get("ok"))
     bad = [r for r in results if not r[1]]
     print()
     print("  ALL CHECKS PASSED" if not bad else f"  {len(bad)} CHECK(S) FAILED: fix before the demo")

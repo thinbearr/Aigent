@@ -30,6 +30,15 @@ The page shows the simulated plant (temperature, safety system) and a switch for
 
 After each run the card shows the **answer key** (the agent never sees it) and whether the agent was right. If it is ever wrong, say so: the Proof page shows how often.
 
+## 2b. Live monitoring (3 minutes, the "Live" page)
+Start the stand-in for n8n in a terminal: `python scripts/fake_n8n.py` (or the real n8n, see docs/LIVE.md). The Live page shows the plant's log stream scrolling quietly and "Watching the plant".
+| Do this | What the audience sees |
+|---|---|
+| Choose **Planned temperature adjustment**, press *Make it happen on the plant* | An orange line appears in the log; about 8 s later a green "Approved change, cleared" card. The owner is **not** messaged. |
+| Choose **Temperature forced out of range**, press it | About 10 s later a red "Possible attack" card and "sent to the owner"; the owner's message appears under "What the owner received". |
+| Open the card: *Show the investigation and ask why* | The plain-English reasons, the evidence, Ask why. |
+| Tick *Also tell me about approved changes that were cleared* and repeat the first one | Now even the cleared change is sent, marked as information. |
+
 ## 3. Your own logs (1 minute, "Check your logs")
 Press **Try a sample**, or upload a log file and work orders. Optional AI second opinion is off by default.
 

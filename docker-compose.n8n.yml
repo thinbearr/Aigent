@@ -1,0 +1,31 @@
+# OPTIONAL, NOT STARTED BY CYBERARENA, NOT YET TESTED against a real n8n (see docs/LIVE.md). Local only: every port is published on 127.0.0.1.
+#   docker compose -f docker-compose.n8n.yml up -d     then     scripts/n8n_setup.sh
+# n8n  -> http://localhost:5678      (the workflow engine that emails / messages the owner)
+# MailHog -> http://localhost:8025   (a local inbox that catches the emails, so no real mail account is needed)
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      N8N_SECURE_COOKIE: "false"                  # plain http on localhost
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto          # the workflow verifies CyberArena's HMAC signature
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"        # so the workflow can read the shared secret below
+      CYBERARENA_SECRET: ${N8N_WEBHOOK_SECRET:-cyberarena-local-demo}
+      CYBERARENA_URL: http://host.docker.internal:8200
+      GENERIC_TIMEZONE: Asia/Kolkata
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["n8n-data:/home/node/.n8n", "./n8n:/files:ro"]
+  mailhog:
+    image: mailhog/mailhog:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:8025:8025"]
+volumes:
+  n8n-data:

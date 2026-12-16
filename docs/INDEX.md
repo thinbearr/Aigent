@@ -17,7 +17,7 @@ One page to find things. Status and caveats live in README.md and docs/LIMITATIO
 
 | Address | What | Process |
 |---|---|---|
-| :5192 | **The website** (See it work, Check your logs, Proof, How it works) | web-agent |
+| :5192 | **The website** (See it work, **Live**, Check your logs, Proof, How it works) | web-agent |
 | :5192/twin/index.html | Digital twin: plant physics next to the engine's real verdicts | static page in the agent console |
 | :5192/results/index.html | All benchmark results, offline page | static page in the agent console |
 | :5191 | Plant console (SAP-style, Range Control) | web-plant |
@@ -36,7 +36,8 @@ The plant side and the agent side are deliberately separate: the agent only read
 | `range/` | the simulated Kaveri plant (`kaveri/`) and the scenario sets: `families.py` (set 1), `families_h.py`, `families_h2.py`, `families_h3.py` |
 | `bench/` | runner, statistics, tables and figures, robustness, summary, learned-weights experiment, HAI |
 | `hybrid/` | AI assistance (docs/HYBRID.md): `ticket_reader` (free text to limits), `review` (flag), `explain` (plain summary, Ask why), `policy_text` (site rules from the config), `llmcall` (safe structured LLM call), `redact`; plus the LangGraph graph and the opt-in judge (`adjudicator`, `graph`, `service`) |
-| `agentsvc/` | the agent API: `app.py`, `demo_svc.py` (the live demo), `triage_svc.py` (upload triage), `replay_svc.py` (replay, controller comparison), `hybrid_svc.py`, Red agent, web scanner |
+| `live/` | the always-on monitor (`monitor.py`: watch, trigger, settle, investigate, dedupe) and the signed n8n notifier (`notify.py`); docs/LIVE.md |
+| `agentsvc/` | the agent API: `live_svc.py` (live monitor API), `app.py`, `demo_svc.py` (the live demo), `triage_svc.py` (upload triage), `replay_svc.py` (replay, controller comparison), `hybrid_svc.py`, Red agent, web scanner |
 | `integrity/` | hash-chained signed audit log, signed change tickets |
 | `connectors/`, `bundle.py` | convert an outside testbed or dataset into a benchmark bundle (`bundles/`) |
 
@@ -65,7 +66,7 @@ Each `results*/` folder records the command that produced it (`run_info.json`); 
 ## Documentation (`docs/`)
 
 BENCHMARK (design, numbers) · LIMITATIONS (read before citing any number) · CHANGELOG-ENGINE (v0-v3) · HANDOFF (continuing the work, gotchas) · CONFIG / ADAPTERS (your own plant) ·
-DEMO (script for a live demo) · OPENPLC (real controller, comparison) · HYBRID (LangGraph + LLM, guardrails, measured results) · CYBICS (third-party testbed) · AUDIT / TICKETS (signed logs and tickets) · SITES (two-service deployment) · PAPER_OUTLINE.
+DEMO (script for a live demo) · LIVE (always-on monitor, n8n alerts) · OPENPLC (real controller, comparison) · HYBRID (LangGraph + LLM, guardrails, measured results) · CYBICS (third-party testbed) · AUDIT / TICKETS (signed logs and tickets) · SITES (two-service deployment) · PAPER_OUTLINE.
 `paper/` holds the draft and `scenario_freeze.txt` (hashes and a dated log of what was seen before each run).
 
 ## Other

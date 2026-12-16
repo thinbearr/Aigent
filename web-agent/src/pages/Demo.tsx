@@ -8,7 +8,7 @@ const STAGES = [["prepare", "Get ready"], ["scenario", "Scenario happens"], ["wa
 const STAGES_REPLAY = [["loading", "Load the recording"], ["playing", "Logs play back"], ["investigate", "Agent investigates"], ["done", "Verdict"]];
 
 /* ───────────── process chart (any variable) ───────────── */
-const METRICS: Record<string, { label: string; unit: string; key: string; target?: string; lo: number; hi: number; normal: [number, number]; lines: [number, string, string][] }> = {
+export const METRICS: Record<string, { label: string; unit: string; key: string; target?: string; lo: number; hi: number; normal: [number, number]; lines: [number, string, string][] }> = {
   temperature: { label: "Temperature", unit: "°C", key: "temperature", target: "temp_sp", lo: 60, hi: 100, normal: [60, 80], lines: [[85, "Warning level", "#E07A1C"], [95, "Safety shutdown", "#D8381C"]] },
   level: { label: "Tank level", unit: "%", key: "level", lo: 0, hi: 100, normal: [30, 85], lines: [[90, "Too full", "#E07A1C"], [20, "Too empty", "#E07A1C"]] },
   conveyor_speed: { label: "Conveyor speed", unit: " m/s", key: "conveyor_speed", target: "conveyor_sp", lo: 0, hi: 2.2, normal: [0.8, 1.2], lines: [[1.5, "Warning level", "#E07A1C"]] },
@@ -16,7 +16,7 @@ const METRICS: Record<string, { label: string; unit: string; key: string; target
   motor_current: { label: "Conveyor motor load", unit: " A", key: "motor_current", lo: 0, hi: 16, normal: [0, 12], lines: [[13.5, "Warning level", "#E07A1C"]] },
 };
 
-function Chart({ samples, mark, metric }: { samples: any[]; mark?: number | null; metric: string }) {
+export function Chart({ samples, mark, metric }: { samples: any[]; mark?: number | null; metric: string }) {
   const M = METRICS[metric];
   const W = 700, H = 210, L = 48, R = 12, T = 10, B = 24;
   const maxT = Math.max(30, ...samples.map((s) => s.t));
