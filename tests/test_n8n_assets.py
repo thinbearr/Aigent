@@ -1,4 +1,4 @@
-"""The optional n8n files are well-formed, wired end to end, loopback-only, and match what the notifier sends. (They are NOT tested against a real n8n.)"""
+"""The optional n8n files are well-formed, wired end to end, loopback-only, and match what the notifier sends. (The real n8n is exercised by tests/test_n8n_real.py when it is running.)"""
 import json
 from pathlib import Path
 

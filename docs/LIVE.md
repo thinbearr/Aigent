@@ -22,14 +22,15 @@ python scripts/fake_n8n.py               # a stand-in for n8n (no Docker), print
 On the Live page choose something under "Make something happen" and press the button. The plant changes directly; the monitor is not told. Normal work stays quiet. An attack appears under "What the agent found by itself" within about 10 seconds, with the plain-English summary and Ask why, and the owner's message appears under "What the owner received".
 `cyberarena demo check` pauses the monitor around its own pre-flight attack, so it does not page anyone, and leaves the plant normal.
 
-## The real n8n (optional, NOT tested against a real n8n)
-I (the assistant) did not install or start n8n. The files below follow n8n's documented formats but have **never run**; the demo was verified with `scripts/fake_n8n.py`, which does what the workflow does. To try the real thing:
+## The real n8n (optional; tested 2026-12-17 against n8n 3.6.5 on Docker Desktop, Windows)
+Run end to end against a real n8n: a signed test message and a real detected incident (scenario 5, "Attack from the office all the way down") both reached the MailHog inbox as emails, n8n called back and the Live page showed "confirmed by n8n"; a cleared approved change was correctly not sent; unsigned, stale (1 hour old) and tampered messages were rejected by the workflow (`tests/test_n8n_real.py`, skipped automatically when n8n is not running). `scripts/fake_n8n.py` remains the no-Docker stand-in. To use the real thing:
 ```bash
 docker compose -f docker-compose.n8n.yml up -d       # n8n on localhost:5678 and a local mail inbox (MailHog) on localhost:8025; downloads the images
 scripts/n8n_setup.sh                                  # imports the mail credential and the workflow, activates it
 ```
 Then press "Send a test message" on the Live page and read it at http://localhost:8025. The workflow: webhook (raw body) -> verify the HMAC signature and write the message -> email the owner -> tell CyberArena it arrived -> answer the webhook. Add Slack, Telegram or WhatsApp nodes next to the email node to reach the owner elsewhere.
-If something differs from what n8n expects (node versions change), build the same five-step workflow by hand from `n8n/cyberarena-alerts.workflow.json`; the Code node is the only part that matters.
+If a future n8n version differs from what it expects (node versions change), build the same five-step workflow by hand from `n8n/cyberarena-alerts.workflow.json`; the Code node is the only part that matters.
+Found while testing on 3.6.5 and fixed in `scripts/n8n_setup.sh`: `/healthz` answers before n8n's database migrations finish, so the script waits on `/healthz/readiness` (importing earlier crashed with a migration error); `update:workflow --active` is deprecated, so it uses `publish:workflow` and falls back to the old command; Git Bash on Windows rewrote `/files/...` paths (`MSYS_NO_PATHCONV=1`). n8n logs a deprecation note for `WEBHOOK_URL` (it still works). Run `python -m pytest tests/test_n8n_real.py` with the containers up to repeat the check.
 The acknowledgement step calls back to the agent at `host.docker.internal:8200`; that works on Docker Desktop (Mac, Windows) and needs a host-gateway setup on Linux. It is optional: without it alerts still reach the owner, only the "confirmed by n8n" chip is missing.
 
 ## Safety design
@@ -54,4 +55,4 @@ The acknowledgement step calls back to the agent at `host.docker.internal:8200`;
 API: `GET /agent/live/status`, `/feed`, `/alerts/{id}`; `POST /agent/live/start`, `/stop`, `/config`, `/test-notify`, `/trigger`, `/ack`.
 
 ## Limits
-One plant; the trigger rules are the project's detection rules (not a validated production detector); the monitor adds no new accuracy claim: its verdicts are the engine's, measured elsewhere (docs/BENCHMARK.md); about 8 seconds from trigger to message by design (the settle time); the real n8n workflow is untested; the duplicate cooldown can hide a second, different incident on the same asset inside a minute if the evidence looks alike; everything is simulated.
+One plant; the trigger rules are the project's detection rules (not a validated production detector); the monitor adds no new accuracy claim: its verdicts are the engine's, measured elsewhere (docs/BENCHMARK.md); about 8 seconds from trigger to message by design (the settle time); the real n8n workflow was tested on one machine and one n8n version (3.6.5) with a local MailHog inbox only; no Slack, Telegram or WhatsApp node has been tried; the duplicate cooldown can hide a second, different incident on the same asset inside a minute if the evidence looks alike; everything is simulated.
