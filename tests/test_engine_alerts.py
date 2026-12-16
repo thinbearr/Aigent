@@ -1,4 +1,4 @@
-"""Engine v3: Blue reads third-party detector alerts as evidence (v0-v2 never did)."""
+"""Engine v2a (the alert-reading fix): Blue reads third-party detector alerts as evidence (v0-v2 never did)."""
 from pathlib import Path
 
 import pytest
@@ -23,13 +23,13 @@ def _t01():
     raise AssertionError("T01 missing")
 
 
-def test_alert_is_evidence_only_in_v3():
+def test_alert_is_evidence_only_in_v2a():
     site, tickets, events = _t01()
     alert = dict(t=events[0]["t"], asset=events[0]["asset"], kind=events[0]["kind"], text="x", triggered=True)
     version.set_engine("v2")
     v2 = systems.system_D(site, tickets, events, alert)
-    version.set_engine("v3")
-    v3 = systems.system_D(site, tickets, events, alert)
+    version.set_engine("v2a")
+    v2a = systems.system_D(site, tickets, events, alert)
     assert not any(e["code"] == "ids_alert" for e in v2["evidence"])
-    assert any(e["code"] == "ids_alert" for e in v3["evidence"])
-    assert v3["incident"] and not v2["incident"]      # the attack hidden in a ticketed window is no longer cleared
+    assert any(e["code"] == "ids_alert" for e in v2a["evidence"])
+    assert v2a["incident"] and not v2["incident"]      # the attack hidden in a ticketed window is no longer cleared

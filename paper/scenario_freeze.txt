@@ -195,3 +195,12 @@ Diagnosis on H2 (descriptive only, not used for tuning): the LLM fixes H2A04 (a 
 operator setpoint nudge that needs no ticket under site policy; engine 5/5, LLM 0/5) because it is not told the site's policy; both fail H2A05, H2B05, H2B08 (known engine defects).
 Because H2 has now been seen for the hybrid, any redesigned hybrid (e.g. site policy in the prompt, another model) needs a NEW held-out set before any claim. LLM answers: results-hybrid/;
 analysis: results-hybrid/analysis.md.
+
+ADDENDUM 16 (rename, written on the hybrid/UI branch before merging critic-v6) - 2026-12-16T19:45:47+0530
+Names that collide with the critic-v6 branch were renamed on THIS branch, so that neither side's recorded results change meaning:
+  engine "v3" (Blue also reads third-party detector alerts)   ->  engine "v2a" (= v2 + that fix; gate: version.alerts())
+  set "H3" (8 detector-alert families, 40 cases)              ->  set "HD"   (file families_hd.py, results-hd/; family keys inside are still H3A01..H3B04 because the key seeds the RNG)
+  results-h3/{v2,v3}  -> results-hd/{v2,v2a};  results-cybics-v3 -> results-cybics-v2a;  results-hygrid-v3 -> results-hygrid-v2a;  results-hybrid/setH3.json -> setHD.json
+Addenda 10 to 15 above this one were written before the rename and use the old names; read "v3" there as "v2a" and "H3" as "HD". No scenario or engine behaviour changed: the renamed
+families file is byte-identical (sha256 70717f4b4eafdc82...), v2a gives the verdicts the old v3 gave. Files edited for the rename (hashes of the edited files are NOT carried over):
+version.py, investigate.py (one condition), cli.py, generate.py, summary.py, scripts/hybrid_collect.py (new --engine option), tests, docs.

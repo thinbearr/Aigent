@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-SETS = {"1": ROOT / "results/cases", "H": ROOT / "results-h/v1/cases", "H2": ROOT / "results-h2/v2/cases", "H3": ROOT / "results-h3/cases"}
+SETS = {"1": ROOT / "results/cases", "H": ROOT / "results-h/v1/cases", "H2": ROOT / "results-h2/v2/cases", "HD": ROOT / "results-hd/cases"}
 
 
 def main():
@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--set", required=True, choices=list(SETS))
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--engine", default="v2a", help="engine version the deterministic part runs under (v2a = the version the first collection used)")
     a = ap.parse_args()
 
     from cyberarena import envfile, hybrid
@@ -33,7 +34,7 @@ def main():
     from cyberarena.hybrid.config import HybridConfig
     envfile.load()
     llm.set_narration(False)
-    version.set_engine("v3")
+    version.set_engine(a.engine)
     site = sitemod.load(runner.KAVERI_SITE)
     default_cfg = HybridConfig.from_env()
     all_cfg = HybridConfig(band_lo=0.0, band_hi=1.0, max_calls=10 ** 6, redact=default_cfg.redact, model=default_cfg.model)    # ask the LLM about every case

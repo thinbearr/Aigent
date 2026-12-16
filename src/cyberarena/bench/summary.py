@@ -25,9 +25,9 @@ RUNS = [
     ("set H2 (16 families)", "H2", "v0", "results-h2/v0", "held-out"),
     ("set H2 (16 families)", "H2", "v1", "results-h2/v1", "held-out"),
     ("set H2 (16 families)", "H2", "v2", "results-h2/v2", "held-out"),
-    # set H3 (detector alerts) was written AFTER the defect behind v3 was diagnosed, to exercise it: not a clean generalisation test
-    ("set H3 (8 families, detector alerts)", "H3", "v2", "results-h3/v2", "targeted"),
-    ("set H3 (8 families, detector alerts)", "H3", "v3", "results-h3/v3", "targeted"),
+    # set HD (detector alerts) was written AFTER the defect behind v2a was diagnosed, to exercise it: not a clean generalisation test
+    ("set HD (8 families, detector alerts)", "HD", "v2", "results-hd/v2", "targeted"),
+    ("set HD (8 families, detector alerts)", "HD", "v2a", "results-hd/v2a", "targeted"),
 ]
 CLEAN = [("H", "v1", "results-h/v1"), ("H2", "v2", "results-h2/v2")]      # each set paired with the newest engine it was frozen against
 

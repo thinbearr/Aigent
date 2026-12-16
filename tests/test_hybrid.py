@@ -13,7 +13,7 @@ from cyberarena.hybrid.config import HybridConfig                           # no
 from cyberarena.hybrid.redact import Redactor                               # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CASES = ROOT / "results-h3" / "cases" / "seed-1"
+CASES = ROOT / "results-hd" / "cases" / "seed-1"
 CFG = HybridConfig(enabled=True)
 
 
@@ -23,7 +23,7 @@ def _clean(monkeypatch):
     adjudicator.reset_state()
     adjudicator.set_llm(None)
     old = version.engine()
-    version.set_engine("v3")
+    version.set_engine("v2a")
     yield
     adjudicator.set_llm(None)
     version.set_engine(old)

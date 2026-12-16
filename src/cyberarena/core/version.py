@@ -9,20 +9,20 @@ v2  v1 plus fixes/checks added after the held-out set H exposed them (see docs/C
       4. a ticket approved by the person who executes it does not vouch for the change (separation of duties);
       5. a ticketed change that arrives from outside the plant network does not inherit the ticket's credit;
       6. a ticket that lists approved parameters does not cover a parameter it does not list.
-v3  v2 plus one fix found while examining the CybICS miss (docs/CHANGELOG-ENGINE.md):
+v2a v2 plus one fix found while examining the CybICS miss (docs/CHANGELOG-ENGINE.md):
       7. Blue reads third-party detector alerts (events of kind 'alert') as evidence. In v0-v2 that kind was missing from the source
          priority lists, so a detector's alert was never scored.
-Select with the environment variable CYBERARENA_ENGINE=v0|v1|v2|v3 (default v3) or `cyberarena bench --engine v0`.
+Select with the environment variable CYBERARENA_ENGINE=v0|v1|v2|v2a (default v2a) or `cyberarena bench --engine v0`.
 """
 import os
 
-_engine = os.environ.get("CYBERARENA_ENGINE", "v3")
+_engine = os.environ.get("CYBERARENA_ENGINE", "v2a")
 
 
 def set_engine(v: str):
     global _engine
-    if v not in ("v0", "v1", "v2", "v3"):
-        raise ValueError("engine must be v0, v1, v2 or v3")
+    if v not in ("v0", "v1", "v2", "v2a"):
+        raise ValueError("engine must be v0, v1, v2 or v2a")
     _engine = v
 
 
@@ -32,13 +32,14 @@ def engine() -> str:
 
 def v1() -> bool:
     """True for v1 and every later version (fixes accumulate)."""
-    return _engine in ("v1", "v2", "v3")
+    return _engine in ("v1", "v2", "v2a")
 
 
 def v2() -> bool:
-    """True for v2 and v3."""
-    return _engine in ("v2", "v3")
+    """True for v2 and v2a."""
+    return _engine in ("v2", "v2a")
 
 
-def v3() -> bool:
-    return _engine == "v3"
+def alerts() -> bool:
+    """Blue also reads third-party detector alerts (the alert-reading fix)."""
+    return _engine == "v2a"
