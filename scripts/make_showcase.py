@@ -147,7 +147,19 @@ def main():
         miss = sorted({r["family"] for r in sub if not r["ok"]})
         abl.append((label, 100 * sum(r["ok"] for r in sub) / len(sub), 100 * sum(r["pred"] for r in att) / len(att),
                     100 * sum(r["pred"] for r in ben) / len(ben), ", ".join(miss) or "none"))
-    page = render(M, n_cases, len(fams), acc_case, acc_fam, ben_case, ben_fam, per, per_set, cards, abl)
+    def fz(d, sysname="D"):
+        sub = [dict(r, attack=r["truth_attack"] in TRUE, pred=r["predicted_incident"] in TRUE, ok=r["correct"] in TRUE)
+               for r in csv.DictReader(open(ROOT / d / "cases.csv", encoding="utf8")) if r["system"] == sysname]
+        att = [r for r in sub if r["attack"]]
+        ben = [r for r in sub if not r["attack"]]
+        return (len(sub), 100 * sum(r["ok"] for r in sub) / len(sub), 100 * sum(r["pred"] for r in att) / len(att),
+                100 * sum(r["pred"] for r in ben) / len(ben), sum(r["attack"] and not r["pred"] for r in sub), sum((not r["attack"]) and r["pred"] for r in sub))
+    fuzz = [("Rule-based detector", fz("results-fz2/v6", "A")), ("Agents without Critic", fz("results-fz2/v6", "C")),
+            ("Critic v4", fz("results-fz2/v4")), ("Critic v5", fz("results-fz2/v5")), ("Critic v6", fz("results-fz2/v6")),
+            ("v6 with safety off", fz("results-fz2/ablation/off_safety")), ("v6 with role off", fz("results-fz2/ablation/off_role")),
+            ("v6 with both off (= v5)", fz("results-fz2/ablation/off_safety_role"))]
+    fz1 = (fz("results-fz1/v5"), fz("results-fz1/v6"))
+    page = render(M, n_cases, len(fams), acc_case, acc_fam, ben_case, ben_fam, per, per_set, cards, abl, fuzz, fz1)
     out = ROOT / "docs" / "showcase" / "critic-showcase.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf8")
@@ -203,7 +215,7 @@ def card(c):
             f'<ul class="alts">{alts}</ul>' + (f'<p class="why"><b>What went wrong.</b> {E(EXTRA[fam])}</p>' if fam in EXTRA else "") + '</article>')
 
 
-def render(M, n, nf, acc_case, acc_fam, ben_case, ben_fam, per, per_set, cards, abl):
+def render(M, n, nf, acc_case, acc_fam, ben_case, ben_fam, per, per_set, cards, abl, fuzz, fz1):
     fa = {s: pct(M[s]["fa"]) for s in "ACD"}
     rec = {s: pct(M[s]["rec"]) for s in "ACD"}
     acc = {s: pct(M[s]["acc"]) for s in "ACD"}
@@ -281,11 +293,23 @@ filter in front of a human, not a replacement for one.</p></div>
 (it is covered by a regression test on a set-H4 case instead). H5 was written to probe each upgrade on new actors, hosts and values, so a perfect score here shows the
 upgrades work on new instances of those ideas. It is not an estimate of real-world accuracy.</p></div>
 
-<h2>6. The Critic reasoning on real cases</h2>
+<h2>6. Stress test: policy-conformance fuzzing</h2>
+<div class="panel"><p>We wrote the Critic's policy down (nine rules: valid ticket, right holder, right change type, value within the ticket, MFA on remote access, engineering host for logic downloads,
+no compromise signals, no self-approval, no network safety bypass) and generated cases from combinations of those factors that nobody wrote by hand. Ground truth comes from the written policy.
+Development set FZ1 ({fz1[0][0]} cases) was used to find bugs; test set FZ2 ({fuzz[4][1][0]} cases) was frozen before v6 ran.</p>
+<table><tr><th>On the clean test set FZ2</th><th>Accuracy</th><th>Recall</th><th>False alarms</th><th>Missed attacks</th><th>False alarm count</th></tr>
+{''.join(f"<tr><td>{a}</td><td>{b[1]:.0f}%</td><td>{b[2]:.0f}%</td><td>{b[3]:.0f}%</td><td>{b[4]}</td><td>{b[5]}</td></tr>" for a, b in fuzz)}</table>
+<p><b>What the fuzzer found.</b> On FZ1, v5 followed the policy on {fz1[0][1]:.0f}% of cases and missed {fz1[0][4]} attacks. Most were physical key-switch safety bypasses: the engine never checked them against a
+safety-interlock ticket, so with no ticket, an expired one or a self-approved one, the "authorised role" credit still cleared them. Engine v6 fixes that, and a second rule (role alone does not excuse an
+unticketed change by a non-operator). The ablation shows the two upgrades interact: the role rule alone makes false alarms jump to {fuzz[5][1][3]:.0f}% on legitimate safety work, so both are needed.</p>
+<p class="note"><b>What this does and does not show.</b> It shows the Critic behaves consistently with its written policy across hundreds of unseen combinations, and that the fuzzer finds real defects (a safety gap).
+It does not show the policy is right in the real world, and FZ2 shares its factor space with FZ1. A perfect score here is a consistency result, not an accuracy estimate.</p></div>
+
+<h2>7. The Critic reasoning on real cases</h2>
 <p class="sub">Each trace is produced live by running the triage tool on a stored benchmark case. Weights above zero push towards "attack", below zero towards "authorised work".</p>
 {''.join(card(c) for c in cards)}
 
-<h2>7. How we keep ourselves honest</h2>
+<h2>8. How we keep ourselves honest</h2>
 <div class="panel honest"><ul>
 <li><b>We caught ourselves over-fitting.</b> After engine v3 failed on set H3, we built v4 and its score on H3 rose (69% to 81% accuracy, recall 50% to 75%). On a <i>fresh</i> set (H4) written beforehand, v4 scored the same as v3 (62% / 50% / 25%). That H3 gain was partly fit to H3, which is exactly why every claim above uses sets frozen before the engine ran.</li>
 <li><b>Set H5 is favourable by construction.</b> Engine v5 scored 100% / 100% / 0% on H5 (24 families, frozen before it ran), but the families were written to probe each upgrade, so read it as

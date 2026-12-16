@@ -154,6 +154,12 @@ scored 100% / 100% / 0% against 79% / 100% / 42% for the same agents without it,
 Say it carefully: "H5 was written to probe each upgrade, so it shows the upgrades work on new instances of those ideas; it is not an accuracy estimate for real attacks."
 Do not quote v5 on H3 or H4 (development sets). Select with `CYBERARENA_ENGINE=v5`; v5 is not the default on this branch's demo.
 
+**Engine v6 and policy-conformance fuzzing (the last upgrade):** we wrote the Critic's policy down (nine rules) and generated 300 + 300 cases from combinations nobody wrote by hand, with
+ground truth from the written policy. The fuzzer found a real safety gap: key-switch safety bypasses were never checked against a safety-interlock ticket (29 of 39 missed attacks on the development set).
+Engine v6 fixes it. On the clean frozen test set FZ2 (300 cases): v6 100% / 100% / 0%, against 89 / 82 / 0 for v5, 79 / 65 / 0 for v4, 65 / 71 / 44 for agents without the Critic and 62 / 100 / 100 for the rule-based detector.
+Say it carefully: "this shows the Critic follows its written policy across combinations we did not hand-write, and that the fuzzer finds real defects. It does not show the policy is right in the real world."
+Both upgrades are needed (ablation: either one alone breaks something). Do not call it "unprecedented": we have not surveyed the literature.
+
 ## 8. Slide outline (about 8 slides)
 
 1. Problem: alerts that are really approved maintenance.

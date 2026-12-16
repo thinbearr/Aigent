@@ -25,7 +25,7 @@ def _setup_env(db_path: str):
 
 
 def families_hash(set_name: str = "main") -> str:
-    p = Path(__file__).with_name({"main": "families.py", "h": "families_h.py", "h2": "families_h2.py", "h3": "families_h3.py", "h4": "families_h4.py", "h5": "families_h5.py"}[set_name])
+    p = Path(__file__).with_name({"main": "families.py", "h": "families_h.py", "h2": "families_h2.py", "h3": "families_h3.py", "h4": "families_h4.py", "h5": "families_h5.py", "fz1": "families_fuzz.py", "fz2": "families_fuzz.py"}[set_name])
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -64,8 +64,8 @@ def generate(out_dir: str | Path, seeds=(1,), keys=None, preset="all_vulnerable"
     out_dir.mkdir(parents=True, exist_ok=True)
     from .kaveri import flags, runtime, seed as seedmod
     from .kaveri.plant.sim import plant
-    from . import families, families_h, families_h2, families_h3, families_h4, families_h5
-    registry = {"main": families.REGISTRY, "h": families_h.REGISTRY, "h2": families_h2.REGISTRY, "h3": families_h3.REGISTRY, "h4": families_h4.REGISTRY, "h5": families_h5.REGISTRY}[family_set]
+    from . import families, families_h, families_h2, families_h3, families_h4, families_h5, families_fuzz
+    registry = {"main": families.REGISTRY, "h": families_h.REGISTRY, "h2": families_h2.REGISTRY, "h3": families_h3.REGISTRY, "h4": families_h4.REGISTRY, "h5": families_h5.REGISTRY, "fz1": families_fuzz.FZ1, "fz2": families_fuzz.FZ2}[family_set]
 
     seedmod.init_database()
     runtime.PAUSE_NOISE.set()

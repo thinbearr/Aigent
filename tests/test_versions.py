@@ -104,3 +104,37 @@ def test_v5_each_upgrade_can_be_switched_off(monkeypatch, fam, feature):
 def test_v5_does_not_flag_benign_cases_built_to_trip_its_new_rules(fam):
     c = _case("results-h5", "cases", "seed-1", fam)
     assert _d(c, "v5") is False
+
+
+# ───────────── v6 (found by policy-conformance fuzzing; dev set FZ1, clean test FZ2)
+def test_v6_checks_a_key_switch_safety_bypass_against_a_safety_ticket():
+    c = _case("results-h3", "cases", "seed-1", "H3A08")      # a setpoint ticket, then a key-switch bypass: the ticket does not authorise it
+    assert _d(c, "v5") is False
+    assert _d(c, "v6") is True
+
+
+@pytest.mark.parametrize("fam", ["H4B01", "H5B05"])
+def test_v6_still_clears_a_legitimate_safety_interlock_bypass(fam):
+    sets = {"H4B01": ("results-h4", "cases"), "H5B05": ("results-h5", "cases")}
+    c = _case(*sets[fam], "seed-1", fam)
+    assert _d(c, "v6") is False
+
+
+def test_v6_upgrades_can_be_switched_off(monkeypatch):
+    c = _case("results-h3", "cases", "seed-1", "H3A08")
+    monkeypatch.setenv("CYBERARENA_V6_OFF", "safety,role")
+    assert _d(c, "v6") is False          # both off = v5 behaviour
+    monkeypatch.setenv("CYBERARENA_V6_OFF", "safety")
+    assert _d(c, "v6") is True           # the role upgrade alone still catches it (the two upgrades interact, see the FZ2 ablation)
+    monkeypatch.delenv("CYBERARENA_V6_OFF")
+    assert _d(c, "v6") is True
+
+
+def test_fuzz_oracle_is_consistent_with_its_declared_policy():
+    from cyberarena.range import families_fuzz as F
+    base = dict(ticket="match", window="active", holder="actor", selfapp=False, action="setpoint", value="le",
+                source="eng-ws-01", remote="mfa", foot="none", actor="s.iyer")
+    assert F.oracle(base) == (False, [])
+    for key, bad in (("window", "expired"), ("holder", "other"), ("selfapp", True), ("value", "gt"), ("remote", "nomfa"), ("foot", "script"), ("ticket", "none")):
+        assert F.oracle({**base, key: bad})[0] is True
+    assert F.oracle({**base, "action": "logic", "source": "hmi-01"})[1] == ["P6"]

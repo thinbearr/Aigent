@@ -257,6 +257,31 @@ def critic_stage(run):
             run.add_evidence("Blue", "scope_within", -0.5, f"Every parameter the ticket lists is within its approved value ({r['ticket']})", source="check")
         run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
     m = res.get("maintenance") or {}
+    if version.feature6("safety") and book.has("safety_bypass"):
+        # v6: a safety bypass is backed by a safety-interlock ticket or it is unauthorised, wherever the bypass happens
+        from .schema import parse_ts
+        sev = [e for e in run.events if e["kind"] == "config" and e["attrs"].get("param") == "sis_bypass"
+               and not e["attrs"].get("blocked") and not e["attrs"].get("baseline")]
+        if sev:
+            who, when = sev[-1]["user"], parse_ts(sev[-1]["t"])
+            held = [x for x in run.tickets.tickets if x.valid and x.change_type == "safety_interlock" and x.assigned_to == who and x.start <= when <= x.end]
+            sound = [x for x in held if x.approved_by and x.approved_by != x.assigned_to]
+            if sound:
+                run.add_evidence("Blue", "safety_ticket_valid", -1.5,
+                                 f"{who} holds safety-interlock ticket {sound[0].id} for this window, approved by {sound[0].approved_by}", source="check")
+            else:
+                why = ("only a self-approved safety ticket" if held else "no safety-interlock ticket held by this person for this window")
+                run.add_evidence("Blue", "safety_bypass_unauthorised", 2.0,
+                                 f"The safety bypass set by {who} is not backed by a valid safety-interlock ticket ({why}); the physical key switch is not an authorisation",
+                                 source="check")
+            run.hypothesis("Blue", f"Confidence of a malicious incident is now {book.confidence:.2f}")
+    if version.feature6("role") and not m.get("found"):
+        au = res.get("authorization") or {}
+        changed = book.has("plc_config_change") or book.has("plc_logic_change") or book.has("safety_bypass")
+        if au.get("authorized") and not au.get("ticket") and changed and user not in (run.site.routine.get("operators") or []):
+            run.add_evidence("Blue", "role_is_not_a_ticket", 1.0,
+                             f"{user} ({au.get('role')}) is authorised for the asset by role, but a change by anyone other than a routine operator needs a ticket and none covers it",
+                             source="check")
     if version.v2() and m.get("found") and not book.has("scope_exceeded"):
         mine = [e for e in run.events if e["kind"] == "config" and (e["dst"] or e["asset"]) == asset and (not user or e["user"] == user)
                 and not e["attrs"].get("blocked") and not e["attrs"].get("baseline")]

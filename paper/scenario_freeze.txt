@@ -189,3 +189,21 @@ d31d86c34d171ffff5bcaa62e9e1f43e00140909ec7bf1bc13a590f2c3ba1af6  src/cyberarena
 d31c8482c4cc9dd8725c7934c5288062dcf3092e864def9ef50a46efea7ef686  src/cyberarena/core/normalise.py
 f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
 49f2a6f056215d03cd0297edceb42cbb1e0500eccffee0e639dc4a753fccd0ed  results-h5/cases (all events.jsonl, tickets.csv, truth.json, path-sorted)
+
+ADDENDUM 13 - 2026-12-16T18:24:09+05:30
+Policy-conformance fuzzing and engine v6, frozen BEFORE v6 (or any engine) was scored on fuzz set FZ2.
+families_fuzz.py generates cases whose ground truth comes from a WRITTEN policy (P1-P9, declared in the file), not from an author's judgement. It measures consistency with
+the declared policy, not real-world truth. FZ1 (seed 101, 300 cases: 195 attack / 105 benign) is the DEVELOPMENT set: I read its v5 failures (87/80/0 accuracy/recall/false alarms;
+39 missed attacks, 29 of them key-switch safety bypasses never checked against a safety-interlock ticket) and built v6 (items 19 safety, 20 role). v6 on FZ1 scores 100/99/0 and that is POST HOC.
+v6 does not change v0-v5 behaviour; v5 vs v6 on sets 1, H, H2, H3, H4, H5 showed no regression (H3 improved 88 to 94 through its safety-bypass case). 
+FZ2 (seed 202, 300 cases: 185 attack / 115 benign) was generated without scoring any system on it. I did not look at any FZ2 verdict.
+Hashes (LF-normalised):
+b81db5b73036242881012e5abcdb741eb0b118089367ea7444d3d39dd33df03b  src/cyberarena/range/families_fuzz.py
+7092a9183f8b30acb23004b01f1d285eaae51f1fff87edab06123e4efd4ee223  src/cyberarena/core/version.py
+3dacde320e59d010a87cc629fe564c5315492cba07e42ba1d4f0b0d8c9b7dc32  src/cyberarena/core/gateway.py
+9122f96ad41a226e85f4ba40fa3eb49c0932bbe89343c5d99f93854db88e5e37  src/cyberarena/core/investigate.py
+02cb33004a93ff86584fe2b63764f9b3a71f556fa4cc8c8c58defefbe9835937  src/cyberarena/core/tickets.py
+d31c8482c4cc9dd8725c7934c5288062dcf3092e864def9ef50a46efea7ef686  src/cyberarena/core/normalise.py
+f4e20f7cee6168b32c4c00b2ad85afc01804a91ceef0943c3c4bc6d9055f2227  src/cyberarena/core/evidence.py
+4e683eee686879fa5b02a5a0f034152c672a6bc1cbb891dc020e00abd91ec449  src/cyberarena/core/site.py
+c8063005ce362382bf1c704d0ffe8f62df80784e2f3200fc0c9b09c0d5262de8  results-fz2/cases (900 files: all events.jsonl, tickets.csv, truth.json, path-sorted)

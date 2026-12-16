@@ -1,6 +1,6 @@
 # Engine versions
 
-Select with `--engine v0|v1|v2|v3|v4|v5` (bench, robust) or `CYBERARENA_ENGINE` (default v2). All six stay in the code so every
+Select with `--engine v0|v1|v2|v3|v4|v5|v6` (bench, robust) or `CYBERARENA_ENGINE` (default v2). All seven stay in the code so every
 published number can be regenerated exactly. Hashes and dates: `paper/scenario_freeze.txt`.
 
 | Version | Built after seeing | Changes | Clean test (frozen before this version ran) |
@@ -11,6 +11,7 @@ published number can be regenerated exactly. Hashes and dates: `paper/scenario_f
 | v3 | set H2 failures | 7. a ticket with no change type and no values covers only its own asset, not its aliases; 8. a write that restores the value the user's first write replaced (a revert) is not judged against the ticket's "to" value; 9. a ticket that approves a value outside the site's engineering limits does not vouch for the change; 10. with no change or login event, the Critic asks about the asset a ticket covers among the events; plus: an outside contractor's ticket for another asset no longer earns the full "holds a ticket for this asset" credit | set H3 |
 | v4 | set H3 failures | 11. a ticket offsets only the attack evidence its change type explains (a setpoint ticket does not explain a coil write, safety bypass, logic download or MFA-less remote login); the unexplained share of the ticket's credit is withdrawn; 12. a parameter write the ticket does not list is beyond the ticket; 13. a ticket held by someone else weighs 2.0 against a person who holds none (was 0.5) | set H4 |
 | v5 | sets H3 and H4 failures (their development sets) | 14. revert: a revert needs an earlier, different write (a no-op write is not a revert); 15. foothold: default-credential logins, suspicious scripts and a safety bypass the ticket does not cover withdraw the ticket's whole credit; 16. mfa: a remote login without MFA is never excused by a ticket; 17. source: a logic download from a host that is not an engineering workstation is evidence against the change; plus a report-only flag "analyst review advised" for confidence 0.45-0.60 | set H5 |
+| v6 | fuzz set FZ1 failures (its development set) | 19. safety: a safety bypass must be backed by a valid safety-interlock ticket (held by the actor, open window, not self-approved), wherever it happens; without one it is strong evidence and the role credit is withdrawn; 20. role: authorisation by role alone does not excuse an unticketed change by anyone but a routine operator | fuzz set FZ2 |
 
 ## Known defects not fixed (found on set H2, the clean test of v2)
 
@@ -101,3 +102,29 @@ Pooled over every clean held-out set, each scored with the engine it was frozen 
 
 Not implemented (still open): per-user behaviour baselines, physical command-vs-response consistency, learned weights, graded ticket credit, ticket creation-time provenance.
 Fixing anything further is a new engine version on a fresh set H6, not a change to v5.
+
+## v6 and policy-conformance fuzzing (2026-12-16)
+
+`src/cyberarena/range/families_fuzz.py` generates cases from combinations of ticket type, window, holder, action, source host, MFA and foothold signals, with ground truth from a
+**written policy (P1-P9, declared in the file)**, not from an author's judgement. It measures consistency with that policy, not real-world truth. FZ1 (seed 101, 300 cases) is the
+development set, FZ2 (seed 202, 300 cases) was frozen before v6 ran (`paper/scenario_freeze.txt`, addendum 13).
+
+**What the fuzzer found on FZ1 (v5: 87% accuracy, 80% recall, 0% false alarms; 39 missed attacks):** 29 were physical key-switch safety bypasses. The engine never checked a bypass against a
+safety-interlock ticket (a ticket on the PLC never matched the bypass on the safety system), so with no ticket, an expired one, someone else's or a self-approved one, the "user is authorised by role"
+credit (-1.0) pulled confidence from 0.70 to 0.57, just under the 0.60 threshold. Benign safety work only passed by luck of the weights.
+
+v6 fixes this (`safety`) and adds `role`. v6 on FZ1 is post hoc (100% / 99% / 0%). **Clean result on FZ2, scored once:**
+
+| System | Accuracy | Recall | False alarms | Missed attacks |
+|---|---|---|---|---|
+| A rule-based | 62% | 100% | 100% | 0 |
+| C agents, no Critic | 65% | 71% | 44% | 54 |
+| D v4 | 79% | 65% | 0% | 64 |
+| D v5 | 89% | 82% | 0% | 34 |
+| **D v6** | **100%** | **100%** | **0%** | **0** |
+
+Ablation on FZ2 (`results-fz2/ablation/`): safety off -> 85 / 99 / 38 (false alarms jump: the role rule alone flags legitimate safety work); role off -> 95 / 91 / 0; both off reproduces v5.
+**The two upgrades interact and both are needed.** v6 does not change v0-v5 behaviour (checked on stored sets); v5 vs v6 on sets 1, H, H2, H3, H4, H5 shows no regression (H3 improves 88 -> 94 through its safety-bypass case, which is v5's development set so it is not a result).
+
+**Limits:** FZ2 shares its factor space and generator with FZ1, so it tests generalisation across combinations, not across new kinds of attack. A perfect score is a consistency result, not an accuracy estimate.
+Any further engine change needs a new fuzz set (FZ3, new seed) frozen first. Known gaps still open: per-user baselines, command-vs-response consistency, learned weights, graded ticket credit, ticket creation-time provenance.

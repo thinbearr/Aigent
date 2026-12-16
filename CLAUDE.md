@@ -4,17 +4,17 @@ You are continuing a student research project (RVCE, 5th-semester Experiential L
 file first, then `README.md`, `docs/HANDOFF.md`, `docs/LIMITATIONS.md`, `docs/BENCHMARK.md`, and `paper/scenario_freeze.txt`. Everything
 needed to continue is in this repository and in those files.
 
-## READ THIS FIRST: the Critic has been upgraded to engine v5. Use v5.
+## READ THIS FIRST: the Critic has been upgraded to engine v6. Use v6.
 
-This branch (`critic-v5`) carries a much stronger Critic than the one described in older docs. **For all new work and testing, select engine v5**:
+This branch (`critic-v6`) carries a much stronger Critic than the one described in older docs. **For all new work and testing, select engine v6** (v6 includes everything in v5):
 
 ```powershell
-$env:CYBERARENA_ENGINE = "v5"          # services and `cyberarena triage` read this when they start
+$env:CYBERARENA_ENGINE = "v6"          # services and `cyberarena triage` read this when they start
 cyberarena demo up                      # restart the services after setting it; the engine is fixed per process
-cyberarena bench --out results-x --set h5 --engine v5 --seeds 1 2 3 4 5 --systems A C D
+cyberarena bench --out results-x --set h5 --engine v6 --seeds 1 2 3 4 5 --systems A C D
 ```
 
-The code default is still `v2` on purpose (every published number and the verified demo use it). Never assume the default is v5: set it, and say which engine you used.
+The code default is still `v2` on purpose (every published number and the verified demo use it). Never assume the default is v6: set it, and say which engine you used.
 
 ### How the Critic evolved (all versions stay in the code so every number can be regenerated)
 
@@ -26,8 +26,9 @@ The code default is still `v2` on purpose (every published number and the verifi
 | v3 | set H2 failures | documentation tickets do not reach other assets; genuine reverts allowed; tickets approving values beyond engineering limits do not vouch; check the asset a ticket covers; contractor ticket for another asset earns no credit |
 | v4 | set H3 failures | **a ticket explains only what it covers**: the ticket's credit is withdrawn in proportion to evidence its change type cannot explain; any parameter the ticket does not list is out of scope; "ticket held by someone else" weighs 2.0 |
 | **v5** | sets H3 and H4 failures | four switchable upgrades: **revert** (a revert needs an earlier, different write; a no-op write is not one), **foothold** (default-credential login, suspicious script, or a safety bypass the ticket does not cover withdraws the ticket's whole credit), **mfa** (a remote login without MFA is never excused by a ticket), **source** (a logic download from a host that is not an engineering workstation counts against the change); plus a report-only "analyst review advised" flag at confidence 0.45 to 0.60 |
+| **v6** | fuzz set FZ1 failures | **safety** (a safety bypass needs a valid safety-interlock ticket held by the actor, open window, not self-approved, wherever it happens; otherwise it is strong evidence and the role credit is withdrawn), **role** (authorisation by role alone does not excuse an unticketed change by anyone but a routine operator). Switch off with `CYBERARENA_V6_OFF=safety,role`. The two interact: role alone breaks legitimate safety work, so keep both. |
 
-Switch off any v5 upgrade for an ablation: `CYBERARENA_V5_OFF=revert,foothold,mfa,source` (any comma list). Details: `docs/CHANGELOG-ENGINE.md`.
+Switch off any v5 upgrade for an ablation: `CYBERARENA_V5_OFF=revert,foothold,mfa,source` (any comma list); v6 upgrades: `CYBERARENA_V6_OFF=safety,role`. Details: `docs/CHANGELOG-ENGINE.md`.
 
 ### What v5 achieved, and exactly how far to trust it
 
@@ -35,6 +36,10 @@ Switch off any v5 upgrade for an ablation: `CYBERARENA_V5_OFF=revert,foothold,mf
   against 79 / 100 / 42 for the same agents without the Critic, 58 / 100 / 83 for the rule-based detector, and 79 / 58 / 0 for v4.
 - The ablation (`results-h5/ablation/`) shows foothold, mfa and source each fix exactly the families built to test them. **revert changed nothing on H5** (no family exercises it); a regression test covers it on a set-H4 case.
 - **H5 is favourable by construction.** It was written by the same author as the upgrades, not blind, and its attack families probe each upgrade. It shows the upgrades work on new instances of those ideas. It is **not** an estimate of accuracy on unseen real attacks. Never describe 100% as "the Critic's accuracy".
+- **Policy-conformance fuzzing** (`src/cyberarena/range/families_fuzz.py`): cases generated from combinations of ticket type, window, holder, action, source host, MFA and foothold signals, with ground truth from a WRITTEN policy (P1-P9 in the file),
+  not from an author's judgement. It found a real defect: key-switch safety bypasses were never checked against a safety-interlock ticket (v6 `safety`). On the clean frozen test set **FZ2 (300 cases) v6 scored 100% / 100% / 0%**, v5 89 / 82 / 0, v4 79 / 65 / 0,
+  agents without Critic 65 / 71 / 44, rule-based 62 / 100 / 100. FZ1 is v6's development set (post hoc: do not quote). **This is a consistency result with the written policy, not real-world accuracy**: the policy is ours, and FZ2 shares FZ1's factor space.
+  Both v6 upgrades are needed (ablation in `results-fz2/ablation/`).
 - **Sets H3 and H4 are v5's DEVELOPMENT sets.** Do not quote v5's scores on them (88/88/12 and 88/100/25) as results.
 - Pooled over all clean held-out sets (each scored with the engine it was frozen against), see `docs/showcase/critic-showcase.html` (rebuild: `python scripts/make_showcase.py`). The honest pooled picture before H5 was:
   the Critic cuts false alarms sharply (72% rule-based, 40% without Critic, 17% with) at a recall cost (89% to 64%); accuracy was a tie with the no-Critic agents.
@@ -42,7 +47,7 @@ Switch off any v5 upgrade for an ablation: `CYBERARENA_V5_OFF=revert,foothold,mf
 
 ### Rules for changing the engine (non-negotiable)
 
-1. **Never tune on a set you have scored and then quote that score.** Look at failures on development sets (H3, H4, and now H5) to design a change; then write a NEW set (H6) and freeze its hash in `paper/scenario_freeze.txt` BEFORE any system runs on it.
+1. **Never tune on a set you have scored and then quote that score.** Look at failures on development sets (H3, H4, H5, FZ1, and now FZ2) to design a change; then write a NEW set (H6, or a new fuzz seed FZ3) and freeze its hash in `paper/scenario_freeze.txt` BEFORE any system runs on it.
 2. A new engine version is a new `vN` gated by `version.vN()`; never edit v0 to v5 behaviour. After any change re-run v0 to v5 on a stored set and confirm verdicts are identical to the stored `results-*/` (ignore the `seconds` column).
 3. Label scenarios consistently: ticket "approved values" are documented as **maxima** (a benign write never exceeds its ticket value). H4B03 broke this and is documented as inconsistent.
 4. Report failures. Known open problems are listed in `docs/CHANGELOG-ENGINE.md` (per-user baselines, command-vs-response consistency, learned weights, graded ticket credit, ticket creation-time provenance).
@@ -51,7 +56,7 @@ Switch off any v5 upgrade for an ablation: `CYBERARENA_V5_OFF=revert,foothold,mf
 ### Commands you will use
 
 ```powershell
-.\.venv\Scripts\python -m pytest -q                                   # 104 tests; v5 tests are in tests/test_versions.py
+.\.venv\Scripts\python -m pytest -q                                   # 109 tests; v5 and v6 tests are in tests/test_versions.py
 cyberarena range --seed 1 --out results-h6/cases --set h6 generate      # after adding families_h6.py and registering "h6" in range/generate.py, cli.py, range/cli.py
 cyberarena bench --out results-h6/v5 --cases results-h6/cases --set h6 --engine v5 --seeds 1 2 3 4 5 --systems A C D
 python scripts/make_showcase.py                                          # rebuild the one-page results/traces page
@@ -59,7 +64,7 @@ python scripts/make_showcase.py                                          # rebui
 
 ### For the live-PLC integration
 
-Your job is to feed real PLC logs and tickets through the adapters and run the investigation with `CYBERARENA_ENGINE=v5`. Do not change the engine to make live results look better; record the live
+Your job is to feed real PLC logs and tickets through the adapters and run the investigation with `CYBERARENA_ENGINE=v6`. Do not change the engine to make live results look better; record the live
 run, label it honestly (synthetic tickets if tickets are synthetic, as CybICS did), and report what the Critic got wrong. The bundle format and connectors are in `src/cyberarena/bundle.py`
 and `src/cyberarena/connectors/`.
 
@@ -99,7 +104,7 @@ external/                  git-ignored: downloaded datasets (HyGrid-ICS). extern
 
 ```bash
 python -m venv .venv && ./.venv/Scripts/python -m pip install -e ".[all]"
-./.venv/Scripts/python -m pytest -q                 # 104 tests, all pass
+./.venv/Scripts/python -m pytest -q                 # 109 tests, all pass
 ./.venv/Scripts/cyberarena demo up                  # start plant+agent+2 consoles; then: cyberarena demo check
 ./.venv/Scripts/cyberarena bench --out results --seeds 1 2 3 4 5 --systems A C D   # the range benchmark (default engine v2; add --engine v5)
 ./.venv/Scripts/cyberarena summary                  # regenerate RESULTS.md + results-dashboard/index.html
@@ -117,7 +122,7 @@ Docker is verified: `docker compose -f docker-compose.sites.yml up -d --build`, 
 - **HyGrid-ICS** public dataset (Zeek logs): A=C=D, 26/29 attacks, 0 false alarms — reflects the dataset (pure-polling normal), no tickets.
 - **CybICS** third-party testbed: a real recorded run, 12 windows. The Critic clears the authorised maintenance change that A and C
   false-alarm on (0% vs 20%), but is fooled by an attack hidden in a ticketed window; agents under-weight lone scan alerts. n=12, indicative.
-- Docker image + 4-container compose verified. One-command demo passes its pre-flight under v2 and under v5 (checked 2026-12-16). 104 tests pass.
+- Docker image + 4-container compose verified. One-command demo passes its pre-flight under v2, v5 and v6 (checked 2026-12-16). 109 tests pass.
 
 ## Honesty rules the team set — KEEP THESE
 
@@ -146,5 +151,5 @@ Docker is verified: `docker compose -f docker-compose.sites.yml up -d --build`, 
   follow whatever attribution rule your session is given.
 - Prefer small, verified steps: run things before claiming they work; say what you ran and what you did not.
 ```
-This branch is `critic-v5` (cut from `phase-3`). The earlier prototype (a small Phase-1 app) is in history; `main` holds the first CyberArena commit.
+This branch is `critic-v6` (cut from `critic-v5`, which was cut from `phase-3`). The earlier prototype (a small Phase-1 app) is in history; `main` holds the first CyberArena commit.
 ```

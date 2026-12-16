@@ -28,7 +28,11 @@ v5  v4 plus four Critic upgrades found necessary by sets H3 and H4 (docs/CHANGEL
      16. mfa       a remote login without MFA is never excused by a ticket (a ticket authorises the person, not an unprotected session);
      17. source    a logic download from a host that is not an engineering workstation is evidence against the change (the ticket does not name a host);
          and a report-only flag: confidence 0.45 to 0.60 is marked "analyst review advised" (the verdict itself is unchanged).
-Select with the environment variable CYBERARENA_ENGINE=v0|v1|v2|v3|v4|v5 (default v2) or `cyberarena bench --engine v0`.
+v6  v5 plus two upgrades found by policy-conformance fuzzing (src/cyberarena/range/families_fuzz.py): fuzz set FZ1 is v6's development set, FZ2 its clean test.
+     19. safety   a safety bypass must be backed by a valid safety-interlock ticket (held by the actor, open window, not self-approved), wherever the bypass happens;
+                  without one it is strong evidence and the actor's role credit is withdrawn. (Before v6 a key-switch bypass was never checked against any ticket.)
+     20. role     authorisation by role alone does not excuse an unticketed change by anyone but a routine operator (CYBERARENA_V6_OFF=safety,role switches each off).
+Select with the environment variable CYBERARENA_ENGINE=v0|v1|v2|v3|v4|v5|v6 (default v2) or `cyberarena bench --engine v0`.
 The default stays v2 (the demo and every published number use it) until a decision is made.
 """
 import os
@@ -38,8 +42,8 @@ _engine = os.environ.get("CYBERARENA_ENGINE", "v2")
 
 def set_engine(v: str):
     global _engine
-    if v not in ("v0", "v1", "v2", "v3", "v4", "v5"):
-        raise ValueError("engine must be v0, v1, v2, v3, v4 or v5")
+    if v not in ("v0", "v1", "v2", "v3", "v4", "v5", "v6"):
+        raise ValueError("engine must be v0, v1, v2, v3, v4, v5 or v6")
     _engine = v
 
 
@@ -49,29 +53,40 @@ def engine() -> str:
 
 def v1() -> bool:
     """True for v1 and every later version (fixes accumulate)."""
-    return _engine in ("v1", "v2", "v3", "v4", "v5")
+    return _engine in ("v1", "v2", "v3", "v4", "v5", "v6")
 
 
 def v2() -> bool:
     """True for v2 and every later version."""
-    return _engine in ("v2", "v3", "v4", "v5")
+    return _engine in ("v2", "v3", "v4", "v5", "v6")
 
 
 def v3() -> bool:
     """True for v3 and later."""
-    return _engine in ("v3", "v4", "v5")
+    return _engine in ("v3", "v4", "v5", "v6")
 
 
 def v4() -> bool:
-    """True for v4 and v5."""
-    return _engine in ("v4", "v5")
+    """True for v4 and later."""
+    return _engine in ("v4", "v5", "v6")
 
 
 def v5() -> bool:
-    return _engine == "v5"
+    """True for v5 and v6."""
+    return _engine in ("v5", "v6")
+
+
+def v6() -> bool:
+    return _engine == "v6"
 
 
 def feature(name: str) -> bool:
     """A v5 upgrade is on unless it is listed in CYBERARENA_V5_OFF (used only by the ablation study)."""
     off = {x.strip() for x in os.environ.get("CYBERARENA_V5_OFF", "").split(",") if x.strip()}
-    return _engine == "v5" and name not in off
+    return _engine in ("v5", "v6") and name not in off
+
+
+def feature6(name: str) -> bool:
+    """A v6 upgrade is on unless it is listed in CYBERARENA_V6_OFF (used only by the ablation study)."""
+    off = {x.strip() for x in os.environ.get("CYBERARENA_V6_OFF", "").split(",") if x.strip()}
+    return _engine == "v6" and name not in off
