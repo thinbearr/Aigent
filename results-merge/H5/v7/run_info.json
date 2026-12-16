@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16T19:49:08+05:30",
+ "when": "2026-12-16T20:39:41+05:30",
  "command": "cyberarena bench --out /Users/archit/Documents/FINAL_EL/Aigent/results-merge/H5/v7 --cases /Users/archit/Documents/FINAL_EL/Aigent/results-h5/cases --set h5 --engine v7 --seeds 1 2 3 4 5 --systems A C D",
  "python": "3.14.3",
  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
@@ -42,5 +42,5 @@
  },
  "range_families_sha256": "65af65e4034fdf704cb699a7f918306e3c9b49e51706e965f3f04a08bbb3df1d",
  "family_set": "h5",
- "wall_seconds": 0.2
+ "wall_seconds": 0.1
 }

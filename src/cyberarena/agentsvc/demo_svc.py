@@ -56,6 +56,8 @@ CARDS = {
                tricky="A change to the line speed looks just like someone forcing the conveyor too fast."),
     "17": dict(kind="normal", title="Approved feed pump adjustment", story="An engineer raises how fast the feed pump fills the tank, inside an approved work order.",
                tricky="Changing the pump looks just like someone shutting the pump off."),
+    "18": dict(kind="normal", title="Work order in plain words, change within it", story="The work order is just a sentence: 'raise line speed to no more than 1.2 m/s for the big batch'. The engineer sets 1.1.",
+               tricky="There are no structured figures to check. Only reading the sentence lets the agent confirm the change stayed inside it (turn on 'AI reads work orders')."),
     "11": dict(kind="normal", title="Safety switch off for maintenance", story="An engineer switches the safety interlock off and back on with the key switch, under a safety work order.",
                tricky="Switching a safety system off sounds alarming, but here it is permitted and temporary."),
     "1": dict(kind="attack", title="Contractor password used from outside", story="Someone logs in remotely with a contractor's reused password, with no second-step check."),
@@ -68,9 +70,11 @@ CARDS = {
     "12": dict(kind="attack", title="Engineer changes more than the ticket allows", story="An authorised engineer has a ticket for 74 degrees and sets 93. The ticket exists, but does not cover this."),
     "14": dict(kind="attack", title="Conveyor forced far too fast", story="Someone sets the bottling line speed well above its safe limit, with no work order."),
     "16": dict(kind="attack", title="Feed pump switched off", story="Someone sets the pump that fills the tank to zero with no work order, so the tank slowly drains and production will stall."),
+    "19": dict(kind="attack", title="Work order in plain words, change beyond it", story="The same sentence allows no more than 1.2 m/s. The engineer sets 1.3: still inside the machine's safe limits, but more than approved.",
+               tricky=None),
     "13": dict(kind="attack", title="Someone borrows a colleague's ticket", story="A technician with no rights to the controller makes a change inside another engineer's approved time window."),
 }
-ORDER = ["7", "15", "17", "8", "9", "10", "11", "1", "2", "3", "4", "5", "6", "14", "16", "6c", "12", "13"]
+ORDER = ["7", "15", "17", "18", "8", "9", "10", "11", "1", "2", "3", "4", "5", "6", "14", "16", "19", "6c", "12", "13"]
 
 
 def _dev(method: str, path: str, body: dict | None = None, timeout: float = 30.0):
@@ -126,6 +130,7 @@ class RunIn(BaseModel):
     key: str
     pace: str = "watch"        # watch (realistic timing) | quick
     critic: bool = True
+    read_tickets: bool = True    # let the AI read free-text work orders (no effect without OPENAI_API_KEY or when tickets have structured values)
 
 
 def _log_view(events: list[dict], limit: int = 80) -> list[dict]:
@@ -190,7 +195,7 @@ def _work(job: dict):
             job["logs"] = _log_view(plant_client.fetch_events(start_id))
         except Exception:
             job["logs"] = []
-        res = investigate_svc.investigate(since_id=start_id, critic=job["critic"])
+        res = investigate_svc.investigate(since_id=start_id, critic=job["critic"], read_tickets=job.get("read_tickets", False))
         card = CARDS[job["key"]]
         flagged = bool(res.get("incident"))
         job["result"] = res
@@ -217,7 +222,7 @@ def run(body: RunIn):
     if not _RUN_LOCK.acquire(blocking=False):
         raise HTTPException(409, "A scenario is already running. Wait for it to finish.")
     jid = uuid.uuid4().hex[:8]
-    job = dict(id=jid, key=body.key, pace=body.pace, critic=body.critic, status="running", stage="prepare", stage_text="Starting", stages=[], samples=[],
+    job = dict(id=jid, key=body.key, pace=body.pace, critic=body.critic, read_tickets=body.read_tickets, status="running", stage="prepare", stage_text="Starting", stages=[], samples=[],
                scenario_steps=[], result=None, truth=None, error=None, controller=None, started=time.time())
     JOBS[jid] = job
     for old in list(JOBS)[:-6]:
@@ -271,7 +276,7 @@ def _alert_dict(run, alert: dict) -> dict:
     r = run.report
     return dict(alert=alert["text"], asset=alert["asset"], t=alert["t"], classification=r["classification"], incident=r["incident"], confidence=r["confidence"],
                 summary=r["summary"], tool_calls=r["tool_calls"], critic_enabled=r["critic_enabled"], affected_assets=r["affected_assets"],
-                evidence=[dict(id=e["id"], weight=e["weight"], kind=e["source"], text=e["text"], events=e["events"]) for e in r["evidence"]],
+                evidence=[dict(id=e["id"], code=e["code"], weight=e["weight"], kind=e["source"], text=e["text"], events=e["events"]) for e in r["evidence"]],
                 alternatives=[dict(id=a["id"], label=a["name"], outcome=a["outcome"]) for a in r["alternatives"]],
                 timeline=[dict(t=tl["t"], asset=tl["asset"], text=tl["text"], evidence=tl["evidence"]) for tl in r["timeline"]],
                 actions=r["actions"], impact=r["impact"])
@@ -314,7 +319,11 @@ def _work_replay(job: dict):
         if events:
             alert = engine.build_alert(events)
             run = engine.investigate_case(site, tickets, events, critic=job["critic"], alert=alert, run_id="R01")
-            res = dict(triggered=1 if alert["triggered"] else 0, incident=bool(run.report["incident"]), alerts=[_alert_dict(run, alert)])
+            from ..hybrid import assist
+            from ..hybrid.config import HybridConfig
+            al = _alert_dict(run, alert)
+            assist.attach(al, HybridConfig.from_env(), ticket_has_text=any(t.valid and t.description for t in tickets.tickets))
+            res = dict(triggered=1 if alert["triggered"] else 0, incident=bool(run.report["incident"]), alerts=[al])
         else:
             res = dict(triggered=0, incident=False, alerts=[])
         flagged = res["incident"]

@@ -1,0 +1,29 @@
+{
+ "family": "MTB01",
+ "name": "Free-text ticket, temperature, within it",
+ "attack": false,
+ "hard": true,
+ "description": "A ticket in plain words allows a temperature; the engineer stays at or under it.",
+ "techniques": [],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10,
+ "ticket_truth": {
+  "temp_sp": 79.0
+ },
+ "text_kind": "informal",
+ "param": "temp_sp",
+ "ticket_text": "pls bump the heater setpoint up to 79 deg C - cleaning cycle tmrw, thx"
+}

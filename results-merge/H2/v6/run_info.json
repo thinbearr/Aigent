@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16T19:49:05+05:30",
+ "when": "2026-12-16T20:39:39+05:30",
  "command": "cyberarena bench --out /Users/archit/Documents/FINAL_EL/Aigent/results-merge/H2/v6 --cases /Users/archit/Documents/FINAL_EL/Aigent/results-h2/v2/cases --set h2 --engine v6 --seeds 1 2 3 4 5 --systems A C D",
  "python": "3.14.3",
  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",

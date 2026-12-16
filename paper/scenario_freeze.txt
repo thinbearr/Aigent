@@ -299,3 +299,44 @@ d7226c08eb0740f980b2830529c79a64aefea0e17a098f931f2ba0deac5451f5  src/cyberarena
 ef48698a4ed31aa8d5dffcc706211d4a670575cf750b67f08e63d52d1bbb4f47  src/cyberarena/core/version.py
 090f083cc5722e9dc43c4675bdf6508d535789884456d6520a6613cbf8027299  src/cyberarena/bench/stats.py
 3dbb2b3727af5d2c39a12948d200b40a20eeae7778c5f1f53abf6e957b15298e  scripts/merge_matrix.py
+
+ADDENDUM H-18 (AI ticket reader and set MT) - 2026-12-16T20:27:27+0530
+Built the AI ticket READER (src/cyberarena/hybrid/ticket_reader.py): the LLM turns free-text change tickets into {parameter: maximum}; the deterministic engine judges as before. A new held-out set MT
+(families_mt.py, 8 families x 5 seeds = 40 cases, 20 attack / 20 benign) has tickets with NO structured values, written to exercise the reader: it is NOT blind and favourable by construction. Writes inside the
+ticket text's figure are benign, writes above it (still inside engineering limits) are attack, so without a reader the scope check cannot judge and the ticket vouches for any change by its holder (expected: attacks missed).
+This freeze happens BEFORE any score on the MT cases, the hand-written hold-out texts or the template corpus. What was seen before it: (a) the reader prompt was run once on the 12 DEV texts (scripts/ticket_corpus/dev.json,
+hand-written, not scored later): 12/12 exact with gpt-4.1-mini, no prompt change was made after seeing them; (b) two generated MT ticket texts and one tickets.csv row were printed to check the files; (c) nothing else.
+Pre-registered: primary model gpt-4.1-mini, engine v7, system D; primary claims = extraction accuracy and wrong-value rate on the 25 hold-out texts and on the 40 MT tickets, and the verdict effect on MT (no reader vs reader vs a
+perfect oracle reader). Models gpt-4.1 and gpt-5.4 are EXPLORATORY comparisons (is a stronger model needed to read tickets). The 120-text template corpus shares templates with MT and is not independent.
+No prompt, template, family or corpus change will follow the first scoring run.
+Hashes (LF-normalised):
+17582d1eae867bf2e7c46f30afed17d1b39a50adf00c8410bfa39306600676e8  src/cyberarena/range/families_mt.py
+113b50fd6a1a2a8335371c3e49fac333dc9aa750ef466aa12c1c21287dd67a43  src/cyberarena/hybrid/ticket_reader.py
+d6285fb7ea68a24e5e524424743ef1948e59954b097655cb42ea5a101f207b7f  src/cyberarena/hybrid/llmcall.py
+d26bd3065791267b3490583e80a38c31426ada3f2f4e1dcf905b276db5ceb54f  src/cyberarena/hybrid/policy_text.py
+475f0fc0c9ba1dd29ab5955931f457813c12210d3c3ce2b51ddb0a054ef05f78  src/cyberarena/range/kaveri/site.yaml
+70656c3d3939d9ed2f1ea6c4fbce5a939e02c06399381a439f6e822df5e678dc  scripts/ticket_corpus/dev.json
+bc6f27f91429b7df59082482b0ec7887e7aa3b0bed5f540ed5413112f0a1c1af  scripts/ticket_corpus/holdout.json
+fdcf8ab8911af5ae8e8518edd11d39f09fbcdae5891571607647f1ca8d73ddee  scripts/ticket_eval.py
+73bdfd326aeff0e7bec8ef85360c9dde18541c78c53a1d56b713444eff4198b4  src/cyberarena/range/generate.py
+
+ADDENDUM H-19 (results of the AI ticket reader; flag, explainer, judge-off decisions) - 2026-12-16T20:49:30+0530
+Scored the frozen reader (addendum H-18) ONCE per model; verified afterwards that every file recorded in H-18 is byte-identical (families_mt.py, ticket_reader.py, llmcall.py, policy_text.py, kaveri site.yaml, both corpora, ticket_eval.py, generate.py).
+Primary results (gpt-4.1-mini, engine v7, system D; scripts/ticket_eval.py -> results-ticket/): extraction exact 25/25 on the 25 hand-written hold-out texts, 40/40 on the MT tickets, 120/120 on the template texts (not independent of MT); 0 wrong values applied, 0 widened.
+Verdicts on MT (40 cases, 20 attack/20 benign): no reader 50 / 0 / 0 (accuracy / recall / false alarms %); gpt-4.1-mini reader 100 / 100 / 0; gpt-4.1 and gpt-5.4 readers and a perfect oracle reader also 100 / 100 / 0. Set MT was written to exercise the reader (favourable by construction, not blind).
+Exploratory model comparison: gpt-4.1 22/25 on the hold-out (omissions only); gpt-5.4 22/25 in the scored run (one WIDENED value, two refusals as 'low confidence'), 20/25 on a rerun (non-deterministic), 2.3x slower, ~17 % more tokens. The stronger model was not better at reading tickets.
+FLAW FOUND IN OUR PROMPT (not fixed, per the freeze): the rule 'for from X to Y the maximum is the upper end' makes a literal reader take 0.08 from 'Heater gain from 0.08 to 0.065' (a DECREASE: the approved ceiling is 0.065). The cheaper models read it correctly. A corrected prompt needs a fresh hold-out set before any claim.
+Post hoc decisions made AFTER seeing data (not pre-registered): (1) review flag: over 1,020 stored cases the reason 'engine cannot check the ticket' flagged 45 with 20 engine errors (44 %), 'confidence in the middle' flagged 276 with 11 errors (4.0 % = the base rate 41/1,020), so only the first kind
+(and a lone detector alert) raises a banner; the second is a quiet note (results-assist/review_flag.md); (2) explainer: an instruction hidden in a question was partly obeyed by the raw model in some runs, so a deterministic guard withholds answers that contradict the report's verdict (after it 0/18 went along in three runs; 0 invented numbers in 60 answers per run; 56-60/60 cite a real id; 19-20/20 refuse the unanswerable question; results-assist/explainer.md, exploratory);
+(3) the LLM judge (addenda H-14, H-15, H-17: no accuracy gain, more false alarms) is switched OFF by default (HYBRID_JUDGE=on), the review flag and reader replace it as the default behaviour.
+Live check: plant scenarios 18/19 (work order = one sentence): 19 (engineer 1.3 vs 'no more than 1.2') is missed without the reader and flagged with it; 18 stays quiet either way. 190 tests pass.
+Hashes (LF-normalised) of files written or edited after H-18:
+f5d400c7ad0af507615ad80c38bbf9b386f4ae05621e9d67d7821428f66c40d9  src/cyberarena/hybrid/review.py
+56aef0d2fe53002c268bea5fe65355d72b2240deda4e5cdd82665c6474e1a055  src/cyberarena/hybrid/explain.py
+4b7240225e8cb6c28973a0f891ab9a64b58d69b79808187d2fcb70efbf3302aa  src/cyberarena/hybrid/assist.py
+c21f13d27e81bd066d4cb4acb54cec94822a6d94d6e60e6e3ffbebab93a30432  src/cyberarena/hybrid/service.py
+93222e8291817d79bb9666040f1deb904335e004501cb87c0d562eab0cc49b36  src/cyberarena/hybrid/graph.py
+454221aa5f535322499cb4dce2a1a834087ad265acd3295cc99da508c7e6d194  src/cyberarena/hybrid/config.py
+eab9a11db6e53abe45d57aaae3fed3199b090c7f4c5943f51f96eaef3d3feb54  scripts/review_eval.py
+ff33c270a0a95d4332bcc56b8f98ab386ec6430ce022412d3bef4e0179c3f2a7  scripts/explain_eval.py
+ca852e523a689d65bc586c77d7d2193cd493846a51d2c4e95be031e2951e343c  scripts/ticket_dev.py

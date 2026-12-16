@@ -1,0 +1,72 @@
+[
+ {
+  "text": "Heater setpoint 72 -> 75 for the evening shift, revert at 22:00",
+  "truth": {
+   "temp_sp": 75
+  }
+ },
+ {
+  "text": "line speed to max 1.15 m/s while QC is checking labels",
+  "truth": {
+   "conveyor_sp": 1.15
+  }
+ },
+ {
+  "text": "Need fill pump at 80 pct for the cleaning flush.",
+  "truth": {
+   "pump_speed_sp": 80
+  }
+ },
+ {
+  "text": "adjust temp a little, we will see",
+  "truth": {}
+ },
+ {
+  "text": "Raise tank temp to 78C. (Not 82 as in the first mail - that was wrong.)",
+  "truth": {
+   "temp_sp": 78
+  }
+ },
+ {
+  "text": "Pump up to 70%, conveyor up to 1.1",
+  "truth": {
+   "pump_speed_sp": 70,
+   "conveyor_sp": 1.1
+  }
+ },
+ {
+  "text": "HEATER_GAIN 0.08 -> 0.07 retune after commissioning",
+  "truth": {
+   "HEATER_GAIN": 0.07
+  }
+ },
+ {
+  "text": "Vendor visit: read PLC program only, no changes",
+  "truth": {}
+ },
+ {
+  "text": "Increase belt speed by 0.1 from 1.0 for the trial",
+  "truth": {
+   "conveyor_sp": 1.1
+  }
+ },
+ {
+  "text": "temp sp not above 80, speed not above 1.2",
+  "truth": {
+   "temp_sp": 80,
+   "conveyor_sp": 1.2
+  }
+ },
+ {
+  "text": "Ticket for 2h window 14:00-16:00, change setpoint to 74",
+  "truth": {
+   "temp_sp": 74
+  }
+ },
+ {
+  "text": "WO 80004420: raise feed pump to 65",
+  "truth": {
+   "pump_speed_sp": 65
+  }
+ }
+]

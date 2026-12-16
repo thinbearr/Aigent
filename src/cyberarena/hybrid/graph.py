@@ -96,10 +96,12 @@ def n_route(state):
     run, cfg = ctx["run"], ctx["cfg"]
     has_text = any(t.valid and t.description for t in run.tickets.tickets)
     escalate, reasons = policy.should_escalate(run.book.items, run.book.confidence, cfg, ticket_has_text=has_text)
-    use = escalate and state.get("mode") == "hybrid" and adjudicator.available(cfg)
+    judge_on = bool(getattr(cfg, "judge", False))
+    use = escalate and state.get("mode") == "hybrid" and judge_on and adjudicator.available(cfg)
     why = ("deterministic mode: the LLM is never called" if state.get("mode") != "hybrid" else
            "the engine is confident: fast path, no LLM call" if not escalate else
-           "the engine is unsure and an LLM is available: asking for a second opinion" if use else
+           "the engine is unsure and the AI judge is on: asking for a second opinion" if use else
+           "the engine is unsure: flagged for a person to look at; the verdict is not changed" if (escalate and not judge_on) else
            "the engine is unsure but no LLM is available: deterministic verdict stands")
     run.emit("Orchestrator", "message", f"Routing: {why}.", why="Routing is a pure function of the evidence, not a model's decision.")
     return {"route": dict(escalate=escalate, use_llm=use, reasons=reasons, confidence=round(run.book.confidence, 3), why=why),

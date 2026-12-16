@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16T19:49:14+05:30",
+ "when": "2026-12-16T20:39:48+05:30",
  "command": "cyberarena bench --out /Users/archit/Documents/FINAL_EL/Aigent/results-merge/FZ2/v2 --cases /Users/archit/Documents/FINAL_EL/Aigent/results-fz2/cases --set fz2 --engine v2 --seeds 1 --systems A C D",
  "python": "3.14.3",
  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
@@ -38,5 +38,5 @@
  },
  "range_families_sha256": "b81db5b73036242881012e5abcdb741eb0b118089367ea7444d3d39dd33df03b",
  "family_set": "fz2",
- "wall_seconds": 0.5
+ "wall_seconds": 0.4
 }

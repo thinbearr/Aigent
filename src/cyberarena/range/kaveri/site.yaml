@@ -172,3 +172,8 @@ routine:
 sensitive_files:
 - project_config.ini
 - handover
+parameters:                       # plain-language names the ticket reader may map free text to (optional; falls back to the keys of `limits`)
+  temp_sp: "temperature target of the heated tank, in degrees C (also called heater setpoint, tank temperature or temp setpoint)"
+  conveyor_sp: "bottling line (conveyor) speed target, in m/s (also called line speed, belt speed or conveyor speed)"
+  pump_speed_sp: "speed of the tank feed pump, in percent (also called fill pump, feed pump or pump speed)"
+  HEATER_GAIN: "controller logic constant: how strongly the heater reacts (also called heater gain or PI gain); changing it is a logic change"

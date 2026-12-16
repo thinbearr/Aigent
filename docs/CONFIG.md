@@ -21,6 +21,17 @@ Everything about *your* plant lives here, not in the engine. `config/site.exampl
 What it deliberately does **not** contain: ground truth, verdict thresholds or weights. The weights are in `core/evidence.py`; they are
 hand-set and documented as such (docs/LIMITATIONS.md). Changing them is a code change, and changes after a benchmark freeze must be logged.
 
+## Teaching the AI your plant's words (`parameters:`)
+
+The ticket reader maps free text such as "line speed" to a parameter name the engine knows. List your parameters with a plain description including the words people use; if you omit the section the reader falls back to the keys of `limits:` with a generic description.
+
+```yaml
+parameters:
+  temp_sp: "temperature target of the heated tank, in degrees C (also called heater setpoint or tank temperature)"
+  conveyor_sp: "bottling line speed target, in m/s (also called line speed or belt speed)"
+```
+The site rules shown to the AI (who may do what, what needs no ticket, limits) are generated from `accounts`, `roles`, `ticket_roles`, `routine` and `limits`; nothing is hand-written. See docs/HYBRID.md.
+
 ## Tuning checklist for a pilot
 
 1. List your real accounts; mark default and shared ones. Unknown accounts are treated as unauthorised.

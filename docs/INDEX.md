@@ -35,7 +35,7 @@ The plant side and the agent side are deliberately separate: the agent only read
 | `adapters/` | CSV, JSON, JSONL, syslog, Zeek, tickets (CSV/XLSX) -> canonical events |
 | `range/` | the simulated Kaveri plant (`kaveri/`) and the scenario sets: `families.py` (set 1), `families_h.py`, `families_h2.py`, `families_h3.py` |
 | `bench/` | runner, statistics, tables and figures, robustness, summary, learned-weights experiment, HAI |
-| `hybrid/` | LangGraph hybrid triage: graph, routing policy, redaction, LLM adjudicator, guardrails (docs/HYBRID.md) |
+| `hybrid/` | AI assistance (docs/HYBRID.md): `ticket_reader` (free text to limits), `review` (flag), `explain` (plain summary, Ask why), `policy_text` (site rules from the config), `llmcall` (safe structured LLM call), `redact`; plus the LangGraph graph and the opt-in judge (`adjudicator`, `graph`, `service`) |
 | `agentsvc/` | the agent API: `app.py`, `demo_svc.py` (the live demo), `triage_svc.py` (upload triage), `replay_svc.py` (replay, controller comparison), `hybrid_svc.py`, Red agent, web scanner |
 | `integrity/` | hash-chained signed audit log, signed change tickets |
 | `connectors/`, `bundle.py` | convert an outside testbed or dataset into a benchmark bundle (`bundles/`) |
@@ -50,6 +50,9 @@ Each `results*/` folder records the command that produced it (`run_info.json`); 
 | `results-h/`, `results-h2/` | held-out sets H and H2 under v0, v1, v2 |
 | `results-hd/` | set HD (detector alerts; was H3) under v2 (before) and v2a (after the fix) |
 | `results-h3/`, `results-h4/`, `results-h5/`, `results-fz1/`, `results-fz2/` | critic-v6 branch: held-out sets H3 to H5 and policy-fuzz sets FZ1/FZ2, per engine version |
+| `results-mt/` | set MT: free-text-ticket cases (families_mt.py) |
+| `results-ticket/` | ticket-reader scores per model and the verdict effect on MT (`scripts/ticket_eval.py`) |
+| `results-assist/` | review-flag usefulness and explainer faithfulness |
 | `results-merge/` | every engine (v2, v2a, v6, v7) on every set with identical commands, plus the external recordings: `comparison.md` (scripts/merge_matrix.py) |
 | `results-cybics/`, `results-cybics-v2a/` | the CybICS testbed recording under engine v2 and v2a |
 | `results-hygrid/` | HyGrid-ICS public dataset (cases.json not kept: regenerable) |

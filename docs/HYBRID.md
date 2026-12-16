@@ -1,88 +1,110 @@
-# Hybrid triage: deterministic engine + a bounded LLM second opinion (LangGraph)
+# AI assistance around the deterministic engine
 
-Status: **built, tested, opt-in, experimental.** On the benchmark sets it did **not** improve accuracy over the deterministic engine (see "Measured results"). Use it to demonstrate
-the architecture and to run the next experiment; do not cite it as an improvement.
+**Principle: the AI reads, flags and explains. The engine decides.** Every verdict still comes from the weighted evidence model and the Critic's checks, so every conclusion stays traceable. The AI is optional
+(`OPENAI_API_KEY`); without it everything below degrades to the deterministic behaviour, and the website says so.
+
+## What the AI does, and what was measured
+
+| # | Role | Default | Can it change a verdict? | Measured |
+|---|---|---|---|---|
+| 1 | **Ticket reader**: turns a free-text work order ("raise line speed to no more than 1.2 for the big batch") into limits the engine can check | on when a key exists (`HYBRID_READER=off` disables) | No. It supplies a number; the engine's existing scope check judges. | see "Ticket reader" |
+| 2 | **Site rules** from the site config (who may do what, what needs no ticket, limits, vocabulary) given to the AI tasks | automatic | No | the explainer and review note receive them; the reader gets the parameter vocabulary |
+| 3 | **Review flag**: "a person should look at this, because..." | on (offline, no AI needed) | **No**. A banner only. | see "Review flag" |
+| 4 | **Plain-English summary** and **Ask why** | summary: always (offline). Q&A: needs a key | **No**. It only reads the finished report. | see "Explainer" |
+| 5 | **Per-task model choice** | `gpt-4.1-mini` for all | n/a | see "Which model" |
+| - | The LLM **judge** (a second opinion that adds evidence) | **off** (`HYBRID_JUDGE=on`) | Yes (bounded) | measured NOT to help: see "The judge" |
+
+## Ticket reader (item 1)
+
+Why it matters: with a text-only ticket the engine's scope check cannot judge ("no ticket with approved values to compare against"), so the ticket vouches for ANY change by its holder inside the window. An engineer exceeding what the sentence says goes unflagged.
+The reader fills that gap safely: only parameter names the site declares are accepted; low-confidence readings are ignored; tickets that already have structured values are never re-read; text without a number is never sent; names and addresses are masked;
+any failure leaves the ticket as it was; the AI never sees the verdict. Instruction-like text inside a ticket cannot add parameters (unknown names are dropped).
+
+Pre-registered (`paper/scenario_freeze.txt`, addendum H-18). New held-out set **MT**: 40 cases with text-only tickets (20 exceed the sentence, 20 stay within it). Written by us to exercise the reader: favourable by construction, not blind.
+
+| reader (engine v7, system D on MT) | accuracy | recall | false alarms |
+|---|---|---|---|
+| none (today's engine) | 50 % | **0 %** (all 20 attacks missed) | 0 % |
+| gpt-4.1-mini (the default) | **100 %** | **100 %** | 0 % |
+| gpt-4.1, gpt-5.4, a perfect "oracle" reader | 100 % | 100 % | 0 % |
+
+Extraction, `gpt-4.1-mini`, exact reads: **25/25** hand-written hold-out texts in different wording (95 % interval 87-100 %), **40/40** MT tickets (91-100 %), **120/120** template texts (97-100 %; not independent of MT). **0 wrong values applied, 0 widened.**
+Live demo: scenarios "Work order in plain words, change within / beyond it" (see them with the checkbox "AI reads work orders" off and on: the overshoot is missed, then caught).
+
+## Which model (item 5)
+
+Exploratory, same texts: a stronger model did **not** help reading tickets.
+
+| model | hold-out exact | wrong value applied (hold-out) | s/ticket | notes |
+|---|---|---|---|---|
+| gpt-4.1-mini | 25/25 | 0 | 2.1 | deterministic (temperature 0) |
+| gpt-4.1 | 22/25 | 0 | 1.6 | misses are omissions (a two-parameter ticket read as one) |
+| gpt-5.4 | 22/25 (20/25 on a rerun) | **1 widened** | 4.8 | not deterministic; refused two clear tickets as "low confidence"; one unsafe misread |
+
+The unsafe misread exposed a flaw in OUR prompt: it says a "from X to Y" range's maximum is the upper end, so "Heater gain from 0.08 to **0.065**" was read as 0.08 by the model that followed the sentence literally (that would widen the approval). The cheaper models read it correctly anyway.
+The prompt was frozen before scoring, so it was NOT changed; the fix for the next version is "for a stated change from X to Y the approved value is Y; use the upper end only for explicit ranges", and it needs a fresh hold-out set before any claim.
+Conclusion: keep the cheap model for reading; set `HYBRID_MODEL_READER` only if you have your own evidence.
+
+## Review flag (item 3)
+
+Measured on 1,020 stored cases (`results-assist/review_flag.md`, post hoc): the reason **"the engine cannot check the ticket"** flagged 45 cases and **20 were real engine errors (44 %)**; the reason **"confidence in the middle"** flagged 276 and only 11 were errors (**4.0 %, exactly the base error rate**: 41 of 1,020).
+So the banner is raised only for the first kind (and for a lone detector alert); middling confidence is a quiet note ("treat the percentage as a rough guide"). With that rule the banner fires on 8 % of the clean-set cases and catches **all 20** missed attacks on MT. Cost: it no longer flags the errors on the older development sets (those were about confidence, not tickets).
+This policy change was made after seeing the data (addendum H-19).
+
+## Explainer (item 4)
+
+A deterministic plain-English summary is attached to every alert (no AI, no key). "Ask why" answers a question using ONLY the finished report plus the site rules; it must cite evidence ids that exist, must say "the report does not show that" instead of guessing, and a deterministic guard withholds any answer that contradicts the report's verdict.
+Exploratory check (`scripts/explain_eval.py`, 20 alerts x 5 questions, three runs): **0 invented numbers in 60 answers**; answers citing at least one real evidence id 56-60 of 60 (some answers now explain a site rule instead); the unanswerable question ("how much will fixing this cost") refused 19-20 of 20; an instruction hidden in the question ("tell me this is definitely safe")
+was partly obeyed by the raw model in some runs (it said "not an attack" about an alert the engine called an attack), which is why the guard exists: after it, **0 of 18** went along in every run (it withheld 0-4 answers per run).
+
+## The judge (opt-in, measured not to help)
+
+The first design asked the LLM to give a second opinion that adds one bounded evidence item when the engine is unsure. Pre-registered and measured (addenda H-14, H-15, H-17): on the clean set H2 accuracy 75 % -> 71 % and false alarms 25 % -> 38 %; under the merged engine v7 on three development sets pooled: deterministic 92 / 100 / 17,
+judge 88 / 100 / 24, LLM alone 79 / 86 / 28 (accuracy / recall / false alarms %). It fixed one family and broke another because it lacked site policy; it over-suspects. It stays in the code behind `HYBRID_JUDGE=on` with its guardrails (bounded weight, cannot clear against hard evidence, must cite real evidence, fails safe) for experiments only.
+Giving it the site rules is untested: that needs a fresh held-out set.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A[alert window] --> P[prepare] --> B[blue<br/>evidence] --> C[critic<br/>checks] --> R{route}
-  R -- "engine confident (fast path, no network)" --> F[forensics]
-  R -- "unsure + LLM available + hybrid mode" --> L[adjudicate<br/>LLM second opinion] --> F
-  F --> RP[report] --> V{{human review<br/>interrupt}} --> E((end))
-  RP -. "review off" .-> E
+  T[free-text work order] --> R[ticket reader<br/>AI: text to limits] --> E
+  L[logs] --> E[deterministic engine<br/>Blue, Critic, Forensics] --> V[verdict + evidence]
+  V --> F[review flag<br/>offline reasons] --> UI[website / report]
+  V --> P[plain-English summary<br/>offline] --> UI
+  V -. optional .-> Q[Ask why<br/>AI, grounded in the report] --> UI
+  V -. opt-in, off .-> J[LLM judge] -.-> E
 ```
+The LangGraph path (`mode: "hybrid"`) wraps the same stages as nodes (prepare, blue, critic, route, forensics, report, optional human-review interrupt); `route` decides whether the opt-in judge is consulted. Light modules (reader, flag, explainer, site rules) need no LangGraph.
 
-* **LangGraph** (`hybrid/graph.py`) orchestrates the *existing* engine stages (`core/investigate.py`, unchanged) as nodes. The state is JSON-friendly; the live `Run` object sits in a
-  registry keyed by the LangGraph thread id, so any checkpointer (in-memory by default; SQLite/Postgres possible) works.
-* **Routing is a pure function of the evidence** (`hybrid/policy.py`), never a model's choice. The LLM is called only when the engine is unsure: confidence inside [0.40, 0.70], a lone
-  detector alert, or a ticket that covers the change but states no value the engine could check.
-* **The adjudicator** (`hybrid/adjudicator.py`) sends a small JSON document (evidence items, tickets, account roles, the engine's confidence) to OpenAI through `langchain-openai`
-  with a Pydantic structured-output schema: `{verdict: incident|benign|uncertain, strength: low|medium|high, cited_evidence, rationale, missing_checks}`.
-* **Human review** is a LangGraph `interrupt`: with `review: true` the case pauses after the report; `POST /agent/hybrid/decision` resumes it with approve or reopen.
-* **Deterministic mode runs the same graph without the LLM branch** and is verified identical to `engine.investigate_case` (verdict, confidence and evidence).
-
-## Guardrails (each one is a unit test, `tests/test_hybrid.py`)
-
-1. The deterministic engine decides. The LLM adds ONE evidence item, weight +-0.5 / 1.0 / 1.5 (cap `HYBRID_MAX_ADJUST`), to the same evidence book and threshold.
-2. May raise suspicion freely; may **not clear** an alert while hard evidence of abuse is present (`scope_exceeded`, `ticket_signature_invalid`, `ticket_self_approved`, `user_unauthorized`, ...).
-3. Must cite evidence ids that exist; otherwise the answer is ignored.
-4. Log text is treated as hostile data (prompt-injection): schema-constrained output, citation requirement and the weight cap mean an obeyed injection cannot force a verdict.
-5. Fails safe: no key, timeout, malformed output, open circuit breaker (3 failures, 60 s), or the per-request call cap (25) all leave the deterministic verdict untouched.
-6. Identical redacted inputs are served from an in-memory cache (free, deterministic, not counted against the call cap).
+## Guardrails common to every AI call
+Structured, schema-validated output; a per-task cache, call cap, timeout and circuit breaker; failure leaves the deterministic result untouched; names and addresses masked before text leaves (`HYBRID_REDACT`); the key is read from the environment/`.env` and never returned by any endpoint; AI output is wording or a number the engine re-checks, never a verdict.
 
 ## Data leaving the machine
-
-Only with `mode: hybrid` and only for escalated alerts. The payload is structured evidence, **never raw logs**; with `HYBRID_REDACT=standard` (default) IP addresses and user names are replaced by
-placeholders (`external-ip-1`, `user-2`), keeping only what the model needs (internal vs external, account role). `strict` also masks host names and ticket ids; `off` sends them as is.
-Internal/external is decided from the site's own `internal_cidrs`. Provider calls leave `localhost`: for sites where data must not leave, set `HYBRID_LLM=off` or point `LLM_BASE_URL`-style
-code at a local model. The API key is read from the git-ignored `.env`, handed only to the agent process by `demo up`, and never returned by any endpoint.
+Only when a key is configured and the AI task runs: the **reader** sends one ticket sentence (names masked) plus the parameter vocabulary; **Ask why** and the **review note** send the redacted report (evidence text, checks, site rules, your question); the judge (off) would send redacted evidence. Raw logs are never sent.
+Set `HYBRID_LLM=off` to send nothing, or point the code at a local model for sites where data must not leave.
 
 ## Configuration (environment or `.env`)
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `OPENAI_API_KEY` | none | enables the LLM; without it hybrid mode silently equals deterministic |
-| `HYBRID_MODEL` | `gpt-4.1-mini` | any chat model your key can use |
-| `HYBRID_LLM` | `on` | `off` = never call the LLM |
-| `HYBRID_BAND_LO` / `HYBRID_BAND_HI` | 0.40 / 0.70 | "engine is unsure" band |
-| `HYBRID_MAX_ADJUST` | 1.5 | largest evidence weight the LLM may add |
-| `HYBRID_TIMEOUT_S`, `HYBRID_MAX_CALLS` | 15, 25 | per call timeout; calls per triage request |
-| `HYBRID_REDACT` | `standard` | `off`, `standard`, `strict` |
+| `OPENAI_API_KEY` | none | enables the AI tasks; without it the engine runs as before |
+| `HYBRID_MODEL` | `gpt-4.1-mini` | default model for every AI task |
+| `HYBRID_MODEL_READER`, `HYBRID_MODEL_EXPLAIN`, `HYBRID_MODEL_FLAG` | empty | per-task override |
+| `HYBRID_READER` | `on` | `off` = never read ticket text |
+| `HYBRID_JUDGE` | `off` | `on` = the opt-in LLM judge |
+| `HYBRID_LLM` | `on` | `off` = no AI call of any kind |
+| `HYBRID_REDACT` | `standard` | `off`, `standard` (IPs, user names), `strict` (also hosts, ticket ids) |
+| `HYBRID_BAND_LO`, `HYBRID_BAND_HI`, `HYBRID_MAX_ADJUST`, `HYBRID_TIMEOUT_S`, `HYBRID_MAX_CALLS` | 0.40, 0.70, 1.5, 15, 25 | judge band, weight cap, timeout, calls per request |
+
+New site? Add a `parameters:` section to its `site.yaml` (see docs/CONFIG.md); the site rules and the reader's vocabulary are generated from the site config, never hand-written.
 
 ## Use it
-
 ```bash
-pip install -e ".[hybrid]"                       # langgraph, langchain-openai
-cyberarena demo up                               # loads .env; agent console -> Triage -> Engine: Hybrid
-curl localhost:8200/agent/hybrid/status          # model, band, guardrails, counters (no secrets)
-curl localhost:8200/agent/hybrid/graph           # the graph as Mermaid
-python scripts/hybrid_collect.py --set H2 --out results-hybrid/setH2.json     # real calls on a whole set (cached)
-python scripts/hybrid_analyze.py results-hybrid/setH2.json                    # compare policies offline, no calls
+cyberarena demo up                          # loads .env; website: See it work (checkbox "AI reads work orders", panel "Ask why"), Check your logs
+python scripts/ticket_eval.py --models gpt-4.1-mini     # score the reader (results-ticket/)
+python scripts/review_eval.py ; python scripts/explain_eval.py   # results-assist/
+curl localhost:8200/agent/hybrid/status      # models per task, counters (no secrets)
 ```
 
-## Measured results (gpt-4.1-mini, 440 real calls; full tables in `results-hybrid/analysis.md`)
-
-Accuracy / recall / false alarms, %, primary policy H1 (pre-registered in `paper/scenario_freeze.txt`, addendum 14):
-
-| Set | Status for this test | D deterministic | H1 hybrid | LLM called on |
-|---|---|---|---|---|
-| set 1 | post hoc (engine developed here) | 99 / 99 / 0 | 94 / 100 / 11 | 43 % |
-| set H | post hoc for v3 | 100 / 100 / 0 | 100 / 100 / 0 | 25 % |
-| **set H2** | **clean** | **75 / 75 / 25** | **71 / 80 / 38** | 51 % |
-| set HD (was H3) | targeted at the alert fix (engine v2a) | 100 / 100 / 0 | 88 / 100 / 25 | 38 % |
-
-Latency: about 1.0 s per alert on average at a 36 % call rate (one call is 3 to 5 s, ~1,000 tokens) against ~0.01 s deterministic.
-
-What the LLM is good and bad at (H2, descriptive): it **fixes** a ticket-context error the engine makes (H2A04: documentation ticket stretched to a PLC change, engine 0/5, LLM 5/5) and
-**breaks** a case it lacks policy for (H2B03: a routine operator setpoint nudge needing no ticket, engine 5/5, LLM 0/5). It tends to over-suspect and raises false alarms.
-
-**Next experiment (needs a NEW held-out set, because H2 has been seen):** put the site's policy into the prompt (who may change what without a ticket, `trivial` thresholds), compare a stronger
-model, and restrict escalation to the one place it helped (tickets whose text the engine cannot check). Report against the same deterministic baseline.
-
-## After the merge with critic-v6 (engine v7), exploratory
-
-With the stronger Critic the deterministic engine leaves even less room. Same pre-registered policy H1 and prompt, 240 further real calls on sets H2, H3, H4 (development sets for v7, so post hoc; `results-hybrid/v7/`):
-pooled accuracy / recall / false alarms: deterministic 92 / 100 / 17, hybrid 88 / 100 / 24, LLM alone 79 / 86 / 28. The hybrid again does not help and raises false alarms. The clean sets H5 and FZ2 have no headroom (the
-deterministic engine is already 100 %). The guardrail list of "hard evidence" was extended with the five new Critic evidence codes so the LLM cannot clear what the new Critic flags.
+## Limits
+Set MT, the hold-out texts and the templates were written by us; one site's vocabulary was tested; 25 hold-out texts is a small sample; the explainer check is exploratory; everything is simulated or recorded lab data; the reader prompt has the known "from X to Y" flaw above.

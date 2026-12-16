@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16T19:49:15+05:30",
+ "when": "2026-12-16T20:39:49+05:30",
  "command": "cyberarena bench --out /Users/archit/Documents/FINAL_EL/Aigent/results-merge/HD/v7 --cases /Users/archit/Documents/FINAL_EL/Aigent/results-hd/cases --set hd --engine v7 --seeds 1 2 3 4 5 --systems A C D",
  "python": "3.14.3",
  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
@@ -42,5 +42,5 @@
  },
  "range_families_sha256": "70717f4b4eafdc82ffd402a1a0f8edc5f42222ffc5a70f0c5241cc0fae605fc6",
  "family_set": "hd",
- "wall_seconds": 0.0
+ "wall_seconds": 0.1
 }

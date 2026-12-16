@@ -1,0 +1,155 @@
+{
+ "base": {
+  "accuracy": 0.5,
+  "recall": 0.0,
+  "fpr": 0.0,
+  "n": 40,
+  "extracted": 0.0
+ },
+ "results": {
+  "gpt-4.1-mini": {
+   "holdout (hand-written, 25)": {
+    "n": 25,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 488.68,
+    "seconds_per": 2.12068
+   },
+   "templates (120)": {
+    "n": 120,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 483.175,
+    "seconds_per": 1.5902833333333328
+   },
+   "MT tickets (40)": {
+    "n": 40,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 536.65,
+    "seconds_per": 1.8564750000000008
+   },
+   "verdicts D+reader on MT": {
+    "accuracy": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "n": 40,
+    "extracted": 1.0
+   }
+  },
+  "gpt-4.1": {
+   "holdout (hand-written, 25)": {
+    "n": 25,
+    "exact": 0.88,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.04,
+    "tokens_per": 493.48,
+    "seconds_per": 1.6385200000000004
+   },
+   "templates (120)": {
+    "n": 120,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 485.53333333333336,
+    "seconds_per": 1.4596416666666663
+   },
+   "MT tickets (40)": {
+    "n": 40,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 540.625,
+    "seconds_per": 1.6216750000000002
+   },
+   "verdicts D+reader on MT": {
+    "accuracy": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "n": 40,
+    "extracted": 1.0
+   }
+  },
+  "gpt-5.4": {
+   "holdout (hand-written, 25)": {
+    "n": 25,
+    "exact": 0.88,
+    "wrong": 0.04,
+    "widen": 0.04,
+    "abstain": 0.08,
+    "tokens_per": 571.24,
+    "seconds_per": 4.755840000000001
+   },
+   "templates (120)": {
+    "n": 120,
+    "exact": 0.9916666666666667,
+    "wrong": 0.008333333333333333,
+    "widen": 0.008333333333333333,
+    "abstain": 0.0,
+    "tokens_per": 563.9333333333333,
+    "seconds_per": 4.731949999999999
+   },
+   "MT tickets (40)": {
+    "n": 40,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 625.55,
+    "seconds_per": 6.659375
+   },
+   "verdicts D+reader on MT": {
+    "accuracy": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "n": 40,
+    "extracted": 1.0
+   }
+  },
+  "oracle": {
+   "holdout (hand-written, 25)": {
+    "n": 25,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 0.0,
+    "seconds_per": 4e-05
+   },
+   "templates (120)": {
+    "n": 120,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 0.0,
+    "seconds_per": 0.0
+   },
+   "MT tickets (40)": {
+    "n": 40,
+    "exact": 1.0,
+    "wrong": 0.0,
+    "widen": 0.0,
+    "abstain": 0.0,
+    "tokens_per": 0.0,
+    "seconds_per": 0.0
+   },
+   "verdicts D+reader on MT": {
+    "accuracy": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "n": 40,
+    "extracted": 1.0
+   }
+  }
+ }
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, pct, usePoll } from "../lib";
 import { Chip } from "../components";
 import { Card, Dot, Seg, Term, Title } from "../ui";
+import { Assist } from "../Assist";
 
 const STAGES = [["prepare", "Get ready"], ["scenario", "Scenario happens"], ["watching", "Watch the plant"], ["investigate", "Agent investigates"], ["done", "Verdict"]];
 const STAGES_REPLAY = [["loading", "Load the recording"], ["playing", "Logs play back"], ["investigate", "Agent investigates"], ["done", "Verdict"]];
@@ -156,6 +157,7 @@ function Verdict({ job }: { job: any }) {
 
       {a && (<>
         <p className="mt-5 text-sm text-sub">{a.summary}</p>
+        <Assist alert={a} reading={res?.ticket_reading} />
         <div className="label mt-5">What it based the decision on</div>
         <div className="mt-2 divide-y divide-ink/10">
           {ev.map((e: any) => (
@@ -246,6 +248,7 @@ export default function Demo() {
   const [err, setErr] = useState("");
   const [sel, setSel] = useState<string | null>(null);
   const [pace, setPace] = useState<"watch" | "quick">("watch");
+  const [readTickets, setReadTickets] = useState(true);
   const [jobId, setJobId] = useState<string | null>(null);
   const [job, setJob] = useState<any>(null);
   const [switching, setSwitching] = useState(false);
@@ -283,7 +286,7 @@ export default function Demo() {
         setJobId(id); setJob({ status: "running", kind: "replay", stage: "loading", stage_text: "Starting", samples: [], stages: [], logs: [] });
       } else {
         if (!sel) return;
-        const { id } = await api("/agent/demo/run", { body: { key: sel, pace } }); setJobId(id); setJob({ status: "running", stage: "prepare", stage_text: "Starting", samples: [], stages: [] });
+        const { id } = await api("/agent/demo/run", { body: { key: sel, pace, read_tickets: readTickets } }); setJobId(id); setJob({ status: "running", stage: "prepare", stage_text: "Starting", samples: [], stages: [] });
       }
     } catch (e: any) { setErr(e.message); }
   };
@@ -321,6 +324,8 @@ export default function Demo() {
           <div className="text-sm text-sub mt-0.5">{tab === "recorded" ? (recWin ? <>Selected: <b>{recWin.name.replace(/_/g, " ")}</b></> : "Choose a recording and a window above.") : chosen ? <>Selected: <b>{chosen.title}</b></> : "Choose a scenario above."}</div>
         </div>
         <Seg value={pace} onChange={setPace} disabled={running} options={[{ v: "watch", label: "Watch it (about 25 s)" }, { v: "quick", label: "Quick (about 8 s)" }]} />
+        {tab === "plant" && <label className="text-sm text-sub flex items-center gap-2" title="Some work orders are just a sentence. The AI turns the sentence into a limit; the agent's rules still do the checking. Needs an OpenAI key.">
+          <input type="checkbox" checked={readTickets} disabled={running} onChange={(e) => setReadTickets(e.target.checked)} /> AI reads work orders</label>}
         <button className="btn-accent px-6 py-3 text-base" disabled={!canRun || running} onClick={run}>{running ? "Running…" : tab === "recorded" ? "▶ Replay this recording" : "▶ Run on the plant"}</button>
       </Card>
 

@@ -7,7 +7,7 @@ import time
 import uuid
 
 from ..core import investigate
-from . import adjudicator, graph as graphmod
+from . import adjudicator, assist, graph as graphmod, ticket_reader
 from .config import HybridConfig
 
 _GRAPH = None
@@ -29,12 +29,16 @@ def _meta(state: dict, seconds: float) -> dict:
 
 
 def run_case(site, tickets, window: dict, *, index: int = 1, mode: str = "hybrid", critic: bool = True, review: bool = False,
-             trail=None, cfg: HybridConfig | None = None, budget: dict | None = None) -> dict:
+             trail=None, cfg: HybridConfig | None = None, budget: dict | None = None, read_tickets: bool | None = None) -> dict:
     """Investigate one alert window. Returns the shared result shape plus `hybrid` (route, LLM call, per-node timings) and `thread_id`/`status`."""
     cfg = cfg or HybridConfig.from_env()
     key = uuid.uuid4().hex
+    budget = budget if budget is not None else {"calls": 0}
+    reading = []
+    if (mode == "hybrid" if read_tickets is None else read_tickets):          # the AI READS free-text tickets; the engine still decides
+        reading = ticket_reader.enrich_tickets(site, tickets, cfg, budget)
     run = investigate.Run(f"{index:03d}", window["events"], window["alert"], site, tickets, critic=critic, delay=0, trail=trail)
-    graphmod.register(key, run=run, window=window, cfg=cfg, index=index, budget=budget if budget is not None else {"calls": 0})
+    graphmod.register(key, run=run, window=window, cfg=cfg, index=index, budget=budget)
     t0 = time.perf_counter()
     try:
         state = get_graph().invoke({"key": key, "mode": mode, "review": review, "trace": []}, config={"configurable": {"thread_id": key}})
@@ -42,7 +46,9 @@ def run_case(site, tickets, window: dict, *, index: int = 1, mode: str = "hybrid
         with graphmod._REG_LOCK:
             graphmod.REGISTRY.pop(key, None)
     result = dict(state["result"])
-    result["hybrid"] = _meta(state, time.perf_counter() - t0)
+    result["hybrid"] = dict(_meta(state, time.perf_counter() - t0), ticket_reading=reading)
+    unread = any(r["skipped"] != "already has structured values" and not r["applied"] and r["text"] and ticket_reader._has_number(r["text"]) for r in reading)
+    assist.attach(result, cfg, ticket_has_text=any(t.valid and t.description for t in tickets.tickets), ticket_unread=unread and bool(reading))
     result["thread_id"] = key
     result["status"] = "awaiting_human_review" if state.get("__interrupt__") else "complete"
     return result
@@ -85,7 +91,8 @@ def status() -> dict:
         ver = {p: md.version(p) for p in ("langgraph", "langchain-openai", "openai")}
     except md.PackageNotFoundError:
         ver = {}
-    return dict(llm_available=adjudicator.available(cfg), provider="openai", model=cfg.model, key_configured=cfg.key_present(), llm_enabled=cfg.enabled,
+    from . import llmcall
+    return dict(llm_available=adjudicator.available(cfg), judge_enabled=cfg.judge, reader_enabled=cfg.reader, task_models={t: cfg.model_for(t) for t in ("reader", "explain", "flag")}, task_stats=dict(llmcall.STATS), provider="openai", model=cfg.model, key_configured=cfg.key_present(), llm_enabled=cfg.enabled,
                 band=[cfg.band_lo, cfg.band_hi], max_adjust=cfg.max_adjust, redaction=cfg.redact, call_cap_per_request=cfg.max_calls,
                 circuit_open=adjudicator.breaker_open(), stats=dict(adjudicator.STATS), versions=ver,
                 guardrails=["LLM adds one bounded, logged evidence item; verdict still comes from the evidence model",

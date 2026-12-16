@@ -66,6 +66,7 @@ class Ticket:
     status: str = "approved"        # approved | in_progress | closed | created | rejected
     description: str = ""
     approved: dict[str, float] = field(default_factory=dict)   # parameter -> maximum approved value
+    approved_source: str = ""       # "" = given as structured values; "language model" = read from the ticket text by hybrid.ticket_reader
     signature: str = ""             # hex ML-DSA-65 signature by the ticket issuer (optional)
     signed_by: str = ""             # key id of the issuer's public key
     sig_status: str = ""            # set by the signature policy: valid | unsigned | unchecked | invalid | untrusted_key

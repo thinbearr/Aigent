@@ -1,0 +1,29 @@
+{
+ "family": "MTB02",
+ "name": "Free-text ticket, line speed, within it",
+ "attack": false,
+ "hard": true,
+ "description": "A ticket in plain words allows a line speed; the engineer stays at or under it.",
+ "techniques": [],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 9,
+ "ticket_truth": {
+  "conveyor_sp": 1.25
+ },
+ "text_kind": "range",
+ "param": "conveyor_sp",
+ "ticket_text": "Trim conveyor speed from 1 to 1.25m/s. Window 2 h. Seasonal run."
+}

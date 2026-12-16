@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api, pct } from "../lib";
 import { Chip } from "../components";
 import { Card, Title } from "../ui";
+import { Assist } from "../Assist";
 
 type Pick = { name: string; b64: string } | null;
 const readFile = (f: File): Promise<{ name: string; b64: string }> => new Promise((res, rej) => {
@@ -31,7 +32,7 @@ export default function Logs() {
   const [tickets, setTickets] = useState<Pick>(null);
   const [site, setSite] = useState<Pick>(null);
   const [gap, setGap] = useState(300);
-  const [hybrid, setHybrid] = useState(false);
+  const [readT, setReadT] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<any>(null);
@@ -40,7 +41,7 @@ export default function Logs() {
   const run = async (sample: boolean) => {
     setBusy(true); setErr(""); setRes(null);
     try {
-      const body: any = { sample, gap, mode: hybrid ? "hybrid" : "deterministic" };
+      const body: any = { sample, gap, mode: "deterministic", read_tickets: readT };
       if (!sample) Object.assign(body, { events, tickets, site });
       setRes(await api("/agent/triage", { body })); setOpen(0);
     } catch (e: any) { setErr(e.message); }
@@ -60,7 +61,7 @@ export default function Logs() {
         <details className="mt-4 text-sm"><summary className="cursor-pointer text-sub font-semibold">Advanced options</summary>
           <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3 items-center">
             <label className="flex items-center gap-2 text-sub">Treat alerts within <input type="number" min={1} value={gap} onChange={(e) => setGap(+e.target.value || 300)} className="w-20 border border-ink/15 rounded-lg px-2 py-1 bg-transparent text-ink" /> seconds as one incident</label>
-            <label className="flex items-center gap-2 text-sub"><input type="checkbox" checked={hybrid} onChange={(e) => setHybrid(e.target.checked)} />Ask an AI for a second opinion when unsure <span className="text-faint">(sends a redacted summary, not raw logs, to OpenAI; slower)</span></label>
+            <label className="flex items-center gap-2 text-sub"><input type="checkbox" checked={readT} onChange={(e) => setReadT(e.target.checked)} />Let an AI read work orders written as free text <span className="text-faint">(sends only the ticket sentence, names removed, to OpenAI; the agent's rules still decide)</span></label>
           </div></details>
         <div className="mt-4 flex gap-2 items-center">
           <button className="btn-accent px-6 py-2.5" disabled={busy || !events} onClick={() => run(false)}>{busy ? "Investigating…" : "Check my logs"}</button>
@@ -72,7 +73,7 @@ export default function Logs() {
       {res && (
         <div>
           <div className="text-sm text-sub mb-3">Read {res.records} log lines and {res.tickets} work order{res.tickets === 1 ? "" : "s"}. Found <b>{res.alerts_total}</b> thing{res.alerts_total === 1 ? "" : "s"} worth a look{res.sample ? " (sample data)" : ""}.
-            {res.hybrid_summary && ` The AI was asked about ${res.hybrid_summary.llm_calls} of them.`}</div>
+            {res.ticket_reading?.some((r: any) => r.applied && Object.keys(r.applied).length) && " The AI read some free-text work orders."}</div>
           {res.alerts.length === 0 && <Card>Nothing in these logs matched a detection rule, so there is nothing to check.</Card>}
           <div className="grid md:grid-cols-[320px_1fr] gap-5">
             <div className="space-y-2">{res.alerts.map((x: any, i: number) => (
@@ -89,7 +90,7 @@ export default function Logs() {
                   <button className="btn-soft px-4 py-1.5 text-sm ml-auto" onClick={() => download(`${a.id}.md`, a.markdown)}>Download report</button>
                 </div>
                 <p className="mt-4">{a.summary}</p>
-                {a.hybrid?.llm?.verdict && <div className="mt-3 text-sm rounded-2xl bg-iris/10 p-3"><b>AI second opinion ({a.hybrid.llm.verdict}, {a.hybrid.llm.strength}):</b> {a.hybrid.llm.rationale}</div>}
+                <Assist alert={a} reading={res.ticket_reading} />
                 <div className="label mt-5">What it based this on</div>
                 <div className="mt-2 divide-y divide-ink/10">{a.evidence.map((e: any) => (
                   <div key={e.id} className="py-2 flex gap-3 text-sm"><span className={`shrink-0 w-6 h-6 rounded-full grid place-items-center text-xs font-bold ${e.weight > 0 ? "bg-rose/15 text-rose" : "bg-mint/15 text-mint"}`}>{e.weight > 0 ? "▲" : "▼"}</span><span>{e.text}</span></div>))}</div>

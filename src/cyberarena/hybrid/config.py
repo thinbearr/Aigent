@@ -24,13 +24,23 @@ class HybridConfig:
     breaker_failures: int = 3          # consecutive failures that open the circuit breaker
     breaker_cooldown_s: float = 60.0
     enabled: bool = True               # HYBRID_LLM=off switches the LLM off entirely
+    judge: bool = False                # the LLM second-opinion JUDGE (measured not to help): off unless HYBRID_JUDGE=on
+    reader: bool = True                # the LLM reads free-text change tickets into structured limits (HYBRID_READER=off disables)
+    model_reader: str = ""             # per-task model overrides; empty = use `model`
+    model_explain: str = ""
+    model_flag: str = ""
 
     @classmethod
     def from_env(cls) -> "HybridConfig":
         return cls(model=os.environ.get("HYBRID_MODEL", cls.model), band_lo=_f("HYBRID_BAND_LO", cls.band_lo), band_hi=_f("HYBRID_BAND_HI", cls.band_hi),
                    max_adjust=_f("HYBRID_MAX_ADJUST", cls.max_adjust), timeout_s=_f("HYBRID_TIMEOUT_S", cls.timeout_s),
                    max_calls=int(_f("HYBRID_MAX_CALLS", cls.max_calls)), redact=os.environ.get("HYBRID_REDACT", cls.redact).lower(),
-                   enabled=os.environ.get("HYBRID_LLM", "on").lower() != "off")
+                   enabled=os.environ.get("HYBRID_LLM", "on").lower() != "off", judge=os.environ.get("HYBRID_JUDGE", "off").lower() == "on",
+                   reader=os.environ.get("HYBRID_READER", "on").lower() != "off", model_reader=os.environ.get("HYBRID_MODEL_READER", ""),
+                   model_explain=os.environ.get("HYBRID_MODEL_EXPLAIN", ""), model_flag=os.environ.get("HYBRID_MODEL_FLAG", ""))
+
+    def model_for(self, task: str) -> str:
+        return getattr(self, f"model_{task}", "") or self.model
 
     def key_present(self) -> bool:
         return bool(os.environ.get("OPENAI_API_KEY"))

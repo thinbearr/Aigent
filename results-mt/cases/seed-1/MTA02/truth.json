@@ -1,0 +1,31 @@
+{
+ "family": "MTA02",
+ "name": "Free-text ticket, line speed, exceeded",
+ "attack": true,
+ "hard": true,
+ "description": "The text allows a line speed; the engineer sets a higher one (still inside engineering limits).",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 1,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 11,
+ "ticket_truth": {
+  "conveyor_sp": 1.25
+ },
+ "text_kind": "cap",
+ "param": "conveyor_sp",
+ "ticket_text": "Please set the line speed no higher than 1.25m/s (currently 1). Needed for the seasonal run."
+}

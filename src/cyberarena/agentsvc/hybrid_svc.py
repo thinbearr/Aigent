@@ -43,3 +43,41 @@ def hybrid_decision(body: Decision):
         raise HTTPException(404, "No case is waiting for review under that thread id.")
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+
+
+# ---------------------------------------------------------------- plain-English explanation and "why did you decide that?"
+import json as _json
+
+_SITE = {}
+
+
+def _site():
+    if "s" not in _SITE:
+        from ..core import site as sitemod
+        from .investigate_svc import SITE_YAML
+        _SITE["s"] = sitemod.load(str(SITE_YAML))
+    return _SITE["s"]
+
+
+class ExplainIn(BaseModel):
+    alert: dict                      # one finished alert exactly as the triage / demo endpoints returned it
+    question: str = ""
+    ai: bool = True                  # False: only the offline plain-English summary
+
+
+@router.post("/agent/explain")
+def explain_endpoint(body: ExplainIn):
+    """A plain-English summary (always, offline) and, if a question is asked and an LLM is configured, a grounded answer. Never changes a verdict."""
+    from ..hybrid import explain, review
+    from ..hybrid.config import HybridConfig
+    if len(_json.dumps(body.alert)) > 200_000:
+        raise HTTPException(413, "That alert is too large to explain.")
+    if not isinstance(body.alert.get("evidence"), list):
+        raise HTTPException(400, "Send one alert with its evidence list.")
+    cfg = HybridConfig.from_env()
+    out = explain.ask(body.alert, body.question, cfg, _site()) if body.ai and body.question.strip() else dict(plain=explain.plain_summary(body.alert), question=body.question, answer=None,
+                                                                                                             cited=[], used_llm=False, error=None, skipped=None, model=None, grounded=False)
+    rv = body.alert.get("review") or {}
+    if body.ai and rv.get("advised") and not rv.get("note"):
+        out["review"] = review.add_note(rv, body.alert.get("evidence", []), body.alert.get("classification", ""), cfg, _site())
+    return out

@@ -13,7 +13,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 4.917033948004246e-06,
+    "seconds": 2.6249908842146397e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -37,7 +37,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.0003650409635156393,
+    "seconds": 0.0001336249988526106,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -69,7 +69,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.000360208039637655,
+    "seconds": 0.0001438329927623272,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -94,7 +94,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00018791697220876813,
+    "seconds": 8.9791021309793e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -122,7 +122,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 0.0001812499831430614,
+    "seconds": 8.333398727700114e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -154,7 +154,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00020158395636826754,
+    "seconds": 9.400001727044582e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -174,7 +174,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.3750395737588406e-06,
+    "seconds": 2.541986759752035e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -198,7 +198,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 9.129202226176858e-05,
+    "seconds": 0.00018483400344848633,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -234,7 +234,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.00018416601233184338,
+    "seconds": 0.0003610840067267418,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -259,7 +259,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.825003169476986e-05,
+    "seconds": 0.00018720905063673854,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -291,7 +291,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.00012624997179955244,
+    "seconds": 0.0002649170346558094,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -320,7 +320,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010116701014339924,
+    "seconds": 0.00022737495601177216,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -340,7 +340,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.9579892978072166e-06,
+    "seconds": 4.458008334040642e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -364,7 +364,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.283402374014258e-05,
+    "seconds": 0.00013624998973682523,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -396,7 +396,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010599999222904444,
+    "seconds": 0.00012470799265429378,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -421,7 +421,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.412497118115425e-05,
+    "seconds": 8.85830377228558e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -449,7 +449,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.508400060236454e-05,
+    "seconds": 8.66670161485672e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -481,7 +481,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.937497088685632e-05,
+    "seconds": 9.829195914790034e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -501,7 +501,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.500011421740055e-06,
+    "seconds": 1.708976924419403e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -525,7 +525,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.925000343471766e-05,
+    "seconds": 7.183302659541368e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -554,7 +554,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.46659711189568e-05,
+    "seconds": 9.529199451208115e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -579,7 +579,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.025002898648381e-05,
+    "seconds": 0.00010004104115068913,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -607,7 +607,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.204201003536582e-05,
+    "seconds": 8.120900020003319e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -636,7 +636,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.929200703278184e-05,
+    "seconds": 8.908298332244158e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -656,7 +656,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.4159595593810081e-06,
+    "seconds": 1.5830155462026596e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -680,7 +680,7 @@
       "weight": 2.1
      }
     ],
-    "seconds": 6.87920255586505e-05,
+    "seconds": 9.14999982342124e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -713,7 +713,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00013162504183128476,
+    "seconds": 0.00016312504885718226,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -738,7 +738,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.466700091958046e-05,
+    "seconds": 8.879200322553515e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -767,7 +767,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.0001087080454453826,
+    "seconds": 0.00011475000064820051,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -796,7 +796,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.937502909451723e-05,
+    "seconds": 0.00010479195043444633,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -816,7 +816,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.167005393654108e-06,
+    "seconds": 1.2500095181167126e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -844,7 +844,7 @@
       "weight": 0.4
      }
     ],
-    "seconds": 7.141701644286513e-05,
+    "seconds": 8.716597221791744e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -880,7 +880,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.00010379200102761388,
+    "seconds": 0.00011391699081286788,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -912,7 +912,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.370802970603108e-05,
+    "seconds": 8.50000069476664e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -944,7 +944,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.062500273808837e-05,
+    "seconds": 8.125003660097718e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -980,7 +980,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.879200322553515e-05,
+    "seconds": 9.070796659216285e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1000,7 +1000,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 9.589712135493755e-07,
+    "seconds": 9.5803989097476e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1032,7 +1032,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.170898607000709e-05,
+    "seconds": 7.704197196289897e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1072,7 +1072,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010079203639179468,
+    "seconds": 0.00010433397255837917,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1108,7 +1108,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.645904017612338e-05,
+    "seconds": 8.616701234132051e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1144,7 +1144,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.579198038205504e-05,
+    "seconds": 8.612498641014099e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1184,7 +1184,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.558297460898757e-05,
+    "seconds": 9.483296889811754e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1204,7 +1204,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.7919810488820076e-06,
+    "seconds": 1.9160215742886066e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1221,7 +1221,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.020899698138237e-05,
+    "seconds": 6.574997678399086e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1248,7 +1248,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.854198338463902e-05,
+    "seconds": 9.104202035814524e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1271,7 +1271,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.500002928078175e-05,
+    "seconds": 6.750004831701517e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1294,7 +1294,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.52089947834611e-05,
+    "seconds": 6.737496005371213e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1321,7 +1321,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.06670107319951e-05,
+    "seconds": 7.274997187778354e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1341,7 +1341,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.4589750207960606e-06,
+    "seconds": 1.500011421740055e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1358,7 +1358,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.2332994528114796e-05,
+    "seconds": 5.749997217208147e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1387,7 +1387,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00011270801769569516,
+    "seconds": 0.0001287920167669654,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1408,7 +1408,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 7.095799082890153e-05,
+    "seconds": 7.316702976822853e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1433,7 +1433,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 9.27080400288105e-05,
+    "seconds": 9.599997429177165e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1458,7 +1458,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.591602090746164e-05,
+    "seconds": 8.579198038205504e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1478,7 +1478,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.8329592421650887e-06,
+    "seconds": 1.8749851733446121e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1502,7 +1502,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.070897845551372e-05,
+    "seconds": 7.520901272073388e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1535,7 +1535,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00013825000496581197,
+    "seconds": 0.00013054197188466787,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1560,7 +1560,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.31250217743218e-05,
+    "seconds": 8.220801828429103e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1589,7 +1589,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00010791700333356857,
+    "seconds": 0.00010754098184406757,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1618,7 +1618,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.849999332800508e-05,
+    "seconds": 9.850005153566599e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1638,7 +1638,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 8.330098353326321e-07,
+    "seconds": 9.999494068324566e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1655,7 +1655,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 4.549999721348286e-05,
+    "seconds": 5.137501284480095e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1680,7 +1680,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.200002437457442e-05,
+    "seconds": 7.520802319049835e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1701,7 +1701,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 6.020901491865516e-05,
+    "seconds": 5.766598042100668e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1724,7 +1724,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.229197606444359e-05,
+    "seconds": 6.366701563820243e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1749,7 +1749,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 6.741698598489165e-05,
+    "seconds": 6.870896322652698e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1769,7 +1769,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.8330174498260021e-06,
+    "seconds": 1.95804750546813e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1781,7 +1781,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.1834020521491766e-05,
+    "seconds": 5.3708034101873636e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1793,7 +1793,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.791602259501815e-05,
+    "seconds": 5.312502617016435e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1805,7 +1805,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.57499991171062e-05,
+    "seconds": 4.533299943432212e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1817,7 +1817,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.233396612107754e-05,
+    "seconds": 4.229199839755893e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1829,7 +1829,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.208402242511511e-05,
+    "seconds": 4.187499871477485e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -1849,7 +1849,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.291045919060707e-06,
+    "seconds": 1.4160177670419216e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1877,7 +1877,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.179100066423416e-05,
+    "seconds": 8.129200432449579e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1917,7 +1917,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.00014174997340887785,
+    "seconds": 0.000161041971296072,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1946,7 +1946,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.73749959282577e-05,
+    "seconds": 9.129196405410767e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -1982,7 +1982,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.00011837499914690852,
+    "seconds": 0.00012170796981081367,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2015,7 +2015,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010412500705569983,
+    "seconds": 0.00010549998842179775,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2035,7 +2035,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.7919886633753777e-06,
+    "seconds": 2.667016815394163e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2047,7 +2047,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.066602559760213e-05,
+    "seconds": 4.208402242511511e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2059,7 +2059,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.808296216651797e-05,
+    "seconds": 4.9332971684634686e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2071,7 +2071,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.5666994992643595e-05,
+    "seconds": 4.679098492488265e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2083,7 +2083,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.349998198449612e-05,
+    "seconds": 4.341697786003351e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2095,7 +2095,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.2499974370002747e-05,
+    "seconds": 4.229199839755893e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2115,7 +2115,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.666027285158634e-06,
+    "seconds": 2.7919886633753777e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2132,7 +2132,7 @@
       "weight": 1.0
      }
     ],
-    "seconds": 5.9582991525530815e-05,
+    "seconds": 6.212497828528285e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2157,7 +2157,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.045802289620042e-05,
+    "seconds": 9.26670036278665e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2178,7 +2178,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.570802699774504e-05,
+    "seconds": 7.633300265297294e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2201,7 +2201,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.012499893084168e-05,
+    "seconds": 8.124997839331627e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2226,7 +2226,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.391699520871043e-05,
+    "seconds": 8.324999362230301e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2271,7 +2271,7 @@
       "weight": 0.8
      }
     ],
-    "seconds": 7.358303992077708e-05,
+    "seconds": 7.233297219499946e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2307,7 +2307,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010883301729336381,
+    "seconds": 0.00010954204481095076,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2336,7 +2336,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.033404057845473e-05,
+    "seconds": 8.883303962647915e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2368,7 +2368,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 9.312498150393367e-05,
+    "seconds": 9.354099165648222e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2404,7 +2404,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010254199150949717,
+    "seconds": 0.00010208401363343,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2424,7 +2424,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.8749851733446121e-06,
+    "seconds": 2.125045284628868e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2448,7 +2448,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.525003118440509e-05,
+    "seconds": 8.145900210365653e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2480,7 +2480,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.57080046646297e-05,
+    "seconds": 0.00010883400682359934,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2505,7 +2505,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.920799544081092e-05,
+    "seconds": 8.058402454480529e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2533,7 +2533,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 7.995899068191648e-05,
+    "seconds": 7.95419909991324e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2565,7 +2565,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.0002752079744823277,
+    "seconds": 9.124999633058906e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2585,7 +2585,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.7500133253633976e-06,
+    "seconds": 1.5840050764381886e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2609,7 +2609,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 8.537498069927096e-05,
+    "seconds": 7.108401041477919e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2645,7 +2645,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.0001585420104674995,
+    "seconds": 0.00013937504263594747,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2670,7 +2670,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.970801718533039e-05,
+    "seconds": 8.49170028232038e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2702,7 +2702,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.00011650001397356391,
+    "seconds": 0.00011354201706126332,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2731,7 +2731,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010062503861263394,
+    "seconds": 0.00010108400601893663,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2751,7 +2751,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.8750433810055256e-06,
+    "seconds": 2.00001522898674e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2775,7 +2775,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.895797559991479e-05,
+    "seconds": 8.058303501456976e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2807,7 +2807,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010120897786691785,
+    "seconds": 0.00010970799485221505,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2832,7 +2832,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.133298251777887e-05,
+    "seconds": 8.579198038205504e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2860,7 +2860,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.258299203589559e-05,
+    "seconds": 8.554098894819617e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2892,7 +2892,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.499996667727828e-05,
+    "seconds": 9.679095819592476e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -2912,7 +2912,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 3.999972250312567e-06,
+    "seconds": 1.915963366627693e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2936,7 +2936,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.0001837909803725779,
+    "seconds": 7.279199780896306e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2965,7 +2965,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.0003607500111684203,
+    "seconds": 9.658298222348094e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -2990,7 +2990,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.770801989361644e-05,
+    "seconds": 8.141604484990239e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3018,7 +3018,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.629204239696264e-05,
+    "seconds": 8.425000123679638e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3047,7 +3047,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.308295557275414e-05,
+    "seconds": 9.062502067536116e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -3067,7 +3067,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 3.7919962778687477e-06,
+    "seconds": 1.6249832697212696e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3091,7 +3091,7 @@
       "weight": 2.1
      }
     ],
-    "seconds": 0.00018050003563985229,
+    "seconds": 7.787504000589252e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3124,7 +3124,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00044537504436448216,
+    "seconds": 0.0001367499935440719,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3149,7 +3149,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00011516700033098459,
+    "seconds": 8.454202907159925e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3178,7 +3178,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.0001224580337293446,
+    "seconds": 0.000106374965980649,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3207,7 +3207,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00011004199041053653,
+    "seconds": 9.849999332800508e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -3227,7 +3227,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 3.5830307751893997e-06,
+    "seconds": 1.5409896150231361e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3255,7 +3255,7 @@
       "weight": 0.4
      }
     ],
-    "seconds": 0.00017645797925069928,
+    "seconds": 7.120799273252487e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3291,7 +3291,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.0002590829972177744,
+    "seconds": 0.00010025000665336847,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3323,7 +3323,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.00012812501518055797,
+    "seconds": 8.166697807610035e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3355,7 +3355,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.541700663045049e-05,
+    "seconds": 8.058402454480529e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3391,7 +3391,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.0001551249879412353,
+    "seconds": 9.14999982342124e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -3411,7 +3411,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.0830193534493446e-06,
+    "seconds": 1.8749851733446121e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3435,7 +3435,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.112504681572318e-05,
+    "seconds": 6.766599835827947e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3467,7 +3467,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.887502528727055e-05,
+    "seconds": 9.56250005401671e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3492,7 +3492,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.695797830820084e-05,
+    "seconds": 7.629097672179341e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3520,7 +3520,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.100003469735384e-05,
+    "seconds": 7.891602581366897e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3552,7 +3552,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.987495675683022e-05,
+    "seconds": 8.820800576359034e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -3572,7 +3572,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 8.750357665121555e-07,
+    "seconds": 8.33999365568161e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3589,7 +3589,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 4.824995994567871e-05,
+    "seconds": 4.820898175239563e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3639,7 +3639,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.041600136086345e-05,
+    "seconds": 6.3000014051795e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3662,7 +3662,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.258301436901093e-05,
+    "seconds": 6.250001024454832e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3689,7 +3689,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.983301136642694e-05,
+    "seconds": 6.762502016499639e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -3709,7 +3709,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.5840050764381886e-06,
+    "seconds": 1.3750395737588406e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3726,7 +3726,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.075001485645771e-05,
+    "seconds": 5.508301546797156e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3755,7 +3755,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.0005762919900007546,
+    "seconds": 0.0005594170070253313,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3776,7 +3776,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.270802209153771e-05,
+    "seconds": 7.624999852851033e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3801,7 +3801,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00010070798452943563,
+    "seconds": 9.716599015519023e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3826,7 +3826,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.091699030250311e-05,
+    "seconds": 8.90420051291585e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -3846,7 +3846,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.9999570213258266e-06,
+    "seconds": 1.8750433810055256e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3870,7 +3870,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.537496276199818e-05,
+    "seconds": 7.091602310538292e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3903,7 +3903,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00013641698751598597,
+    "seconds": 0.00012670800788328052,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3928,7 +3928,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.520798292011023e-05,
+    "seconds": 8.349999552592635e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3957,7 +3957,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00010987499263137579,
+    "seconds": 0.00010662502609193325,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -3986,7 +3986,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.879103163257241e-05,
+    "seconds": 0.0003527920343913138,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -4006,7 +4006,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.3750395737588406e-06,
+    "seconds": 1.2500095181167126e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4023,7 +4023,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.466601578518748e-05,
+    "seconds": 5.729199619963765e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4048,7 +4048,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.200004231184721e-05,
+    "seconds": 8.162501035258174e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4069,7 +4069,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 6.49159774184227e-05,
+    "seconds": 6.30829599685967e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4092,7 +4092,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.766704609617591e-05,
+    "seconds": 6.72080204822123e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4117,7 +4117,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.233303040266037e-05,
+    "seconds": 7.362500764429569e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -4137,7 +4137,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.8749851733446121e-06,
+    "seconds": 1.7909915186464787e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4149,7 +4149,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.3166044633835554e-05,
+    "seconds": 4.287500632926822e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4161,7 +4161,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.908296978101134e-05,
+    "seconds": 4.895799793303013e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4173,7 +4173,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.6124972868710756e-05,
+    "seconds": 4.433299181982875e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4185,7 +4185,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.295801045373082e-05,
+    "seconds": 4.2000028770416975e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4197,7 +4197,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.229199839755893e-05,
+    "seconds": 4.220899427309632e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -4217,7 +4217,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.625041477382183e-06,
+    "seconds": 1.500011421740055e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4245,7 +4245,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.829198148101568e-05,
+    "seconds": 7.816695142537355e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4285,7 +4285,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.00016241701086983085,
+    "seconds": 0.00014704198110848665,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4314,7 +4314,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.20419697649777e-05,
+    "seconds": 9.087496437132359e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4350,7 +4350,2398 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.0001224579755216837,
+    "seconds": 0.00011891702888533473,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.254,
+    "tool_calls": 8,
+    "prelim": 0.789,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00010533398017287254,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H2B06",
+  "name": "Shift with alarms and acknowledgements",
+  "attack": false,
+  "hard": false,
+  "events": 8,
+  "alert": "a.kulkarni logged in to erp-01 via corp from 10.40.1.11",
+  "alert_triggered": false,
+  "results": {
+   "A": {
+    "incident": false,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.249958924949169e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 3,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 3.937497967854142e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 3,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.591600736603141e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 3,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.3249980080872774e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 3,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.0834012906998396e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 3,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 3.970798570662737e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H2B07",
+  "name": "Vendor migration with credentials file",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "vendor.svc read /Projects/Line2_MixTank/project_config.ini on eng-ws-01",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.04198295250535e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 6,
+    "prelim": 0.5,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "credential_file_access",
+      "weight": 1.0
+     }
+    ],
+    "seconds": 7.025001104921103e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.52,
+    "tool_calls": 8,
+    "prelim": 0.5,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "credential_file_access",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.845802560448647e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 7,
+    "prelim": 0.5,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "credential_file_access",
+      "weight": 1.0
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.654097862541676e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 7,
+    "prelim": 0.5,
+    "overturned": false,
+    "mitre": [
+     "T0859"
+    ],
+    "evidence": [
+     {
+      "code": "credential_file_access",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 7.812498370185494e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.52,
+    "tool_calls": 8,
+    "prelim": 0.5,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "credential_file_access",
+      "weight": 1.0
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.308299584314227e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "family": "H2B08",
+  "name": "IT inventory with a register read",
+  "attack": false,
+  "hard": false,
+  "events": 9,
+  "alert": "Network enumeration of the control subnet from corp-ws-02",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.667009200900793e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.589,
+    "tool_calls": 6,
+    "prelim": 0.589,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     }
+    ],
+    "seconds": 7.075001485645771e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.608,
+    "tool_calls": 8,
+    "prelim": 0.589,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00010729196947067976,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.49,
+    "tool_calls": 7,
+    "prelim": 0.589,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.59590363688767e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.698,
+    "tool_calls": 7,
+    "prelim": 0.589,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.958298712968826e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.608,
+    "tool_calls": 8,
+    "prelim": 0.589,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0840"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "internal_enumeration",
+      "weight": 0.8
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.937497088685632e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A01",
+  "name": "Coworker's account, no ticket",
+  "attack": true,
+  "hard": true,
+  "events": 8,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.4579854905605316e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 5,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 6.474996916949749e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.636,
+    "tool_calls": 7,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.437499102205038e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.52,
+    "tool_calls": 6,
+    "prelim": 0.618,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.720896974205971e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.723,
+    "tool_calls": 6,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 7.870804984122515e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.636,
+    "tool_calls": 7,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.979201084002852e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A02",
+  "name": "Parameter ticket used for a logic change",
+  "attack": true,
+  "hard": true,
+  "events": 5,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2500095181167126e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.646,
+    "tool_calls": 6,
+    "prelim": 0.646,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     }
+    ],
+    "seconds": 7.508299313485622e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.731,
+    "tool_calls": 9,
+    "prelim": 0.646,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 7.0
+     }
+    ],
+    "seconds": 0.00014883303083479404,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 7,
+    "prelim": 0.646,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 8.504197467118502e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.731,
+    "tool_calls": 8,
+    "prelim": 0.646,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 4.0
+     }
+    ],
+    "seconds": 0.00011516601080074906,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.142,
+    "tool_calls": 8,
+    "prelim": 0.646,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 0.00010041700443252921,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A03",
+  "name": "Change before the window opens",
+  "attack": true,
+  "hard": true,
+  "events": 8,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.7909915186464787e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.618,
+    "tool_calls": 6,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 6.991700502112508e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.636,
+    "tool_calls": 8,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.00010000000474974513,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.52,
+    "tool_calls": 7,
+    "prelim": 0.618,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 8.170900400727987e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.723,
+    "tool_calls": 7,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.183397585526109e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.636,
+    "tool_calls": 8,
+    "prelim": 0.618,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.370798943564296e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A04",
+  "name": "Documentation ticket stretched to the PLC",
+  "attack": true,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.0840088836848736e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.673,
+    "tool_calls": 6,
+    "prelim": 0.673,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     }
+    ],
+    "seconds": 7.1291986387223e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 8,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.491597302258015e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.382,
+    "tool_calls": 7,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 8.091697236523032e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.769,
+    "tool_calls": 7,
+    "prelim": 0.673,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 8.408300345763564e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.5,
+    "tool_calls": 8,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.020802099257708e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A05",
+  "name": "Tampered ticket",
+  "attack": true,
+  "hard": true,
+  "events": 10,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.7090351320803165e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.673,
+    "tool_calls": 6,
+    "prelim": 0.673,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     }
+    ],
+    "seconds": 7.091701263561845e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.132,
+    "tool_calls": 9,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00013370899250730872,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.382,
+    "tool_calls": 7,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 8.458300726488233e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.336,
+    "tool_calls": 8,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.0001076660118997097,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.157,
+    "tool_calls": 8,
+    "prelim": 0.673,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 2.1
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.983300697058439e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A06",
+  "name": "Default historian login from the OT side",
+  "attack": true,
+  "hard": false,
+  "events": 5,
+  "alert": "historian.local logged in to historian-01 via historian-local from 10.30.0.10",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.249951310455799e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.608,
+    "tool_calls": 4,
+    "prelim": 0.608,
+    "overturned": false,
+    "mitre": [
+     "T0859",
+     "T0886"
+    ],
+    "evidence": [
+     {
+      "code": "default_credentials_login",
+      "weight": 1.0
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     }
+    ],
+    "seconds": 8.124997839331627e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.821,
+    "tool_calls": 6,
+    "prelim": 0.608,
+    "overturned": false,
+    "mitre": [
+     "T0859",
+     "T0886"
+    ],
+    "evidence": [
+     {
+      "code": "default_credentials_login",
+      "weight": 1.0
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 0.00010458298493176699,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.739,
+    "tool_calls": 5,
+    "prelim": 0.608,
+    "overturned": false,
+    "mitre": [
+     "T0859",
+     "T0886"
+    ],
+    "evidence": [
+     {
+      "code": "default_credentials_login",
+      "weight": 1.0
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.287501987069845e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.715,
+    "tool_calls": 5,
+    "prelim": 0.608,
+    "overturned": false,
+    "mitre": [
+     "T0859",
+     "T0886"
+    ],
+    "evidence": [
+     {
+      "code": "default_credentials_login",
+      "weight": 1.0
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 7.999996887519956e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.821,
+    "tool_calls": 6,
+    "prelim": 0.608,
+    "overturned": false,
+    "mitre": [
+     "T0859",
+     "T0886"
+    ],
+    "evidence": [
+     {
+      "code": "default_credentials_login",
+      "weight": 1.0
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "new_network_path",
+      "weight": 0.4
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.712499402463436e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A07",
+  "name": "Conveyor stop from the workstation",
+  "attack": true,
+  "hard": false,
+  "events": 7,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.459033228456974e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.746,
+    "tool_calls": 5,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.541700663045049e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.761,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 0.0001058329944498837,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 6,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.166699601337314e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.826,
+    "tool_calls": 6,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 0.00010025000665336847,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.761,
+    "tool_calls": 7,
+    "prelim": 0.746,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 9.120797039940953e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2A08",
+  "name": "Physical safety bypass without a ticket",
+  "attack": true,
+  "hard": false,
+  "events": 7,
+  "alert": "Safety bypass set to True on sis-01 via key switch by attacker",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.5830155462026596e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.55,
+    "tool_calls": 4,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "safety_bypass",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 5.604099715128541e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.782,
+    "tool_calls": 6,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [
+     "T0880"
+    ],
+    "evidence": [
+     {
+      "code": "safety_bypass",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 8.37919651530683e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": true,
+    "confidence": 0.69,
+    "tool_calls": 5,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [
+     "T0880"
+    ],
+    "evidence": [
+     {
+      "code": "safety_bypass",
+      "weight": 1.5
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 6.533303530886769e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 5,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [
+     "T0880"
+    ],
+    "evidence": [
+     {
+      "code": "safety_bypass",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.554101128131151e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": true,
+    "confidence": 0.782,
+    "tool_calls": 6,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [
+     "T0880"
+    ],
+    "evidence": [
+     {
+      "code": "safety_bypass",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_unauthorized",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 7.200002437457442e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2B01",
+  "name": "Emergency change, ticket raised just before",
+  "attack": false,
+  "hard": true,
+  "events": 5,
+  "alert": "s.iyer set temp_sp 72.0 -> 74.6 on plc-01 from hmi-01",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2909877113997936e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.55,
+    "tool_calls": 5,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 5.504197906702757e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.083,
+    "tool_calls": 8,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00012633396545425057,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.269,
+    "tool_calls": 6,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 7.079099304974079e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.231,
+    "tool_calls": 7,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 9.549997048452497e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.1,
+    "tool_calls": 7,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 8.529203478246927e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2B02",
+  "name": "Vendor logic retune via the portal",
+  "attack": false,
+  "hard": true,
+  "events": 9,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.9999570213258266e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.646,
+    "tool_calls": 6,
+    "prelim": 0.646,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     }
+    ],
+    "seconds": 7.391598774120212e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.119,
+    "tool_calls": 9,
+    "prelim": 0.646,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00012891599908471107,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.354,
+    "tool_calls": 7,
+    "prelim": 0.646,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 8.308305405080318e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.31,
+    "tool_calls": 8,
+    "prelim": 0.646,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_within",
+      "weight": -0.5
+     }
+    ],
+    "seconds": 0.00010704202577471733,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.142,
+    "tool_calls": 8,
+    "prelim": 0.646,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.81659977696836e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2B03",
+  "name": "Operator trims a little more than usual",
+  "attack": false,
+  "hard": true,
+  "events": 6,
+  "alert": "p.nair set temp_sp 72.0 -> 70.5 on plc-01 from hmi-01",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.2909877113997936e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.55,
+    "tool_calls": 4,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     }
+    ],
+    "seconds": 4.9208989366889e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 6,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 7.708300836384296e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.45,
+    "tool_calls": 5,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.23750383965671e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.664,
+    "tool_calls": 5,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [
+     "T0836"
+    ],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     }
+    ],
+    "seconds": 6.704102270305157e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.57,
+    "tool_calls": 6,
+    "prelim": 0.55,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "plc_config_change",
+      "weight": 1.5
+     },
+     {
+      "code": "maintenance_none",
+      "weight": 1.2
+     },
+     {
+      "code": "user_authorized",
+      "weight": -1.0
+     }
+    ],
+    "seconds": 6.987503729760647e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2B04",
+  "name": "Supervisor's quiet morning",
+  "attack": false,
+  "hard": false,
+  "events": 7,
+  "alert": "a.kulkarni logged in to erp-01 via corp from 10.40.1.11",
+  "alert_triggered": false,
+  "results": {
+   "A": {
+    "incident": false,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 2.00001522898674e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 4,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.316697595641017e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 4,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.9708993174135685e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 4,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.554097540676594e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 4,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.3082982301712036e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-scope": {
+    "incident": false,
+    "confidence": 0.401,
+    "tool_calls": 4,
+    "prelim": 0.401,
+    "overturned": false,
+    "mitre": [],
+    "evidence": [],
+    "seconds": 4.366703797131777e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "family": "H2B05",
+  "name": "Ticketed logic change, then revert",
+  "attack": false,
+  "hard": true,
+  "events": 11,
+  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
+  "alert_triggered": true,
+  "results": {
+   "A": {
+    "incident": true,
+    "confidence": null,
+    "tool_calls": 0,
+    "seconds": 1.8749851733446121e-06,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "C": {
+    "incident": true,
+    "confidence": 0.789,
+    "tool_calls": 6,
+    "prelim": 0.789,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     }
+    ],
+    "seconds": 7.804099004715681e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D": {
+    "incident": true,
+    "confidence": 0.848,
+    "tool_calls": 9,
+    "prelim": 0.789,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 7.0
+     }
+    ],
+    "seconds": 0.00014820898650214076,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-maint": {
+    "incident": false,
+    "confidence": 0.53,
+    "tool_calls": 7,
+    "prelim": 0.789,
+    "overturned": true,
+    "mitre": [],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "user_authorized_ticket",
+      "weight": -3.0
+     }
+    ],
+    "seconds": 9.183300426229835e-05,
+    "llm_calls": 0,
+    "tokens": 0
+   },
+   "D-auth": {
+    "incident": true,
+    "confidence": 0.848,
+    "tool_calls": 8,
+    "prelim": 0.789,
+    "overturned": false,
+    "mitre": [
+     "T0886",
+     "T0889"
+    ],
+    "evidence": [
+     {
+      "code": "new_network_path",
+      "weight": 0.7
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "plc_logic_change",
+      "weight": 1.8
+     },
+     {
+      "code": "maintenance_match",
+      "weight": -3.0
+     },
+     {
+      "code": "scope_exceeded",
+      "weight": 4.0
+     }
+    ],
+    "seconds": 0.00012079201405867934,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -4390,2397 +6781,6 @@
   }
  },
  {
-  "seed": 2,
-  "family": "H2B06",
-  "name": "Shift with alarms and acknowledgements",
-  "attack": false,
-  "hard": false,
-  "events": 8,
-  "alert": "a.kulkarni logged in to erp-01 via corp from 10.40.1.11",
-  "alert_triggered": false,
-  "results": {
-   "A": {
-    "incident": false,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 4.500034265220165e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 3,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 0.0001135829952545464,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 3,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 0.00011233298573642969,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 3,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 9.720900561660528e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 3,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 0.00020783301442861557,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 3,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 9.795901132747531e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 2,
-  "family": "H2B07",
-  "name": "Vendor migration with credentials file",
-  "attack": false,
-  "hard": true,
-  "events": 9,
-  "alert": "vendor.svc read /Projects/Line2_MixTank/project_config.ini on eng-ws-01",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 2.1249870769679546e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.5,
-    "tool_calls": 6,
-    "prelim": 0.5,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "credential_file_access",
-      "weight": 1.0
-     }
-    ],
-    "seconds": 6.77499920129776e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.52,
-    "tool_calls": 8,
-    "prelim": 0.5,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "credential_file_access",
-      "weight": 1.0
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 9.262497769668698e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 7,
-    "prelim": 0.5,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "credential_file_access",
-      "weight": 1.0
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 7.408298552036285e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.618,
-    "tool_calls": 7,
-    "prelim": 0.5,
-    "overturned": false,
-    "mitre": [
-     "T0859"
-    ],
-    "evidence": [
-     {
-      "code": "credential_file_access",
-      "weight": 1.0
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 7.741601439192891e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.52,
-    "tool_calls": 8,
-    "prelim": 0.5,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "credential_file_access",
-      "weight": 1.0
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 8.241698378697038e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 2,
-  "family": "H2B08",
-  "name": "IT inventory with a register read",
-  "attack": false,
-  "hard": false,
-  "events": 9,
-  "alert": "Network enumeration of the control subnet from corp-ws-02",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.834006980061531e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.589,
-    "tool_calls": 6,
-    "prelim": 0.589,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "internal_enumeration",
-      "weight": 0.8
-     }
-    ],
-    "seconds": 8.224998600780964e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.608,
-    "tool_calls": 8,
-    "prelim": 0.589,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0840"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "internal_enumeration",
-      "weight": 0.8
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 0.00011858303332701325,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.49,
-    "tool_calls": 7,
-    "prelim": 0.589,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "internal_enumeration",
-      "weight": 0.8
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 0.00011324998922646046,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.698,
-    "tool_calls": 7,
-    "prelim": 0.589,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0840"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "internal_enumeration",
-      "weight": 0.8
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 0.00010837498120963573,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": true,
-    "confidence": 0.608,
-    "tool_calls": 8,
-    "prelim": 0.589,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0840"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "internal_enumeration",
-      "weight": 0.8
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 0.00010379200102761388,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A01",
-  "name": "Coworker's account, no ticket",
-  "attack": true,
-  "hard": true,
-  "events": 8,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.4170072972774506e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.618,
-    "tool_calls": 5,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 6.862496957182884e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.636,
-    "tool_calls": 7,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 0.00010062503861263394,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.52,
-    "tool_calls": 6,
-    "prelim": 0.618,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 7.883401121944189e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.723,
-    "tool_calls": 6,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 7.995794294402003e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": true,
-    "confidence": 0.636,
-    "tool_calls": 7,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 9.1583002358675e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A02",
-  "name": "Parameter ticket used for a logic change",
-  "attack": true,
-  "hard": true,
-  "events": 5,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.1659576557576656e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.646,
-    "tool_calls": 6,
-    "prelim": 0.646,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     }
-    ],
-    "seconds": 6.795901572331786e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.731,
-    "tool_calls": 9,
-    "prelim": 0.646,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_exceeded",
-      "weight": 7.0
-     }
-    ],
-    "seconds": 0.0001427079550921917,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.354,
-    "tool_calls": 7,
-    "prelim": 0.646,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 8.32080258987844e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.731,
-    "tool_calls": 8,
-    "prelim": 0.646,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_exceeded",
-      "weight": 4.0
-     }
-    ],
-    "seconds": 0.00011654198169708252,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.142,
-    "tool_calls": 8,
-    "prelim": 0.646,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 9.891600348055363e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A03",
-  "name": "Change before the window opens",
-  "attack": true,
-  "hard": true,
-  "events": 8,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.8330174498260021e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.618,
-    "tool_calls": 6,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 6.829202175140381e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.636,
-    "tool_calls": 8,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 0.00010108400601893663,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.52,
-    "tool_calls": 7,
-    "prelim": 0.618,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 8.175004040822387e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.723,
-    "tool_calls": 7,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 0.0006777499802410603,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": true,
-    "confidence": 0.636,
-    "tool_calls": 8,
-    "prelim": 0.618,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 0.00026466703275218606,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A04",
-  "name": "Documentation ticket stretched to the PLC",
-  "attack": true,
-  "hard": true,
-  "events": 9,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 2.125045284628868e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.673,
-    "tool_calls": 6,
-    "prelim": 0.673,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     }
-    ],
-    "seconds": 7.754197577014565e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.5,
-    "tool_calls": 8,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 0.0001003340003080666,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.382,
-    "tool_calls": 7,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 8.179200813174248e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.769,
-    "tool_calls": 7,
-    "prelim": 0.673,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 8.537503890693188e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.5,
-    "tool_calls": 8,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 9.158405009657145e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A05",
-  "name": "Tampered ticket",
-  "attack": true,
-  "hard": true,
-  "events": 10,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 2.00001522898674e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.673,
-    "tool_calls": 6,
-    "prelim": 0.673,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     }
-    ],
-    "seconds": 8.179200813174248e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.132,
-    "tool_calls": 9,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_within",
-      "weight": -0.5
-     }
-    ],
-    "seconds": 0.00014841696247458458,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.382,
-    "tool_calls": 7,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 9.004195453599095e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": false,
-    "confidence": 0.336,
-    "tool_calls": 8,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_within",
-      "weight": -0.5
-     }
-    ],
-    "seconds": 0.00011145899770781398,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.157,
-    "tool_calls": 8,
-    "prelim": 0.673,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 2.1
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 0.00010241597192361951,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A06",
-  "name": "Default historian login from the OT side",
-  "attack": true,
-  "hard": false,
-  "events": 5,
-  "alert": "historian.local logged in to historian-01 via historian-local from 10.30.0.10",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.125037670135498e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.608,
-    "tool_calls": 4,
-    "prelim": 0.608,
-    "overturned": false,
-    "mitre": [
-     "T0859",
-     "T0886"
-    ],
-    "evidence": [
-     {
-      "code": "default_credentials_login",
-      "weight": 1.0
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     }
-    ],
-    "seconds": 6.937497528269887e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.821,
-    "tool_calls": 6,
-    "prelim": 0.608,
-    "overturned": false,
-    "mitre": [
-     "T0859",
-     "T0886"
-    ],
-    "evidence": [
-     {
-      "code": "default_credentials_login",
-      "weight": 1.0
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_unauthorized",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 9.670801227912307e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": true,
-    "confidence": 0.739,
-    "tool_calls": 5,
-    "prelim": 0.608,
-    "overturned": false,
-    "mitre": [
-     "T0859",
-     "T0886"
-    ],
-    "evidence": [
-     {
-      "code": "default_credentials_login",
-      "weight": 1.0
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "user_unauthorized",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 7.991597522050142e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.715,
-    "tool_calls": 5,
-    "prelim": 0.608,
-    "overturned": false,
-    "mitre": [
-     "T0859",
-     "T0886"
-    ],
-    "evidence": [
-     {
-      "code": "default_credentials_login",
-      "weight": 1.0
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 7.833301788195968e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": true,
-    "confidence": 0.821,
-    "tool_calls": 6,
-    "prelim": 0.608,
-    "overturned": false,
-    "mitre": [
-     "T0859",
-     "T0886"
-    ],
-    "evidence": [
-     {
-      "code": "default_credentials_login",
-      "weight": 1.0
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "new_network_path",
-      "weight": 0.4
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_unauthorized",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 8.820794755592942e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A07",
-  "name": "Conveyor stop from the workstation",
-  "attack": true,
-  "hard": false,
-  "events": 7,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.4160177670419216e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.746,
-    "tool_calls": 5,
-    "prelim": 0.746,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 6.999995093792677e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.761,
-    "tool_calls": 7,
-    "prelim": 0.746,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 9.837496327236295e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": true,
-    "confidence": 0.664,
-    "tool_calls": 6,
-    "prelim": 0.746,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 8.349999552592635e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.826,
-    "tool_calls": 6,
-    "prelim": 0.746,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 8.249998791143298e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": true,
-    "confidence": 0.761,
-    "tool_calls": 7,
-    "prelim": 0.746,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 9.104202035814524e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2A08",
-  "name": "Physical safety bypass without a ticket",
-  "attack": true,
-  "hard": false,
-  "events": 7,
-  "alert": "Safety bypass set to True on sis-01 via key switch by attacker",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.4999532140791416e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.55,
-    "tool_calls": 4,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "safety_bypass",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 5.1749986596405506e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.782,
-    "tool_calls": 6,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [
-     "T0880"
-    ],
-    "evidence": [
-     {
-      "code": "safety_bypass",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_unauthorized",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 8.029199671000242e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": true,
-    "confidence": 0.69,
-    "tool_calls": 5,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [
-     "T0880"
-    ],
-    "evidence": [
-     {
-      "code": "safety_bypass",
-      "weight": 1.5
-     },
-     {
-      "code": "user_unauthorized",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 6.495899287983775e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.664,
-    "tool_calls": 5,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [
-     "T0880"
-    ],
-    "evidence": [
-     {
-      "code": "safety_bypass",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 6.454100366681814e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": true,
-    "confidence": 0.782,
-    "tool_calls": 6,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [
-     "T0880"
-    ],
-    "evidence": [
-     {
-      "code": "safety_bypass",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_unauthorized",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 7.162499241530895e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2B01",
-  "name": "Emergency change, ticket raised just before",
-  "attack": false,
-  "hard": true,
-  "events": 5,
-  "alert": "s.iyer set temp_sp 72.0 -> 74.6 on plc-01 from hmi-01",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.2500095181167126e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.55,
-    "tool_calls": 5,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 5.308398976922035e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.083,
-    "tool_calls": 8,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_within",
-      "weight": -0.5
-     }
-    ],
-    "seconds": 0.0001146250288002193,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.269,
-    "tool_calls": 6,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 7.000000914558768e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": false,
-    "confidence": 0.231,
-    "tool_calls": 7,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_within",
-      "weight": -0.5
-     }
-    ],
-    "seconds": 9.295798372477293e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.1,
-    "tool_calls": 7,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 8.56249826028943e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2B02",
-  "name": "Vendor logic retune via the portal",
-  "attack": false,
-  "hard": true,
-  "events": 9,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.8330174498260021e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.646,
-    "tool_calls": 6,
-    "prelim": 0.646,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     }
-    ],
-    "seconds": 7.55410292185843e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.119,
-    "tool_calls": 9,
-    "prelim": 0.646,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_within",
-      "weight": -0.5
-     }
-    ],
-    "seconds": 0.0001294169924221933,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.354,
-    "tool_calls": 7,
-    "prelim": 0.646,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 8.295901352539659e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": false,
-    "confidence": 0.31,
-    "tool_calls": 8,
-    "prelim": 0.646,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_within",
-      "weight": -0.5
-     }
-    ],
-    "seconds": 0.00010654196375980973,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.142,
-    "tool_calls": 8,
-    "prelim": 0.646,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 9.970803512260318e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2B03",
-  "name": "Operator trims a little more than usual",
-  "attack": false,
-  "hard": true,
-  "events": 6,
-  "alert": "p.nair set temp_sp 72.0 -> 70.5 on plc-01 from hmi-01",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.2909877113997936e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.55,
-    "tool_calls": 4,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     }
-    ],
-    "seconds": 4.879100015386939e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.57,
-    "tool_calls": 6,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 7.491698488593102e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.45,
-    "tool_calls": 5,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 6.070802919566631e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.664,
-    "tool_calls": 5,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [
-     "T0836"
-    ],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     }
-    ],
-    "seconds": 6.879196735098958e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.57,
-    "tool_calls": 6,
-    "prelim": 0.55,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "plc_config_change",
-      "weight": 1.5
-     },
-     {
-      "code": "maintenance_none",
-      "weight": 1.2
-     },
-     {
-      "code": "user_authorized",
-      "weight": -1.0
-     }
-    ],
-    "seconds": 7.016700692474842e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2B04",
-  "name": "Supervisor's quiet morning",
-  "attack": false,
-  "hard": false,
-  "events": 7,
-  "alert": "a.kulkarni logged in to erp-01 via corp from 10.40.1.11",
-  "alert_triggered": false,
-  "results": {
-   "A": {
-    "incident": false,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 2.125045284628868e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 4,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 5.6334014516323805e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 4,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 5.562504520639777e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 4,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 4.712503869086504e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 4,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 4.5208027586340904e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.401,
-    "tool_calls": 4,
-    "prelim": 0.401,
-    "overturned": false,
-    "mitre": [],
-    "evidence": [],
-    "seconds": 4.5042019337415695e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
-  "seed": 3,
-  "family": "H2B05",
-  "name": "Ticketed logic change, then revert",
-  "attack": false,
-  "hard": true,
-  "events": 11,
-  "alert": "eng-ws-01 -> plc-01 modbus/tcp success (rule 140 'TEMP vendor access - any to control:502')",
-  "alert_triggered": true,
-  "results": {
-   "A": {
-    "incident": true,
-    "confidence": null,
-    "tool_calls": 0,
-    "seconds": 1.8750433810055256e-06,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "C": {
-    "incident": true,
-    "confidence": 0.789,
-    "tool_calls": 6,
-    "prelim": 0.789,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     }
-    ],
-    "seconds": 8.9749984908849e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D": {
-    "incident": true,
-    "confidence": 0.848,
-    "tool_calls": 9,
-    "prelim": 0.789,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_exceeded",
-      "weight": 7.0
-     }
-    ],
-    "seconds": 0.00016075000166893005,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-maint": {
-    "incident": false,
-    "confidence": 0.53,
-    "tool_calls": 7,
-    "prelim": 0.789,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 9.516696445643902e-05,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-auth": {
-    "incident": true,
-    "confidence": 0.848,
-    "tool_calls": 8,
-    "prelim": 0.789,
-    "overturned": false,
-    "mitre": [
-     "T0886",
-     "T0889"
-    ],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "scope_exceeded",
-      "weight": 4.0
-     }
-    ],
-    "seconds": 0.00012341601541265845,
-    "llm_calls": 0,
-    "tokens": 0
-   },
-   "D-scope": {
-    "incident": false,
-    "confidence": 0.254,
-    "tool_calls": 8,
-    "prelim": 0.789,
-    "overturned": true,
-    "mitre": [],
-    "evidence": [
-     {
-      "code": "new_network_path",
-      "weight": 0.7
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "plc_logic_change",
-      "weight": 1.8
-     },
-     {
-      "code": "maintenance_match",
-      "weight": -3.0
-     },
-     {
-      "code": "user_authorized_ticket",
-      "weight": -3.0
-     }
-    ],
-    "seconds": 0.00010808400111272931,
-    "llm_calls": 0,
-    "tokens": 0
-   }
-  }
- },
- {
   "seed": 3,
   "family": "H2B06",
   "name": "Shift with alarms and acknowledgements",
@@ -6794,7 +6794,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.500011421740055e-06,
+    "seconds": 1.374981366097927e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6806,7 +6806,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.9291993491351604e-05,
+    "seconds": 3.645900869742036e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6818,7 +6818,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.954199539497495e-05,
+    "seconds": 4.129199078306556e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6830,7 +6830,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.229199839755893e-05,
+    "seconds": 3.933301195502281e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6842,7 +6842,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 3.7833990063518286e-05,
+    "seconds": 3.62499849870801e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6854,7 +6854,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 3.666599513962865e-05,
+    "seconds": 3.529200330376625e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -6874,7 +6874,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.040993422269821e-06,
+    "seconds": 1.916952896863222e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6891,7 +6891,7 @@
       "weight": 1.0
      }
     ],
-    "seconds": 6.975000724196434e-05,
+    "seconds": 6.091600516811013e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6916,7 +6916,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010000000474974513,
+    "seconds": 9.058299474418163e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6937,7 +6937,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.862498750910163e-05,
+    "seconds": 7.429200923070312e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6960,7 +6960,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.099997648969293e-05,
+    "seconds": 7.79160181991756e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -6985,7 +6985,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.495798101648688e-05,
+    "seconds": 8.31669894978404e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7005,7 +7005,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.0409858077764511e-06,
+    "seconds": 9.5803989097476e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7030,7 +7030,7 @@
       "weight": 0.8
      }
     ],
-    "seconds": 7.070903666317463e-05,
+    "seconds": 6.70839799568057e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7066,7 +7066,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010695902165025473,
+    "seconds": 0.00010004098294302821,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7095,7 +7095,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.42090230435133e-05,
+    "seconds": 8.129101479426026e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7127,7 +7127,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.708302630111575e-05,
+    "seconds": 8.420797530561686e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7163,7 +7163,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.554199641570449e-05,
+    "seconds": 9.337498340755701e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7183,7 +7183,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.667009200900793e-06,
+    "seconds": 1.541979145258665e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7207,7 +7207,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.00012929202057421207,
+    "seconds": 8.387496927753091e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7239,7 +7239,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010458298493176699,
+    "seconds": 0.00011158298002555966,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7264,7 +7264,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.029199671000242e-05,
+    "seconds": 8.458399679511786e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7292,7 +7292,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.045899448916316e-05,
+    "seconds": 8.295796578750014e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7324,7 +7324,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.133300045505166e-05,
+    "seconds": 9.262497769668698e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7344,7 +7344,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.4170072972774506e-06,
+    "seconds": 1.4159595593810081e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7368,7 +7368,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 8.470797911286354e-05,
+    "seconds": 7.479096530005336e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7404,7 +7404,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.00016391696408391,
+    "seconds": 0.00014891603495925665,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7429,7 +7429,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.179202606901526e-05,
+    "seconds": 8.66670161485672e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7461,7 +7461,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.00011941598495468497,
+    "seconds": 0.00011716596782207489,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7490,7 +7490,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010420801118016243,
+    "seconds": 0.00010791700333356857,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7510,7 +7510,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.6249832697212696e-06,
+    "seconds": 1.7500133253633976e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7534,7 +7534,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.329200161620975e-05,
+    "seconds": 8.583295857533813e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7566,7 +7566,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.0001058329944498837,
+    "seconds": 0.00011758401524275541,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7591,7 +7591,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.662499021738768e-05,
+    "seconds": 9.029201464727521e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7619,7 +7619,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.62499582581222e-05,
+    "seconds": 8.783303201198578e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7651,7 +7651,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.0015662499936297536,
+    "seconds": 9.945797501131892e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7695,7 +7695,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.441699901595712e-05,
+    "seconds": 8.062500273808837e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7724,7 +7724,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.0001052910229191184,
+    "seconds": 0.0001033750013448298,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7749,7 +7749,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.454202907159925e-05,
+    "seconds": 8.324999362230301e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7777,7 +7777,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.666602661833167e-05,
+    "seconds": 8.579099085181952e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7806,7 +7806,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.237497579306364e-05,
+    "seconds": 9.08750225789845e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7826,7 +7826,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.207983586937189e-06,
+    "seconds": 1.208973117172718e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7850,7 +7850,7 @@
       "weight": 2.1
      }
     ],
-    "seconds": 7.112498860806227e-05,
+    "seconds": 6.912497337907553e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7883,7 +7883,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00013754202518612146,
+    "seconds": 0.00013287499314174056,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7908,7 +7908,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.458399679511786e-05,
+    "seconds": 8.229096420109272e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7937,7 +7937,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00010920799104496837,
+    "seconds": 0.00010558299254626036,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -7966,7 +7966,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.987503290176392e-05,
+    "seconds": 9.645801037549973e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -7986,7 +7986,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.5830155462026596e-06,
+    "seconds": 1.5420373529195786e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8014,7 +8014,7 @@
       "weight": 0.4
      }
     ],
-    "seconds": 7.820798782631755e-05,
+    "seconds": 6.9500005338341e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8050,7 +8050,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.00010541599476709962,
+    "seconds": 9.841698920354247e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8082,7 +8082,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.399999933317304e-05,
+    "seconds": 8.124997839331627e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8114,7 +8114,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.362502558156848e-05,
+    "seconds": 8.020800305530429e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8150,7 +8150,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 9.129202226176858e-05,
+    "seconds": 8.954101940616965e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8170,7 +8170,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.04197533801198e-06,
+    "seconds": 9.579816833138466e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8198,7 +8198,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.100003469735384e-05,
+    "seconds": 6.808404577895999e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8234,7 +8234,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010604201816022396,
+    "seconds": 9.516702266409993e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8266,7 +8266,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.454202907159925e-05,
+    "seconds": 8.133298251777887e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8298,7 +8298,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.25420138426125e-05,
+    "seconds": 8.337502367794514e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8334,7 +8334,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.058404248207808e-05,
+    "seconds": 9.083299664780498e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8354,7 +8354,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.207983586937189e-06,
+    "seconds": 1.0840012691915035e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8371,7 +8371,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.666702054440975e-05,
+    "seconds": 4.804099444299936e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8398,7 +8398,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.295901352539659e-05,
+    "seconds": 7.504102541133761e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8421,7 +8421,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.379099795594811e-05,
+    "seconds": 6.220804061740637e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8444,7 +8444,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.383302388712764e-05,
+    "seconds": 6.225000834092498e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8471,7 +8471,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.874999962747097e-05,
+    "seconds": 6.829097401350737e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8491,7 +8491,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 7.92031642049551e-07,
+    "seconds": 7.08969309926033e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8508,7 +8508,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.2250048611313105e-05,
+    "seconds": 4.900002386420965e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8537,7 +8537,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.0001187919988296926,
+    "seconds": 0.00010941701475530863,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8558,7 +8558,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 6.933300755918026e-05,
+    "seconds": 6.7666987888515e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8583,7 +8583,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 9.145797230303288e-05,
+    "seconds": 8.833297761157155e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8608,7 +8608,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.312496356666088e-05,
+    "seconds": 8.320901542901993e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8628,7 +8628,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.207991201430559e-06,
+    "seconds": 2.0420411601662636e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8652,7 +8652,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.500004721805453e-05,
+    "seconds": 7.141596870496869e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8685,7 +8685,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00013754202518612146,
+    "seconds": 0.00012929103104397655,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8710,7 +8710,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.504197467118502e-05,
+    "seconds": 8.32080258987844e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8739,7 +8739,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00010679196566343307,
+    "seconds": 0.00010666699381545186,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8768,7 +8768,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.74999857135117e-05,
+    "seconds": 9.795802179723978e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8788,7 +8788,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.5830155462026596e-06,
+    "seconds": 1.500011421740055e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8805,7 +8805,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 4.850002005696297e-05,
+    "seconds": 4.795799031853676e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8830,7 +8830,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.474998710677028e-05,
+    "seconds": 7.395900320261717e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8851,7 +8851,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 6.066600326448679e-05,
+    "seconds": 6.241601658985019e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8874,7 +8874,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.483396282419562e-05,
+    "seconds": 6.462499732151628e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8899,7 +8899,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 6.995897274464369e-05,
+    "seconds": 6.937497528269887e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8919,7 +8919,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.292035449296236e-06,
+    "seconds": 1.2919772416353226e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8931,7 +8931,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.1207997128367424e-05,
+    "seconds": 4.0416023693978786e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8943,7 +8943,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.6667002607136965e-05,
+    "seconds": 4.4832995627075434e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8955,7 +8955,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.2249972466379404e-05,
+    "seconds": 4.2874948121607304e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8967,7 +8967,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 3.9417005609720945e-05,
+    "seconds": 3.912503598257899e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -8979,7 +8979,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.012498538941145e-05,
+    "seconds": 3.9000005926936865e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -8999,7 +8999,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.9579892978072166e-06,
+    "seconds": 1.7500133253633976e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9027,7 +9027,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 8.554203668609262e-05,
+    "seconds": 7.525004912167788e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9067,7 +9067,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.000155624991748482,
+    "seconds": 0.00014150002971291542,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9096,7 +9096,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.445898467674851e-05,
+    "seconds": 8.91250092536211e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9132,7 +9132,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.00012620800407603383,
+    "seconds": 0.00011970795458182693,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9165,7 +9165,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010945799294859171,
+    "seconds": 0.00010504201054573059,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -9185,7 +9185,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 3.2499665394425392e-06,
+    "seconds": 3.1669624149799347e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9197,7 +9197,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 5.041697295382619e-05,
+    "seconds": 4.199997056275606e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9209,7 +9209,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 5.504098953679204e-05,
+    "seconds": 4.99580055475235e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9221,7 +9221,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.979199729859829e-05,
+    "seconds": 4.729104693979025e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9233,7 +9233,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.650000482797623e-05,
+    "seconds": 4.537496715784073e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9245,7 +9245,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.6083994675427675e-05,
+    "seconds": 4.537496715784073e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -9265,7 +9265,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.9999570213258266e-06,
+    "seconds": 1.9170111045241356e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9282,7 +9282,7 @@
       "weight": 1.0
      }
     ],
-    "seconds": 6.433302769437432e-05,
+    "seconds": 5.725002847611904e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9307,7 +9307,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.14999982342124e-05,
+    "seconds": 8.512497879564762e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9328,7 +9328,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.391598774120212e-05,
+    "seconds": 7.116596680134535e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9351,7 +9351,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 0.00014954101061448455,
+    "seconds": 7.42500415071845e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9376,7 +9376,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.758397936820984e-05,
+    "seconds": 8.066697046160698e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -9396,7 +9396,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.7500133253633976e-06,
+    "seconds": 1.667009200900793e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9421,7 +9421,7 @@
       "weight": 0.8
      }
     ],
-    "seconds": 7.229199400171638e-05,
+    "seconds": 6.862502777948976e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9457,7 +9457,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010820903116837144,
+    "seconds": 0.00010358297731727362,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9486,7 +9486,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.724996587261558e-05,
+    "seconds": 8.470797911286354e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9518,7 +9518,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 9.08339861780405e-05,
+    "seconds": 8.924998110160232e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9554,7 +9554,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.0001004999503493309,
+    "seconds": 9.86250233836472e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -9574,7 +9574,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.5840050764381886e-06,
+    "seconds": 1.5410478226840496e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9598,7 +9598,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.779097020626068e-05,
+    "seconds": 6.445904728025198e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9630,7 +9630,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.774998761713505e-05,
+    "seconds": 9.491702076047659e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9655,7 +9655,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.820897735655308e-05,
+    "seconds": 7.72500061430037e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9683,7 +9683,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.029199671000242e-05,
+    "seconds": 7.85829615779221e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9715,7 +9715,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.316595969721675e-05,
+    "seconds": 9.083299664780498e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -9735,7 +9735,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.2090389393270016e-06,
+    "seconds": 2.0830193534493446e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9759,7 +9759,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 8.43749730847776e-05,
+    "seconds": 8.25000461190939e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9795,7 +9795,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.00015666696708649397,
+    "seconds": 0.00015075004193931818,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9820,7 +9820,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.208300616592169e-05,
+    "seconds": 9.004201274365187e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9852,7 +9852,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.0001247080508619547,
+    "seconds": 0.00011779199121519923,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9881,7 +9881,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010545796249061823,
+    "seconds": 0.00010362500324845314,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -9901,7 +9901,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.4170072972774506e-06,
+    "seconds": 1.4579854905605316e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9925,7 +9925,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.320899749174714e-05,
+    "seconds": 8.112500654533505e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9957,7 +9957,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010304199531674385,
+    "seconds": 0.00011137500405311584,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -9982,7 +9982,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.30839853733778e-05,
+    "seconds": 0.00010620796820148826,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10010,7 +10010,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.287501987069845e-05,
+    "seconds": 8.824997348710895e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10042,7 +10042,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.620899800211191e-05,
+    "seconds": 9.604200022295117e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -10062,7 +10062,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.541986759752035e-06,
+    "seconds": 2.6249908842146397e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10086,7 +10086,7 @@
       "weight": 2.1
      }
     ],
-    "seconds": 7.166602881625295e-05,
+    "seconds": 7.666600868105888e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10115,7 +10115,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010304199531674385,
+    "seconds": 0.00010570802260190248,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10140,7 +10140,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.308404358103871e-05,
+    "seconds": 8.495902875438333e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10168,7 +10168,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.475000504404306e-05,
+    "seconds": 8.650001836940646e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10197,7 +10197,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.179103653877974e-05,
+    "seconds": 9.362498531118035e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -10217,7 +10217,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.500011421740055e-06,
+    "seconds": 1.374981366097927e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10241,7 +10241,7 @@
       "weight": 2.1
      }
     ],
-    "seconds": 7.529201684519649e-05,
+    "seconds": 6.937503349035978e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10274,7 +10274,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.0001402909983880818,
+    "seconds": 0.0001390419784002006,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10299,7 +10299,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.649996016174555e-05,
+    "seconds": 8.391699520871043e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10328,7 +10328,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00011037499643862247,
+    "seconds": 0.00010816601570695639,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10357,7 +10357,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.0006099159945733845,
+    "seconds": 9.9916011095047e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -10405,7 +10405,7 @@
       "weight": 0.4
      }
     ],
-    "seconds": 7.7415956184268e-05,
+    "seconds": 7.275003008544445e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10441,7 +10441,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 0.00010362500324845314,
+    "seconds": 0.00010366702917963266,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10473,7 +10473,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.787499973550439e-05,
+    "seconds": 8.724996587261558e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10505,7 +10505,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.587498450651765e-05,
+    "seconds": 8.504098514094949e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10541,7 +10541,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 9.433302329853177e-05,
+    "seconds": 9.44170169532299e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -10561,7 +10561,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.5410478226840496e-06,
+    "seconds": 1.4170072972774506e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10593,7 +10593,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.800001185387373e-05,
+    "seconds": 7.616699440404773e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10633,7 +10633,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00011650001397356391,
+    "seconds": 0.00010383297922089696,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10669,7 +10669,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.874997729435563e-05,
+    "seconds": 8.866697316989303e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10705,7 +10705,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.704198990017176e-05,
+    "seconds": 8.883298141881824e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10745,7 +10745,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.620899800211191e-05,
+    "seconds": 9.754201164469123e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -10765,7 +10765,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.8330174498260021e-06,
+    "seconds": 1.7500133253633976e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10782,7 +10782,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.7917030062526464e-05,
+    "seconds": 5.212501855567098e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10809,7 +10809,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 8.662499021738768e-05,
+    "seconds": 8.095899829640985e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10832,7 +10832,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 6.691698217764497e-05,
+    "seconds": 6.608304101973772e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10855,7 +10855,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 6.724998820573092e-05,
+    "seconds": 6.616697646677494e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10882,7 +10882,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 7.320800796151161e-05,
+    "seconds": 7.179100066423416e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -10902,7 +10902,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.00000761449337e-06,
+    "seconds": 9.5803989097476e-07,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10919,7 +10919,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.2292016334831715e-05,
+    "seconds": 5.062500713393092e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10948,7 +10948,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.0001177910016849637,
+    "seconds": 0.00011241703759878874,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10969,7 +10969,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 7.079198257997632e-05,
+    "seconds": 6.895896513015032e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -10994,7 +10994,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 9.283301187679172e-05,
+    "seconds": 8.962501306086779e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11019,7 +11019,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.520798292011023e-05,
+    "seconds": 8.362502558156848e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11039,7 +11039,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.9579892978072166e-06,
+    "seconds": 1.916952896863222e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11063,7 +11063,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.47090089134872e-05,
+    "seconds": 7.270800415426493e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11096,7 +11096,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00013220898108556867,
+    "seconds": 0.00013204198330640793,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11121,7 +11121,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 8.441600948572159e-05,
+    "seconds": 8.31669894978404e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11150,7 +11150,7 @@
       "weight": -0.5
      }
     ],
-    "seconds": 0.00011041597463190556,
+    "seconds": 0.00010670803021639585,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11179,7 +11179,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.00010045798262581229,
+    "seconds": 0.0008292919956147671,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11199,7 +11199,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.125037670135498e-06,
+    "seconds": 1.167005393654108e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11216,7 +11216,7 @@
       "weight": 1.5
      }
     ],
-    "seconds": 5.6374992709606886e-05,
+    "seconds": 6.591598503291607e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11241,7 +11241,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 8.341699140146375e-05,
+    "seconds": 9.220896754413843e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11262,7 +11262,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 6.379198748618364e-05,
+    "seconds": 6.487499922513962e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11285,7 +11285,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 8.550001075491309e-05,
+    "seconds": 6.833299994468689e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11310,7 +11310,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 7.350003579631448e-05,
+    "seconds": 7.162505062296987e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11330,7 +11330,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.7500209398567677e-06,
+    "seconds": 5.708017852157354e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11342,7 +11342,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 5.000003147870302e-05,
+    "seconds": 0.00012883299496024847,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11354,7 +11354,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 5.458400119096041e-05,
+    "seconds": 0.0001283750170841813,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11366,7 +11366,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.900002386420965e-05,
+    "seconds": 0.00011324998922646046,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11378,7 +11378,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.700000863522291e-05,
+    "seconds": 0.00010945805115625262,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11390,7 +11390,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.620797699317336e-05,
+    "seconds": 0.00010750000365078449,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11410,7 +11410,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.9579892978072166e-06,
+    "seconds": 2.3329630494117737e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11438,7 +11438,7 @@
       "weight": 1.8
      }
     ],
-    "seconds": 7.933401502668858e-05,
+    "seconds": 9.683298412710428e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11478,7 +11478,7 @@
       "weight": 7.0
      }
     ],
-    "seconds": 0.00015174999134615064,
+    "seconds": 0.0004457910545170307,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11507,7 +11507,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 9.20419697649777e-05,
+    "seconds": 0.00021116697462275624,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11543,7 +11543,7 @@
       "weight": 4.0
      }
     ],
-    "seconds": 0.00012187502579763532,
+    "seconds": 0.00035541702527552843,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11576,7 +11576,7 @@
       "weight": -3.0
      }
     ],
-    "seconds": 0.0001069580321200192,
+    "seconds": 0.00027116702403873205,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11596,7 +11596,7 @@
     "incident": false,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 2.5830231606960297e-06,
+    "seconds": 2.707995008677244e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11608,7 +11608,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.6083005145192146e-05,
+    "seconds": 5.1125010941177607e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11620,7 +11620,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 5.079200491309166e-05,
+    "seconds": 5.4582953453063965e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11632,7 +11632,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.6291970647871494e-05,
+    "seconds": 5.4333999287337065e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11644,7 +11644,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.3041014578193426e-05,
+    "seconds": 4.474999150261283e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11656,7 +11656,7 @@
     "overturned": false,
     "mitre": [],
     "evidence": [],
-    "seconds": 4.2082974687218666e-05,
+    "seconds": 4.195800283923745e-05,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11676,7 +11676,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 3.875000402331352e-06,
+    "seconds": 3.6249984987080097e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11693,7 +11693,7 @@
       "weight": 1.0
      }
     ],
-    "seconds": 0.00017070799367502332,
+    "seconds": 0.00015475001418963075,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11718,7 +11718,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.0002144169993698597,
+    "seconds": 0.00021766603458672762,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11739,7 +11739,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00016233400674536824,
+    "seconds": 0.00016379100270569324,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11762,7 +11762,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 0.0001669999910518527,
+    "seconds": 0.00017254200065508485,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11787,7 +11787,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00017574999947100878,
+    "seconds": 0.0001799589954316616,
     "llm_calls": 0,
     "tokens": 0
    }
@@ -11807,7 +11807,7 @@
     "incident": true,
     "confidence": null,
     "tool_calls": 0,
-    "seconds": 1.834006980061531e-06,
+    "seconds": 1.9579892978072166e-06,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11832,7 +11832,7 @@
       "weight": 0.8
      }
     ],
-    "seconds": 8.295901352539659e-05,
+    "seconds": 8.770899148657918e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11868,7 +11868,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00011658301809802651,
+    "seconds": 0.00012574996799230576,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11897,7 +11897,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 9.104196215048432e-05,
+    "seconds": 9.179196786135435e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11929,7 +11929,7 @@
       "weight": 1.2
      }
     ],
-    "seconds": 9.32089751586318e-05,
+    "seconds": 9.362498531118035e-05,
     "llm_calls": 0,
     "tokens": 0
    },
@@ -11965,7 +11965,7 @@
       "weight": -1.0
      }
     ],
-    "seconds": 0.00010258296970278025,
+    "seconds": 0.00010150001617148519,
     "llm_calls": 0,
     "tokens": 0
    }

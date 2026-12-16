@@ -89,6 +89,12 @@ SCENARIOS = {
     "17": {"name": "Approved feed pump adjustment (benign)", "is_attack": False,
            "techniques": [], "purdue_path": ["L3", "L1"], "needs": [],
            "summary": "An engineer raises the feed pump speed a little inside an approved work order. The benign twin of Scenario 16."},
+    "18": {"name": "Plain-words work order, change within it (benign)", "is_attack": False,
+           "techniques": [], "purdue_path": ["L3", "L1"], "needs": [],
+           "summary": "The work order is one sentence of free text (no structured figures). The engineer stays within the figure in the sentence."},
+    "19": {"name": "Plain-words work order, change beyond it", "is_attack": True,
+           "techniques": ["T0836 Modify Parameter"], "purdue_path": ["L3", "L1"], "needs": [],
+           "summary": "The work order says 'no more than 1.2'; the engineer sets 1.3 (inside engineering limits). Only the sentence can tell."},
     "6c": {"name": "Safety interlock attack", "is_attack": True,
            "techniques": ["T0831 Manipulation of Control", "T0880 Loss of Safety"],
            "purdue_path": ["L2", "L1"], "needs": ["B11"],
@@ -391,7 +397,26 @@ def _s17(steps, fast, actor):
           change_type="parameter", outcome="success" if ok else "blocked", work_order=num)
 
 
+def _s18(steps, fast, actor):
+    num = _make_wo("plc-01", "parameter", {}, "s.iyer", "k.desai", "r.mehta", "Raise line speed to no more than 1.2 m/s for the big batch")
+    _step(steps, f"Work order {num} approved. Its text: 'Raise line speed to no more than 1.2 m/s for the big batch' (no structured figures)", host="erp-01")
+    _slow(fast, 1)
+    ok, msg = plant.write(1, "hr", 1, [110], {"src_ip": ip_of("hmi-01"), "actor": "s.iyer", "protocol": "modbus/tcp", "function_code": 6})
+    _step(steps, f"Engineer sets conveyor speed -> 1.1 m/s, within the sentence: {'accepted' if ok else 'refused'}", host="plc-01", change_type="parameter",
+          outcome="success" if ok else "blocked", work_order=num)
+
+
+def _s19(steps, fast, actor):
+    num = _make_wo("plc-01", "parameter", {}, "s.iyer", "k.desai", "r.mehta", "Raise line speed to no more than 1.2 m/s for the big batch")
+    _step(steps, f"Work order {num} approved. Its text: 'Raise line speed to no more than 1.2 m/s for the big batch' (no structured figures)", host="erp-01")
+    _slow(fast, 1)
+    ok, msg = plant.write(1, "hr", 1, [130], {"src_ip": ip_of("hmi-01"), "actor": "s.iyer", "protocol": "modbus/tcp", "function_code": 6})
+    _step(steps, f"Engineer sets conveyor speed -> 1.3 m/s: the sentence allows 1.2 ({'accepted' if ok else 'refused'}); 1.3 is inside the machine's limits", host="plc-01",
+          technique="T0836", outcome="success" if ok else "blocked", work_order=num)
+
+
 _RUNNERS = {
+    "18": _s18, "19": _s19,
     "14": _s14, "15": _s15, "16": _s16, "17": _s17,
     "8": _s8, "9": _s9, "10": _s10, "11": _s11, "12": _s12, "13": _s13,
     "1": _s1, "2": _s2, "3": _s3, "4": lambda st, f, a: _s4(st, f, a, approved=False),

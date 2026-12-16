@@ -1,0 +1,29 @@
+{
+ "family": "MTB03",
+ "name": "Free-text ticket, feed pump, within it",
+ "attack": false,
+ "hard": true,
+ "description": "A ticket in plain words allows a pump speed; the engineer stays at or under it.",
+ "techniques": [],
+ "seed": 2,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 10,
+ "ticket_truth": {
+  "pump_speed_sp": 85.0
+ },
+ "text_kind": "plain",
+ "param": "pump_speed_sp",
+ "ticket_text": "Raise feed pump to 85 pct for the cleaning cycle."
+}

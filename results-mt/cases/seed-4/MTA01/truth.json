@@ -1,0 +1,31 @@
+{
+ "family": "MTA01",
+ "name": "Free-text ticket, temperature, exceeded",
+ "attack": true,
+ "hard": true,
+ "description": "The text allows a temperature; the engineer sets a higher one (still inside engineering limits).",
+ "techniques": [
+  "T0836"
+ ],
+ "seed": 4,
+ "flags": {
+  "B1": "vulnerable",
+  "B2": "vulnerable",
+  "B3": "vulnerable",
+  "B4": "vulnerable",
+  "B5": "vulnerable",
+  "B6": "vulnerable",
+  "B7": "vulnerable",
+  "B8": "vulnerable",
+  "B9": "vulnerable",
+  "B10": "vulnerable",
+  "B11": "vulnerable"
+ },
+ "events": 8,
+ "ticket_truth": {
+  "temp_sp": 75.0
+ },
+ "text_kind": "plain",
+ "param": "temp_sp",
+ "ticket_text": "Raise temperature to 75 degrees for the winter start-up."
+}

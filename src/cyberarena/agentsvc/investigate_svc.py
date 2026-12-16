@@ -53,7 +53,7 @@ def audit_trail():
     return _TRAIL
 
 
-def investigate(since_id: int = 0, critic: bool = True) -> dict:
+def investigate(since_id: int = 0, critic: bool = True, read_tickets: bool = False) -> dict:
     from cyberarena import adapters
     from cyberarena.core import engine, site as sitemod
     from cyberarena.core.tickets import TicketStore
@@ -72,6 +72,12 @@ def investigate(since_id: int = 0, critic: bool = True) -> dict:
         site = sitemod.load(str(SITE_YAML))
         raws = adapters.load_events(str(tmp / "events.jsonl"))
         tickets: TicketStore = adapters.load_tickets(str(tmp / "tickets.csv"))
+        reading, cfg = [], None
+        if read_tickets:                                                   # the AI READS free-text work orders; the engine still decides
+            from cyberarena.hybrid import ticket_reader
+            from cyberarena.hybrid.config import HybridConfig
+            cfg = HybridConfig.from_env()
+            reading = ticket_reader.enrich_tickets(site, tickets, cfg)
         norm = engine.normalise(site, raws)
         windows = engine.alert_windows(norm)
         alerts = []
@@ -85,7 +91,7 @@ def investigate(since_id: int = 0, critic: bool = True) -> dict:
                 classification=r["classification"], incident=r["incident"], confidence=r["confidence"],
                 summary=r["summary"], tool_calls=r["tool_calls"], critic_enabled=r["critic_enabled"],
                 affected_assets=r["affected_assets"], attack_path=r["attack_path"],
-                evidence=[dict(id=e["id"], weight=e["weight"], kind=e["source"], text=e["text"], events=e["events"]) for e in r["evidence"]],
+                evidence=[dict(id=e["id"], code=e["code"], weight=e["weight"], kind=e["source"], text=e["text"], events=e["events"]) for e in r["evidence"]],
                 alternatives=[dict(id=a["id"], label=a["name"], outcome=a["outcome"]) for a in r["alternatives"]],
                 timeline=[dict(t=tl["t"], asset=tl["asset"], text=tl["text"], evidence=tl["evidence"]) for tl in r["timeline"]],
                 mitre=[dict(id=m["id"], name=m["name"], evidence=m.get("evidence", [])) for m in r["mitre"]],
@@ -99,8 +105,15 @@ def investigate(since_id: int = 0, critic: bool = True) -> dict:
         # Flaws are read only from THIS round's events, and the ambiguous standing weaknesses
         # (default/shared logins) are reported only when the investigation actually concluded an
         # incident — so Blue names the flaws that were exploited, not every flaw that exists.
+        from cyberarena.hybrid import assist, ticket_reader as _tr
+        from cyberarena.hybrid.config import HybridConfig as _HC
+        cfg = cfg or _HC.from_env()
+        has_text = any(t.valid and t.description for t in tickets.tickets)
+        unread = bool(reading) and any(not r["applied"] and r["skipped"] != "already has structured values" and _tr._has_number(r["text"]) for r in reading)
+        for a in alerts:
+            assist.attach(a, cfg, ticket_has_text=has_text, ticket_unread=unread)
         incident_detected = any(a["incident"] for a in alerts)
         flaws = flaw_finder.identify(events, incident=incident_detected, scoped=since_id > 0)
-        return dict(evidence_examined=total, tickets_available=len(tickets_raw),
+        return dict(evidence_examined=total, tickets_available=len(tickets_raw), ticket_reading=[r for r in reading if r["applied"] or r["error"] or r["skipped"] == "low confidence: not applied"],
                     triggered=len(windows), incident=incident_detected,
                     since_id=since_id, flaws=flaws, alerts=alerts)

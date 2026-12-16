@@ -38,7 +38,8 @@ class TriageIn(BaseModel):
     sample: bool = False
     gap: int = 300
     critic: bool = True
-    mode: str = "deterministic"      # deterministic | hybrid (LLM second opinion only when the engine is unsure)
+    mode: str = "deterministic"      # deterministic | hybrid (LangGraph path; the AI judge stays off unless HYBRID_JUDGE=on)
+    read_tickets: bool = False       # let the AI read free-text work orders into limits the engine can check (needs OPENAI_API_KEY)
     review: bool = False             # hybrid mode only: pause each case for a human decision (see /agent/hybrid/decision)
 
 
@@ -85,13 +86,21 @@ def triage(body: TriageIn):
             raise HTTPException(400, "mode must be 'deterministic' or 'hybrid'")
         out["mode"] = body.mode
         budget = {"calls": 0}
+        from ..hybrid import assist, ticket_reader
+        from ..hybrid.config import HybridConfig
+        cfg = HybridConfig.from_env()
+        reading = ticket_reader.enrich_tickets(site, tickets, cfg, budget) if (body.read_tickets or body.mode == "hybrid") else []
+        out["ticket_reading"] = [r for r in reading if r["applied"] or r["error"] or (r["skipped"] and r["skipped"] not in ("already has structured values", "no number in the text", "no text"))]
+        has_text = any(t.valid and t.description for t in tickets.tickets)
+        unread = bool(reading) and any(not r["applied"] and r["skipped"] != "already has structured values" and ticket_reader._has_number(r["text"]) for r in reading)
         for i, w in enumerate(wins[:MAX_ALERTS], 1):
             if body.mode == "hybrid":
                 from .. import hybrid
-                out["alerts"].append(hybrid.run_case(site, tickets, w, index=i, mode="hybrid", critic=body.critic, review=body.review, budget=budget))
+                out["alerts"].append(hybrid.run_case(site, tickets, w, index=i, mode="hybrid", critic=body.critic, review=body.review, budget=budget, read_tickets=False))
             else:
                 run = engine.investigate_case(site, tickets, w["events"], critic=body.critic, alert=w["alert"], run_id=f"{i:03d}")
                 out["alerts"].append(_result(run, i, w))
+            assist.attach(out["alerts"][-1], cfg, ticket_has_text=has_text, ticket_unread=unread)
         if body.mode == "hybrid":
             hs = [a["hybrid"] for a in out["alerts"]]
             out["hybrid_summary"] = dict(alerts=len(hs), escalated=sum(1 for h in hs if (h["route"] or {}).get("escalate")),

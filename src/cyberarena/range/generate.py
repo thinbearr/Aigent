@@ -25,7 +25,7 @@ def _setup_env(db_path: str):
 
 
 def families_hash(set_name: str = "main") -> str:
-    p = Path(__file__).with_name({"main": "families.py", "h": "families_h.py", "h2": "families_h2.py", "hd": "families_hd.py", "h3": "families_h3.py", "h4": "families_h4.py", "h5": "families_h5.py", "fz1": "families_fuzz.py", "fz2": "families_fuzz.py"}[set_name])
+    p = Path(__file__).with_name({"main": "families.py", "h": "families_h.py", "h2": "families_h2.py", "hd": "families_hd.py", "mt": "families_mt.py", "h3": "families_h3.py", "h4": "families_h4.py", "h5": "families_h5.py", "fz1": "families_fuzz.py", "fz2": "families_fuzz.py"}[set_name])
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -53,8 +53,14 @@ def export_case(out: Path, fam, seed: int, flags_used: dict):
                     if t.window_start else ("", "")
                 if ws:
                     w.writerow([t.number, t.asset, t.assigned_to, t.requested_by, t.approved_by, ws, we, t.change_type, t.status, t.description, approved])
+    extra = {}
+    try:
+        from . import families_mt
+        extra = families_mt.pop_truth(fam.key)                 # only set MT writes extra truth (what its free-text ticket really approves)
+    except ImportError:
+        pass
     (out / "truth.json").write_text(json.dumps(dict(family=fam.key, name=fam.name, attack=fam.attack, hard=fam.hard, description=fam.description,
-                                                    techniques=list(fam.techniques), seed=seed, flags=flags_used, events=len(events)), indent=1), encoding="utf8")
+                                                    techniques=list(fam.techniques), seed=seed, flags=flags_used, events=len(events), **extra), indent=1), encoding="utf8")
     return len(events)
 
 
@@ -64,8 +70,8 @@ def generate(out_dir: str | Path, seeds=(1,), keys=None, preset="all_vulnerable"
     out_dir.mkdir(parents=True, exist_ok=True)
     from .kaveri import flags, runtime, seed as seedmod
     from .kaveri.plant.sim import plant
-    from . import families, families_h, families_h2, families_hd, families_h3, families_h4, families_h5, families_fuzz
-    registry = {"main": families.REGISTRY, "h": families_h.REGISTRY, "h2": families_h2.REGISTRY, "hd": families_hd.REGISTRY, "h3": families_h3.REGISTRY, "h4": families_h4.REGISTRY, "h5": families_h5.REGISTRY, "fz1": families_fuzz.FZ1, "fz2": families_fuzz.FZ2}[family_set]
+    from . import families, families_h, families_h2, families_hd, families_mt, families_h3, families_h4, families_h5, families_fuzz
+    registry = {"main": families.REGISTRY, "h": families_h.REGISTRY, "h2": families_h2.REGISTRY, "hd": families_hd.REGISTRY, "mt": families_mt.REGISTRY, "h3": families_h3.REGISTRY, "h4": families_h4.REGISTRY, "h5": families_h5.REGISTRY, "fz1": families_fuzz.FZ1, "fz2": families_fuzz.FZ2}[family_set]
 
     seedmod.init_database()
     runtime.PAUSE_NOISE.set()

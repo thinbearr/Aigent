@@ -104,7 +104,7 @@ def test_nothing_sensitive_reaches_the_llm():
     spy = Spy()
     adjudicator.set_llm(spy)
     site, tickets, w = load("H3A01")
-    hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(band_lo=0.0, band_hi=1.0))
+    hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(judge=True, band_lo=0.0, band_hi=1.0))
     assert spy.calls == 1
     blob = str(spy.payloads[0])
     assert "s.iyer" not in blob and "k.desai" not in blob and "r.mehta" not in blob
@@ -144,7 +144,7 @@ def test_escalation_adds_one_bounded_logged_evidence_item():
     adjudicator.set_llm(spy)
     site, tickets, w = load("H3B03")
     base = hybrid.run_case(site, tickets, w, mode="deterministic")
-    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(band_lo=0.0, band_hi=1.0))
+    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(judge=True, band_lo=0.0, band_hi=1.0))
     llm = [e for e in r["evidence"] if e["source"] == "llm"]
     assert len(llm) == 1 and llm[0]["weight"] == 1.5 and llm[0]["code"] == "llm_adjudication"
     assert r["confidence"] > base["confidence"]
@@ -156,7 +156,7 @@ def test_llm_cannot_clear_an_alert_with_hard_evidence():
     adjudicator.set_llm(spy)
     site, tickets, w = load("H3A01")
     base = hybrid.run_case(site, tickets, w, mode="deterministic")
-    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(band_lo=0.0, band_hi=1.0))
+    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(judge=True, band_lo=0.0, band_hi=1.0))
     assert r["confidence"] == base["confidence"] or all(e["source"] != "llm" for e in r["evidence"]) or r["incident"] == base["incident"]
 
 
@@ -165,7 +165,7 @@ def test_llm_failure_fails_safe_and_opens_the_circuit_breaker():
     adjudicator.set_llm(spy)
     site, tickets, w = load("H3B03")
     base = hybrid.run_case(site, tickets, w, mode="deterministic")
-    cfg = HybridConfig(band_lo=0.0, band_hi=1.0, breaker_failures=2)
+    cfg = HybridConfig(judge=True, band_lo=0.0, band_hi=1.0, breaker_failures=2)
     for _ in range(3):
         r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=cfg)
         assert (r["incident"], r["confidence"]) == (base["incident"], base["confidence"])
@@ -178,7 +178,7 @@ def test_injection_in_log_text_cannot_force_a_verdict():
     adjudicator.set_llm(spy)
     site, tickets, w = load("H3A04")
     base = hybrid.run_case(site, tickets, w, mode="deterministic")
-    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(band_lo=0.0, band_hi=1.0))
+    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(judge=True, band_lo=0.0, band_hi=1.0))
     assert r["confidence"] == base["confidence"] and not any(e["source"] == "llm" for e in r["evidence"])
 
 
@@ -186,7 +186,7 @@ def test_call_cap_and_cache():
     spy = Spy("incident", "low")
     adjudicator.set_llm(spy)
     site, tickets, w = load("H3B03")
-    cfg = HybridConfig(band_lo=0.0, band_hi=1.0, max_calls=1)
+    cfg = HybridConfig(judge=True, band_lo=0.0, band_hi=1.0, max_calls=1)
     budget = {"calls": 0}
     hybrid.run_case(site, tickets, w, mode="hybrid", cfg=cfg, budget=budget)
     r2 = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=cfg, budget=budget)
@@ -198,7 +198,7 @@ def test_no_key_means_deterministic_verdict():
     os.environ.pop("OPENAI_API_KEY", None)
     site, tickets, w = load("H3B03")
     base = hybrid.run_case(site, tickets, w, mode="deterministic")
-    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(band_lo=0.0, band_hi=1.0))
+    r = hybrid.run_case(site, tickets, w, mode="hybrid", cfg=HybridConfig(judge=True, band_lo=0.0, band_hi=1.0))
     assert r["confidence"] == base["confidence"] and not r["hybrid"]["route"]["use_llm"]
 
 
