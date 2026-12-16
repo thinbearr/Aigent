@@ -68,6 +68,25 @@ Your job is to feed real PLC logs and tickets through the adapters and run the i
 run, label it honestly (synthetic tickets if tickets are synthetic, as CybICS did), and report what the Critic got wrong. The bundle format and connectors are in `src/cyberarena/bundle.py`
 and `src/cyberarena/connectors/`.
 
+### What is left to do (in priority order)
+
+1. **Literature review (nobody has done it yet; do it first, with web search).** We have NOT surveyed prior work, so we must not claim "novel", "best" or "state of the art" anywhere (the guide will ask). Write `paper/RELATED_WORK.md`.
+   Rules: only cite sources you actually opened and read; record title, authors, year, venue, URL or DOI and the date you read it; never invent a citation, a number or a quote (the paper draft deliberately contains none); say "could not verify" when you could not.
+   Research questions, each answered with sources plus one honest sentence on how our work differs or overlaps:
+   - Alert triage and false-positive reduction for industrial control systems (ICS/OT) intrusion detection. What do published and commercial approaches report, and on what data?
+   - Using change tickets, maintenance windows or CMDB/CMMS context to explain or suppress security alerts (change-management-aware detection). Is a "Critic that checks authorisation and ticket scope" already published?
+   - LLM-agent and multi-agent systems for SOC/security triage (including "critic", "debate" or "verifier" patterns), and how they are evaluated.
+   - Public ICS benchmarks and datasets that could host a head-to-head: HAI, SWaT/WADI, CybICS, HyGrid-ICS, KIT S7 (Zenodo 15373938), Morris power-system, ICS-specific Zeek/Modbus datasets. Which have tickets or change records? (Few do.)
+   - Standards: MITRE ATT&CK for ICS, IEC 62443 (change management, remote access, safety), NIST SP 800-82. Which of our nine policy rules (P1-P9 in `families_fuzz.py`) map to a control?
+   - Evaluation methodology: held-out sets, pre-registration, property-based or policy-conformance testing for security tools, over-fitting to benchmark authors' scenarios.
+   - Head-to-head candidates: list any open-source or published method we could actually run on our bundles. If none can run, say so; do not compare against numbers from different data.
+   Then update the claims in `docs/PRESENTATION.md` and `paper/PAPER_DRAFT.md` only as far as the survey supports.
+2. **A blind scenario set** written by someone outside the team (mentor or a student who has not seen the engine). Freeze its hash before scoring. This is the single strongest credibility upgrade.
+3. **Live-PLC / testbed data** from the teammate's integration, scored with `CYBERARENA_ENGINE=v6`, labelled honestly (synthetic tickets declared synthetic). Also the KIT S7 connector (`src/cyberarena/connectors/`).
+4. **Finish the single-LLM comparison** on sets 1 and H with a working key (Groq free tier stalls), including a hybrid (our evidence checks feeding an LLM).
+5. **Next engine version (v7)** only with a fresh frozen set (H6 or fuzz seed FZ3). Open ideas: per-user/host behaviour baselines, command-vs-response consistency, graded ticket credit, ticket creation-time provenance, learned weights fitted on a development split, "needs analyst" as a scored third outcome, adversarial search with the Red agent.
+6. **Paper**: Related Work (item 1), pick figures, choose a venue (workshop or short paper), keep the honesty rules. **Licence and IP**: still a placeholder; decide with the mentor and credit the teammate whose KPI-main work the simulated plant came from.
+
 ---
 
 ## What the project is
