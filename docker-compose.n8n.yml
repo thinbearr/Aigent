@@ -1,4 +1,4 @@
-# OPTIONAL, NOT STARTED BY CYBERARENA, NOT YET TESTED against a real n8n (see docs/LIVE.md). Local only: every port is published on 127.0.0.1.
+# OPTIONAL, NOT STARTED BY CYBERARENA; tested against n8n 3.6.5 (see docs/LIVE.md). Local only: every port is published on 127.0.0.1.
 #   docker compose -f docker-compose.n8n.yml up -d     then     scripts/n8n_setup.sh
 # n8n  -> http://localhost:5678      (the workflow engine that emails / messages the owner)
 # MailHog -> http://localhost:8025   (a local inbox that catches the emails, so no real mail account is needed)
