@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import html
+import re
 import json
 from pathlib import Path
 
@@ -254,6 +255,75 @@ def _site_data(root: Path):
                 (base / f"{name}.json").write_text(json.dumps(data), encoding="utf8")
 
 
+
+# ---- plain-language explanations. A line starting with "> " is rendered as an "In plain words" box on the page
+# (and stays a readable quote in RESULTS.md). Numbers quoted here come from the frozen runs named in each section.
+GLOSSARY = [
+    "> **How to read this page.** Every test case is one security alert whose right answer is known: a real attack, or harmless (usually approved maintenance that only looks suspicious).",
+    "> **Accuracy** = share of all alerts judged correctly. **Recall** = share of the real attacks that were caught (100% = none missed). **False-alarm rate** = share of the harmless alerts wrongly flagged as attacks (0% = never cried wolf; lower is better). **Precision** = of everything flagged, the share that was a real attack.",
+    "> **Systems:** A = a rule-based detector (what a typical monitoring tool does: flag anything unusual). C = our agents without the Critic (Blue gathers evidence, no ticket checks). D = the full system: agents plus the Critic, which checks the change ticket, who acted and whether the value stayed within what was approved. B and E = a single AI model given the same records.",
+    "> **Trust labels:** *held-out / clean* = the test set was written and frozen before the engine was scored on it, so the number is fair. *post hoc* = we changed the engine after seeing that set's mistakes, so the number flatters it and must not be quoted as real performance. *targeted / development* = a small set built to test one feature.",
+    "> **Intervals:** '95% CI' is the range the true value probably lies in. Small test sets give wide ranges: read the range, not just the headline number. **No live-plant data was used anywhere on this page.**",
+]
+EX = {
+ "main": "> **In plain words:** this is the whole scoreboard. Each row is one test set scored with one version of the Critic; each cell reads accuracy / recall / false alarms. Across a row, the rule-based detector (A) catches nearly every attack but false-alarms on most harmless events; agents without the Critic (C) do better; adding the Critic (D) usually cuts false alarms the most. Down a column, D rises from v0 to v2 on sets 1 and H only because we tuned the Critic after seeing those sets' mistakes (post hoc). The fair rows are the held-out ones, and they include a bad one: on set H2 the Critic scored 69% at v0, below the agents without it (81%). We keep that row on purpose.",
+ "pooled": "> **In plain words:** pooling the two clean sets (200 cases), the Critic cuts false alarms from 75% (rule detector) and 37% (no Critic) down to 15%. That is the point of the project. The price is that it misses more real attacks (recall 100% to 90% to 75%). Overall accuracy rises only from 76% to 80%, a gain that is not statistically significant (see the next table).",
+ "compare": "> **In plain words:** each row compares two systems case by case and counts the cases where only one of them was right. *p* is the chance of seeing such a split if the two were really equally good; below 0.05 means the difference is real. D vs C is 37 against 30 with p = 0.46: no real difference in overall accuracy. D vs A and C vs A are real wins over the rule detector. The family-level columns repeat the test per scenario type, where there are too few types for anything to reach significance. (Holm is a correction so that running several tests does not produce false positives.)",
+ "byclass": "> **In plain words:** this splits D vs C by kind of case. On harmless cases the Critic wins 27 to 5 (p = 0.0001): it clears approved maintenance that the no-Critic agents flag. On attack cases it loses 10 to 25 (p = 0.017): it also clears some real attacks. That is the trade-off in one table: fewer false alarms, more misses.",
+ "workload": "> **In plain words:** what an analyst would actually feel. Out of every 100 alerts the rule detector would raise, only 51 still reach a person with the Critic (100 without it), and 9 instead of 43 of those are false. The cost: 14 real attacks per 100 are cleared by mistake, versus 0 with the rule detector. Whether that trade is acceptable depends on the plant; we report both sides.",
+ "llm": "> **In plain words:** we also asked a single AI model to do the same job from the same records (B = raw records, E = records plus our evidence checks). Only set H2 finished (32 cases; the larger runs stalled on a free-tier rate limit). E scored 75%, the same as D, and B only 50%. But each AI alert took about 12 seconds and 1,200 tokens (of which 4 calls failed), where the Critic engine needs about 0 seconds and no tokens. So the AI model is not clearly better, and it is far costlier. A newer comparison with a stronger model is in section 8.",
+ "llmsig": "> **In plain words:** D vs E is 6 against 6 (p = 1.0): a tie. D vs B is 11 against 3 (p = 0.057): D probably better but borderline. E vs B is 9 against 1 (p = 0.02): handing the AI our evidence checks clearly helped it. E vs C shows no difference. Each row uses only the cases both systems ran.",
+ "weights": "> **In plain words:** our evidence weights are hand-set, so a sceptic asks whether it only works because we picked them well. We re-ran 100 times with every weight randomly scaled between 50% and 150% and the decision threshold varied. The last column is how often D still beat C: 100 of 100 draws on set 1, 99 on set H, but only 63 on the hard set H2. The idea survives sloppy weights, but on hard cases it is close to a coin flip.",
+ "tickets": "> **In plain words:** real change tickets are messy, so we damaged them on purpose. *drop_values* (tickets lose their approved numbers) costs little. *drop_ticket* and *late* (tickets missing or filed too late) push false alarms up until D is back at about the level of agents without the Critic (78% accuracy vs 77% when every ticket is gone). *wrong_assignee* sits in between. *blanket* tickets (one ticket covering everything) cut recall from 94% to 78% because attackers hide behind them. In short: the Critic is only as good as the paperwork it is given.",
+ "forged": "> **In plain words:** an attacker could forge a ticket to make an attack look approved. Without signature checking, attack recall collapses from 94% to 33%. Requiring signed tickets brings it back to 94%, and so does a forged ticket signed with the attacker's own key (the system warns, and the evidence still counts against it). The one hole left is a stolen issuer key: back to 33%. That is a key-management problem the Critic cannot solve.",
+ "hai": "> **In plain words:** HAI contains only sensor readings, no logs, people or tickets, so it cannot test the Critic. We used it to see how a simple statistical anomaly detector behaves on real process data: it finds all 5 attack periods, but almost every alarm it raises is false (precision 1 to 2%), partly because the baseline was short. The lesson is that raw anomaly detection buries people in alerts, which is the problem triage is meant to solve. It is not a result about our system.",
+ "cybics2": "> **In plain words:** a real recording from an independent testbed, but only 12 windows, so treat it as a hint. The tickets are synthetic (we wrote them). Here the rule detector (A) false-alarms on 20% of harmless windows, and the Critic removes them (0%) but misses attacks (recall 43%): it was fooled by an attack hidden inside an approved maintenance window, and under-weighted lone scan alerts.",
+ "cybics3": "> **In plain words:** after we taught Blue to read third-party detector alerts, D scores 100% on these 12 windows. That is post hoc: we fixed the failures we saw here, so it shows the fix works on this recording, not that the system is 100% accurate.",
+ "hygrid": "> **In plain words:** real network logs from a public dataset (43 episodes), but it has no change tickets, so the Critic has nothing to check and A, C and D all tie (93% accuracy, 26 of 29 attacks, 0 false alarms). That proves our Zeek log reader works on real data. The 3 misses are low-key scans. Because normal operation in this dataset never writes to the PLC, even the writes it did catch are dataset-specific. It tests the pipeline, not the Critic.",
+ "matrix": "> **In plain words:** each cell is the full system (D) on one set with one engine version, as accuracy / recall / false alarms. Bold = a fair test. Engine v2 does well on the sets it was developed on (1, H) and badly on fresh ones (H3 50%, H4 62%, H5 67%). v6 and v7 were built by studying those failures, so their gains on H2 to H4 are post hoc. Only the bold cells are fair: v7 scores 100% on H5 and FZ2. Those two are favourable by construction: H5 was written by the same team as the upgrades, and FZ2 is generated from our own written policy. So 100% there means 'consistent with our rules', not 'catches real-world attacks'. The last two columns repeat the baselines for comparison.",
+ "poolmatrix": "> **In plain words:** each engine is pooled over its own clean sets, so the rows use different test sets and are not a like-for-like comparison. v7's 100% over 420 cases is the favourable pair above. Use the per-set table for fair comparisons.",
+ "dual": "> **In plain words:** every system answers the same stored cases, and the right answers are read only afterwards. 'LangGraph, AI off' and 'AI helper on' are the same engine run through the LangGraph workflow with the optional AI helper switched off or on. A = rule-based, C = no Critic, 'Agents + Critic' = the engine called directly, 'Single LLM' = one AI model given the same records.",
+ "H5": "> **In plain words:** on 24 clean cases the rule detector false-alarms on 83% of harmless events, agents without the Critic on 42%, and the Critic on 0%. Turning the AI helper on or off changes nothing on clean sets (identical answers case for case). A single AI model given the same records caught only 1 of 12 attacks (recall 8%). With 24 cases the ranges are wide.",
+ "FZ2": "> **In plain words:** the same story at larger scale: 300 cases (185 attacks). The Critic engine is right on all of them, with both AI modes identical to it. The single AI model is right on 50%, catching only 24% of attacks, while using about 313,000 tokens (roughly 2.2 seconds per alert) against 0 tokens and about a millisecond for the engine. The 150-to-0 split means the AI model was never right where the engine was wrong. Remember FZ2 is generated from our own written policy, so this measures agreement with that policy.",
+ "HD": "> **In plain words:** 8 cases built to test whether the engine reads third-party detector alerts. A development set: do not quote it as generalisation. Agents with the Critic get all 8; without the Critic 5 of 8.",
+ "MT": "> **In plain words:** 8 cases built to test messy free-text tickets (for example 'about 3 hours'). With the AI helper off, the engine cannot read them and scores 50%; with the helper reading the ticket it scores 100%. A development set of 8: it shows what the helper is for, not how well the system generalises.",
+}
+
+
+def _after_table(text: str, key: str, expl: str) -> str:
+    """Append `expl` after the first markdown table whose first line starts with `key`."""
+    lines, out, i, done = text.split("\n"), [], 0, False
+    while i < len(lines):
+        if not done and lines[i].startswith("|") and lines[i].startswith(key):
+            while i < len(lines) and lines[i].startswith("|"):
+                out.append(lines[i]); i += 1
+            out += ["", expl, ""]
+            done = True
+            continue
+        out.append(lines[i]); i += 1
+    return "\n".join(out)
+
+
+def _after_block(text: str, key: str, expl: str) -> str:
+    """Append `expl` at the end of the ### block whose heading line contains `key`."""
+    parts = re.split(r"(?m)^(?=### )", text)
+    for j, b in enumerate(parts):
+        if b.startswith("### ") and key in b.split("\n", 1)[0]:
+            parts[j] = b.rstrip("\n") + "\n\n" + expl + "\n\n"
+            break
+    return "".join(parts)
+
+
+def _fix_mcnemar(text: str) -> str:
+    def one(m):
+        a, b, pv = int(m.group(1)), int(m.group(2)), float(m.group(3))
+        return f"{a} vs {b} (p = {pv:.3g})"
+    text = re.sub(r"\{'a_only': (\d+), 'b_only': (\d+), 'p': ([0-9.e+-]+)\}", one, text)
+    text = text.replace("G-off", "LangGraph AI off").replace("G-hyb", "LangGraph AI on")
+    return text.replace("Exact McNemar (discordant pairs, two-sided p):",
+                        "Case-by-case tests (cases where only the first / only the second system was right; exact McNemar p):")
+
+
 def write(root: Path):
     root = Path(root)
     _site_data(root)
@@ -262,50 +332,100 @@ def write(root: Path):
     llm, _ = llm_table(root)
     rob = (root / "results-robustness" / "robustness.md")
     hai = (root / "results" / "hai.md")
+    main = _after_table(main, "| Scenario set", EX["main"])
+    clean = _after_table(clean, "| System |", EX["pooled"])
+    clean = _after_table(clean, "| Comparison |", EX["compare"])
+    clean = _after_table(clean, "| Class |", EX["byclass"])
+    clean = _after_table(clean, "| Triage |", EX["workload"])
+    llm = _after_table(llm, "| Scenario set | System", EX["llm"])
+    llm = _after_table(llm, "| Set | Comparison", EX["llmsig"])
+    robt = (rob.read_text(encoding="utf8").split("\n", 2)[2] if rob.exists() else "Not run yet.")
+    robt = re.sub(r"(?m)^## \d+\. ", "### ", robt)
+    robt = _after_block(robt, "Weight sensitivity", EX["weights"])
+    robt = _after_block(robt, "Ticket quality", EX["tickets"])
+    robt = _after_block(robt, "Forged tickets", EX["forged"])
+    hait = (hai.read_text(encoding="utf8").split("\n", 2)[2] if hai.exists() else "Not run.")
+    hait = _after_table(hait, "| threshold", EX["hai"])
+    ext = external_table(root)
+    ext = _after_block(ext, "CybICS virtual testbed run 2026-12-10 (engine v2)", EX["cybics2"])
+    ext = _after_block(ext, "CybICS virtual testbed run 2026-12-10 (engine v3)", EX["cybics3"])
+    for eng in ("v2", "v3"):
+        ext = _after_block(ext, f"HyGrid-ICS (public dataset, Zeek modbus.log + conn.log) (engine {eng})", EX["hygrid"])
+    mg = _section(root, "results-merge/comparison.md")
+    mg = _after_table(mg, "| set | n |", EX["matrix"])
+    mg = _after_table(mg, "| engine | clean sets", EX["poolmatrix"])
+    dl = _fix_mcnemar(_section(root, "results-dual/report.md"))
+    for k in ("H5", "FZ2", "HD", "MT"):
+        dl = _after_block(dl, f"Set {k}:", EX[k])
     md = ["# CyberArena: all results", "",
-          "Generated by `cyberarena summary` from the run folders. Simulated range only; no live-plant data.", "",
+          "Generated by `cyberarena summary` from the run folders. Simulated range only; no live-plant data.", "", *GLOSSARY, "",
           "## 1. Every scenario set and engine version", "", main, "", "Status: **held-out** = clean test; **frozen** = set 1 under v0 (pre-registered, weights tuned on an earlier related set); "
           "**post hoc** = the engine was changed after seeing this set's failures. Only held-out numbers support claims of generalisation.", "",
           "## 2. Clean held-out results (the numbers to lead with)", "", clean, "",
           "## 3. Single-LLM baselines (B, E) next to A, C, D", "", llm, "",
-          "## 4. Robustness", "", (rob.read_text(encoding="utf8").split("\n", 2)[2] if rob.exists() else "Not run yet."), "",
-          "## 5. Public data: HAI (process anomaly only, does not test the Critic)", "", (hai.read_text(encoding="utf8").split("\n", 2)[2] if hai.exists() else "Not run."), "",
+          "## 4. Robustness", "", robt, "",
+          "## 5. Public data: HAI (process anomaly only, does not test the Critic)", "", hait, "",
           "## 6. External sources through benchmark bundles (independent data)", "",
           "HyGrid-ICS has no tickets (Critic not exercised). The CybICS run adds SYNTHETIC tickets for its maintenance windows, so the "
           "Critic is exercised there: it correctly clears the authorised maintenance change that A and C false-alarm on (M01), and it is "
           "fooled by the attack hidden inside a ticketed window (T01) — the honest ticket-abuse failure. n is tiny (12 windows).", "",
-          external_table(root), "",
-          "## 7. After merging the critic-v6 branch: every engine on every set", "", _section(root, "results-merge/comparison.md"), "",
-          "## 8. Dual mode (LangGraph, AI helper off and on) against real-world style baselines", "", _section(root, "results-dual/report.md"), ""]
+          ext, "",
+          "## 7. After merging the critic-v6 branch: every engine on every set", "", mg, "",
+          "## 8. Dual mode (LangGraph, AI helper off and on) against real-world style baselines", "", EX["dual"], "", dl, ""]
     (root / "RESULTS.md").write_text("\n".join(md), encoding="utf8")
     _dashboard(root, "\n".join(md))
     return root / "RESULTS.md"
 
 
+def _inline(t: str) -> str:
+    t = html.escape(t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<em>\1</em>", t)
+    return t
+
+
 def _md_to_html(md: str) -> str:
-    out, table = [], []
+    out, table, quote, bullets = [], [], [], []
 
     def flush():
         if table:
             rows = [r.strip().strip("|").split("|") for r in table if not set(r.replace("|", "").strip()) <= set("-: ")]
-            h = "".join(f"<th>{html.escape(c.strip())}</th>" for c in rows[0])
-            b = "".join("<tr>" + "".join(f"<td>{html.escape(c.strip())}</td>" for c in r) + "</tr>" for r in rows[1:])
-            out.append(f"<div class='tw'><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>")
+            h = "".join(f"<th>{_inline(c.strip())}</th>" for c in rows[0])
+            bd = "".join("<tr>" + "".join(f"<td>{_inline(c.strip())}</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(f"<div class='tw'><table><thead><tr>{h}</tr></thead><tbody>{bd}</tbody></table></div>")
             table.clear()
+        if quote:
+            out.append("<div class='plain'>" + "".join(f"<p>{_inline(q)}</p>" for q in quote) + "</div>")
+            quote.clear()
+        if bullets:
+            out.append("<ul>" + "".join(f"<li>{_inline(x)}</li>" for x in bullets) + "</ul>")
+            bullets.clear()
     for line in md.splitlines():
         if line.startswith("|"):
+            if quote or bullets:
+                flush()
             table.append(line)
+            continue
+        if line.startswith("> "):
+            if table or bullets:
+                flush()
+            quote.append(line[2:])
+            continue
+        if line.startswith("* "):
+            if table or quote:
+                flush()
+            bullets.append(line[2:])
             continue
         flush()
         if line.startswith("# "):
-            out.append(f"<h1>{html.escape(line[2:])}</h1>")
+            out.append(f"<h1>{_inline(line[2:])}</h1>")
         elif line.startswith("### "):
-            out.append(f"<h3>{html.escape(line[4:])}</h3>")
+            out.append(f"<h3>{_inline(line[4:])}</h3>")
         elif line.startswith("## "):
-            out.append(f"<h2>{html.escape(line[3:])}</h2>")
+            out.append(f"<h2>{_inline(line[3:])}</h2>")
         elif line.strip():
-            t = html.escape(line).replace("**", "")
-            out.append(f"<p>{t}</p>")
+            out.append(f"<p>{_inline(line)}</p>")
     flush()
     return "\n".join(out)
 
@@ -333,9 +453,12 @@ h3{{font-size:16px;margin:24px 0 6px}}
 p{{color:rgb(var(--sub));margin:6px 0}} strong,b{{color:rgb(var(--ink))}}
 .tw{{overflow-x:auto;margin:12px 0;border:2px solid rgb(var(--ink));border-radius:16px;background:rgb(var(--surface))}}
 table{{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}}
-th,td{{text-align:left;padding:9px 12px;border-bottom:1px solid rgb(var(--line));white-space:nowrap}} tr:last-child td{{border-bottom:0}}
+th,td{{text-align:left;padding:9px 12px;border-bottom:1px solid rgb(var(--line));vertical-align:top}} th{{white-space:normal}} td:first-child{{min-width:7em}} tr:last-child td{{border-bottom:0}}
 th{{color:rgb(var(--faint));font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:rgb(var(--surface2)/.6)}}
 tbody tr:hover td{{background:rgb(var(--surface2)/.5)}}
+.plain{{border-left:4px solid rgb(var(--brand));background:rgb(var(--surface));border-radius:0 14px 14px 0;padding:12px 18px;margin:14px 0 26px;box-shadow:0 1px 0 rgb(var(--line))}}
+.plain p{{color:rgb(var(--ink));margin:6px 0;font-size:15px;line-height:1.6}}
+code{{font:12.5px "Fira Code",ui-monospace,monospace;background:rgb(var(--surface2)/.7);padding:1px 5px;border-radius:5px}} ul{{color:rgb(var(--sub));padding-left:20px;margin:8px 0}} li{{margin:3px 0}}
 .figs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:12px}}
 figure{{margin:0;border:1px solid rgb(var(--line));border-radius:18px;padding:12px;background:#fff}} figure img{{width:100%;height:auto}}
 figcaption{{font-size:12.5px;color:#4a5260;margin-top:6px}}

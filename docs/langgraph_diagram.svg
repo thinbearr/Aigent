@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#232830"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E4600F"/></marker>
+  </defs>
+  <rect width="1400" height="700" fill="#FFFFFF"/>
+  <text x="50" y="46" font-size="26" font-weight="700" fill="#15181D" font-family="Georgia, serif">CyberArena investigation as a LangGraph graph</text>
+  <text x="50" y="72" font-size="14" fill="#5B6270">Source: src/cyberarena/hybrid/graph.py  ·  every investigation (live monitor, website, replay, benchmarks) runs through this one graph</text>
+
+  <!-- shared state -->
+  <rect x="50" y="95" width="1300" height="62" rx="10" fill="#F3F4F6" stroke="#9AA1AD"/>
+  <text x="70" y="121" font-size="15" font-weight="700" fill="#15181D">STATE  (shared notes, a TypedDict)</text>
+  <text x="70" y="143" font-size="14" fill="#5B6270">events · tickets · evidence · Critic checks · verdict · report. Every node reads it and returns only what it changes.</text>
+
+  <!-- START -->
+  <circle cx="85" cy="330" r="30" fill="#15181D"/><text x="85" y="335" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">START</text>
+
+  <!-- nodes -->
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="150" y="295" width="120" height="70" rx="10" fill="#fff" stroke="#232830" stroke-width="1.6"/><text x="210" y="335" fill="#15181D">prepare</text>
+    <rect x="325" y="295" width="120" height="70" rx="10" fill="#E8F0FA" stroke="#2F6FB5" stroke-width="1.6"/><text x="385" y="335" fill="#15181D">blue</text>
+    <rect x="500" y="295" width="120" height="70" rx="10" fill="#FCE9DC" stroke="#C2500F" stroke-width="2"/><text x="560" y="335" fill="#15181D">critic</text>
+    <polygon points="740,280 810,330 740,380 670,330" fill="#E4600F" stroke="#C2500F" stroke-width="1.6"/><text x="740" y="336" fill="#15181D">route</text>
+    <rect x="965" y="295" width="130" height="70" rx="10" fill="#DDF1EA" stroke="#12806A" stroke-width="1.6"/><text x="1030" y="335" fill="#15181D">forensics</text>
+    <rect x="1150" y="295" width="120" height="70" rx="10" fill="#fff" stroke="#232830" stroke-width="1.6"/><text x="1210" y="335" fill="#15181D">report</text>
+  </g>
+  <!-- optional nodes (dashed) -->
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="660" y="180" width="160" height="80" rx="10" fill="#fff" stroke="#E4600F" stroke-width="2" stroke-dasharray="7 5"/><text x="740" y="216" fill="#15181D">adjudicate</text><text x="740" y="240" font-size="12.5" font-weight="400" fill="#5B6270">optional LLM judge</text>
+    <rect x="1185" y="470" width="130" height="70" rx="10" fill="#fff" stroke="#E4600F" stroke-width="2" stroke-dasharray="7 5"/><text x="1250" y="510" fill="#15181D">review</text>
+  </g>
+  <circle cx="1360" cy="330" r="28" fill="#15181D"/><text x="1360" y="335" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">END</text>
+
+  <!-- what each node does -->
+  <g font-size="12.5" fill="#5B6270" text-anchor="middle">
+    <text x="210" y="388">load logs + tickets</text>
+    <text x="385" y="388">gather + score evidence</text>
+    <text x="560" y="388">ticket · person · scope checks</text>
+    <text x="740" y="404">pick the next step</text>
+    <text x="1030" y="388">timeline + ATT&amp;CK map</text>
+    <text x="1205" y="388">cited report</text>
+    <text x="1250" y="560">a person approves or reopens (interrupt)</text>
+  </g>
+
+  <!-- fixed edges -->
+  <g stroke="#232830" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M115 330H148"/><path d="M270 330H323"/><path d="M445 330H498"/><path d="M620 330H668"/>
+    <path d="M1095 330H1148"/><path d="M1270 330H1330"/>
+    <path d="M1315 505H1360V360"/>
+  </g>
+  <!-- conditional edges (orange) -->
+  <g stroke="#E4600F" stroke-width="2.4" fill="none" marker-end="url(#o)">
+    <path d="M740 280V262"/>
+    <path d="M820 220H1030V293"/>
+    <path d="M810 330H963"/>
+    <path d="M1250 367V468"/>
+  </g>
+  <!-- labels on conditional edges -->
+  <g font-size="12.5" font-weight="700" fill="#C2500F">
+    <text x="730" y="276" text-anchor="end">unsure + AI judge on</text>
+    <text x="886" y="318" text-anchor="middle">otherwise:</text>
+    <text x="886" y="352" text-anchor="middle">fast path, no LLM</text>
+    <text x="1240" y="424" text-anchor="end">review requested</text>
+    <text x="1274" y="352" text-anchor="start" font-size="12">no review</text>
+  </g>
+
+  <!-- checkpointer -->
+  <rect x="50" y="620" width="1000" height="60" rx="10" fill="#15181D"/>
+  <text x="72" y="646" font-size="15" font-weight="700" fill="#E4600F">CHECKPOINTER  (InMemorySaver)</text>
+  <text x="72" y="667" font-size="14" fill="#fff">Saves the state after every node, by thread id. This is what lets the graph pause at review and resume later, and be replayed.</text>
+
+  <!-- legend -->
+  <g font-size="12.5" fill="#15181D">
+    <line x1="60" y1="450" x2="110" y2="450" stroke="#232830" stroke-width="2" marker-end="url(#a)"/><text x="120" y="455">fixed edge (always)</text>
+    <line x1="60" y1="480" x2="110" y2="480" stroke="#E4600F" stroke-width="2.4" marker-end="url(#o)"/><text x="120" y="485">conditional edge (a function picks)</text>
+    <rect x="60" y="500" width="50" height="22" rx="5" fill="#fff" stroke="#E4600F" stroke-width="2" stroke-dasharray="6 4"/><text x="120" y="516">optional node</text>
+    <polygon points="85,535 110,548 85,561 60,548" fill="#E4600F"/><text x="120" y="553">decision node</text>
+  </g>
+</svg>
