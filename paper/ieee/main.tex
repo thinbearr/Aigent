@@ -1,0 +1,393 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1em\lower.7ex\hbox{E}\kern-.125emX}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
+
+\begin{document}
+
+\title{Autonomous Multi-Agent AI for Industrial Cyber-Defence}
+
+\author{\IEEEauthorblockN{Archit Patil}
+\IEEEauthorblockA{\textit{Dept. of Information Science \& Engg.}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+architpatil.is24@rvce.edu.in}
+\and
+\IEEEauthorblockN{Mayur M Deekshith}
+\IEEEauthorblockA{\textit{Dept. of Information Science \& Engg.}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+mayurmdeekshith.is24@rvce.edu.in}
+\and
+\IEEEauthorblockN{Avyaya S Yekkar}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+avyayasyekkar.cs24@rvce.edu.in}
+\linebreakand
+\IEEEauthorblockN{Bhuvanesh S}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+bhuvaneshs.cs24@rvce.edu.in}
+\and
+\IEEEauthorblockN{Vikram S Iyengar}
+\IEEEauthorblockA{\textit{Dept. of CSE (Cyber Security)}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+vikramsiyengar.cy24@rvce.edu.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Factories, power stations and water plants are run by computers that are now linked to office networks and the internet, so they have to be watched for attacks. The watching tools raise many more warnings than staff can read, and most of them are false alarms. A common cause is an engineer doing approved maintenance that happens to look exactly like an attack. We built an assistant that investigates each warning the way a careful colleague would. One part gathers evidence. A second part, which we call the critic, argues the innocent side by asking whether a work order exists, who did the work, and whether the change stayed within what was approved. The assistant only reads records; it never changes the plant, and a person approves every report. On simulated plants, the critic cut false alarms on harmless events from 37\% to 15\%, at the price of catching fewer real attacks (75\% instead of 90\%). It was also faster and far cheaper than asking a general-purpose AI chatbot, which found few of the attacks on its own. The approach depends on good work-order records, and forged records defeat it unless they are digitally signed. All tests used simulated or laboratory data; we have not yet tested it on a live plant.
+\end{abstract}
+
+\begin{IEEEkeywords}
+industrial control systems, alert triage, change management, multi-agent systems, false-alarm reduction, benchmark methodology
+\end{IEEEkeywords}
+
+%% ------------------------------------------------------------------
+\section{Introduction}
+Operational technology (OT) networks run physical processes, and an intrusion there can damage equipment or endanger people. Monitoring tools such as network intrusion detectors and anomaly detectors therefore watch these networks closely \cite{mitchell14,umer22,mccarthy18}, and attacks such as Stuxnet show why \cite{langner11}. The difficulty is that the same action can be routine work or an attack. Raising a tank temperature setpoint from 72\,\textdegree{}C to 74\,\textdegree{}C, downloading new controller logic, or bypassing a safety interlock is what a maintenance engineer does under a work order, and also what an intruder does. A detector that sees only the event cannot tell the two apart, so it flags both, and analysts spend their time confirming that approved work was approved. This is an old problem for intrusion detection in general, where alarm clustering and correlation were proposed to cope with alarm volume \cite{julisch03}, and a recent survey of evaluation practice in industrial intrusion detection reports weak dataset use and ambiguous metrics \cite{lamberts23}.
+
+An analyst resolves such an alert by looking outside the alert: is there an open change ticket covering this asset and time, did the person who acted hold it, and did the value stay within what was approved? Our system automates that check. It is a read-only triage assistant in which an evidence-gathering agent (Blue) is challenged by a \emph{Critic} that performs exactly these ticket, authorisation and scope checks before a verdict is issued. The verdict itself comes from a transparent weighted-evidence rule rather than free text from a language model, and every tool call is logged.
+
+Our contributions are:
+\begin{enumerate}
+\item A read-only triage design in which a Critic agent checks change tickets, user authorisation and change scope through an audited tool gateway (Section~\ref{sec:design}).
+\item A staged benchmark in which every scenario set is hashed and frozen before an engine version is scored, so that post-hoc fixes and clean held-out results are reported separately (Section~\ref{sec:eval}).
+\item Measurements of what the Critic buys and costs, against a rule-based detector, the same agents without the Critic, and a single language model given the same records, together with robustness tests on weights, ticket quality and forged tickets (Section~\ref{sec:results}).
+\item An honest account of failures and of what the numbers do \emph{not} show (Section~\ref{sec:limits}).
+\end{enumerate}
+All data are simulated or come from laboratory testbeds and public datasets; no live plant was used.
+
+%% ------------------------------------------------------------------
+\section{Literature Survey}\label{sec:survey}
+This survey is organised around the claims our design rests on. For each claim we combine the sources that bear on it, then state what remains open. We cite 30 sources. Their reading depth varies and is stated in Section~\ref{sec:limits}: abstract pages for the arXiv entries, a first-page read of the surveys and the NIST report, and bibliographic records only for a few older articles, for which we state no more than the title says. The search was targeted, not a systematic review, so the absence of a work below means only that we did not find it.
+
+\subsection{Claim 1: ICS detection is mature, but it is evaluated on process data and does not ask whether a change was approved}
+Mitchell and Chen survey intrusion detection for cyber-physical systems, classify techniques by detection technique and audit material, and identify detection latency as the key design challenge \cite{mitchell14}. Umer et al.\ survey machine-learning methods for ICS intrusion and anomaly detection (supervised, semi-supervised, unsupervised and reinforcement learning) and list open challenges \cite{umer22}. A systematisation of evaluation practice that covered 609 industrial intrusion-detection publications reports weak dataset use and ambiguous metrics \cite{lamberts23}. The NIST guide on behavioural anomaly detection for manufacturing ICS lists detection of unauthorised configuration changes among the capabilities such monitoring provides \cite{mccarthy18}, which names the problem but not a method for deciding whether a given change was authorised. Context-aware ICS diagnosis is also being explored: Woo et al.\ pair lightweight online detection with a language-model-augmented digital twin that explains detected anomalies \cite{woo26}. There the context is the system's operating state; in ours it is the organisation's approval record for the change, a different input. Together these works detect and explain anomalies, and none of the ones we read checks an alert against change tickets.
+
+\subsection{Claim 2: most false alarms are benign activity that needs context}
+Alahmadi et al.\ interviewed and surveyed security-operations-centre (SOC) practitioners and found that high false-positive rates force manual validation, that most perceived false positives were true triggers explained by legitimate behaviour in the organisation, and that validation work causes burnout and desensitisation \cite{alahmadi22}. They propose that alarms should be reliable, explainable, analytical, contextual and transferable. Earlier work on alarm volume proposed clustering intrusion-detection alarms to support root-cause analysis \cite{julisch03}. These studies are about general IT networks, not OT. In OT the legitimate explanation is often a maintenance task, and the plant already records it in a change ticket. A detector that models normal behaviour faces the same issue in principle; in our own run on one HAI file, a simple statistical detector flagged long benign periods after operating-point changes (Section~\ref{sec:results}). The HAI paper describes running many benign and malicious scenarios, but the records it supplies are process measurements \cite{shin20}, not the change records an analyst would consult. Together these sources support the premise that context, specifically the change record, is the missing input.
+
+\subsection{Claim 3: public ICS data and tools rarely carry change records}
+HAI is a hardware-in-the-loop testbed combining a turbine, a boiler and a water-treatment process, built to supply benign and attack data for AI-based security research \cite{shin20}. The HAI release we used contains 79 sensor columns at 1\,Hz and no accounts, logs or tickets. The SWaT water-treatment dataset was likewise published to support research on secure water-treatment design \cite{goh16}; it is process and network data. CybICS is an open-source gas-pressure training testbed with a real PLC runtime, an HMI, a rule-based intrusion detector and a set of attack exercises mapped to published frameworks, but its documentation does not describe a change-management process \cite{cybics}. HyGrid-ICS provides labelled network logs \cite{hygrid}. None of these gives a researcher a ground truth that says ``this change was approved by this person''. Our evaluation therefore needs synthetic tickets on external data (we label them as such) and a simulator in which tickets are first-class. For the controller we use the open-source OpenPLC runtime, which was built for industrial cyber-security research \cite{alves18}.
+
+\subsection{Claim 4: language-model triage agents miss attacks unless they are challenged with outside evidence}
+Tsegai and Gao introduce Alert-Bench, in which a model-driven agent starts from a single detector alert, queries surrounding telemetry through a fixed tool interface, and must dismiss or escalate; they report that no configuration is best across all model and scenario pairs, that a configuration that revises its own first decision ranks last in five of six pairs, and that attack alerts are dismissed more often when queries return empty results \cite{tsegai26a}. A companion study on the same benchmark reports that every reasoning approach missed at least 40.4\% of attack-related alerts, that self-review inside the same context had negative net correction, and that a framework in which a proposed decision faces an independent challenge and a separate judge cut the false-negative rate from 40.4\% to 3.1\% \cite{tsegai26b}. CORTEX likewise splits triage across specialised agents (behaviour analysis, evidence gathering, reasoning) and releases production SOC investigations \cite{wei25}. The wider language-model literature points the same way. Huang et al.\ argue that models struggle to correct their own reasoning without external feedback and sometimes get worse \cite{huang24}; Gou et al.\ show that letting a model check and revise its outputs with external tools improves results \cite{gou24}; and two related techniques, debate among several model instances \cite{du23} and interleaving reasoning steps with tool actions \cite{yao23}, are ones our design draws on in different forms (a separate Critic, and Blue's tool calls). Using a model as a judge of other outputs has been shown to approximate human preferences on chat tasks \cite{zheng23}, but that is a different setting from judging an alert against records. Read together, these works support two points: a model asked to judge its own conclusion tends to agree with itself, and a separate challenger with external evidence helps. They are IT-SOC or general-reasoning studies without change tickets as evidence, and several are preprints or workshop papers.
+
+\subsection{Claim 5: the checks we automate are already required practice}
+NIST SP~800-82 Rev.~3 gives guidance for securing OT while accounting for performance, reliability and safety requirements \cite{nist82}. The ISA/IEC~62443 series defines requirements across the lifecycle of industrial automation and control systems, with separate parts for asset-owner programmes, patch management, system security and product development \cite{iec62443}. MITRE ATT\&CK for ICS organises adversary behaviour into twelve tactics and has no category for change management; techniques such as Modify Program, Change Operating Mode, Valid Accounts, Remote Services and Loss of Safety are the behaviours our evidence rules label \cite{attack-ics}. The standards say what a well-run plant controls; the technique matrix says what attackers do; neither says how to decide, for one alert, whether the action matched an approved change. That decision is the gap our Critic addresses (mapping in Section~\ref{sec:standards}).
+
+\subsection{Claim 6: benchmark numbers need protection against designer bias}
+Arp et al.\ reviewed 30 papers from top security venues and found common pitfalls in the design, implementation and evaluation of learning-based security systems, and show empirically that they can produce unrealistic results \cite{arp22}. The industrial-intrusion-detection review above reaches a similar conclusion for evaluation practice in our own field \cite{lamberts23}. A system tuned on the scenarios its authors wrote, then scored on those scenarios, is exposed to exactly this. Our protocol (hash-frozen sets, a log of what was seen before each run, clean versus post-hoc labels) is a response, and Section~\ref{sec:limits} states what it does not fix. For the statistics we use Wilson intervals \cite{wilson27} and McNemar's test for paired outcomes \cite{mcnemar47}. Our policy-conformance sets follow the idea of property-based testing, in which cases are generated and checked against a stated property \cite{claessen00}; the property here is a written change policy rather than a program specification.
+
+\subsection{Synthesis and positioning}
+Table~\ref{tab:survey} summarises the sources. Within the sources we read, we did not find a triage agent that is given change tickets and tests whether an action matches the approval, nor a robustness evaluation of such an agent against forged tickets. The closest structural relative is the challenge-and-judge design of \cite{tsegai26b}; ours differs in that the challenger's evidence is the ticket, the actor's authorisation and the approved value, all read through a read-only gateway, and the verdict is a weighted rule rather than a model judgement. We make no claim of being first or best: the survey is narrow and several OT-specific papers we found (for example on the cost of IDS alerts) we could not read, so we did not cite them.
+
+\begin{table}[t]
+\caption{What each group of sources contributes to the argument}
+\label{tab:survey}
+\centering\small
+\begin{tabular}{p{1.25cm}p{3.2cm}p{3.05cm}}
+\toprule
+Source & Finding used & Use in our design \\
+\midrule
+\cite{mitchell14,umer22,lamberts23,mccarthy18} & ICS detection surveys; weak evaluation practice; config-change detection named & Positioning; metrics and honest labels \\
+\cite{woo26} & Context-aware ICS diagnosis from operating state & Contrast: ours uses approval records \\
+\cite{alahmadi22,julisch03} & Most false positives are benign triggers; alarm clustering & Premise: add change context \\
+\cite{shin20,goh16,cybics,hygrid,alves18} & Public ICS data and testbeds: process or network records, no approvals & Synthetic tickets, own simulator \\
+\cite{tsegai26a,tsegai26b,huang24} & LLM agents miss attacks; same-context self-review fails & Separate Critic with own tools \\
+\cite{gou24,yao23,du23,zheng23,wei25} & Tool-based critique, reasoning with actions, debate, judges, multi-agent triage & Blue / Critic / Forensics roles \\
+\cite{nist82,iec62443,attack-ics} & Controls and technique names & Evidence codes, rule mapping \\
+\cite{arp22,wilson27,mcnemar47,claessen00} & Evaluation pitfalls; statistics; property-based testing & Frozen sets, intervals, fuzz sets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{System Design}\label{sec:design}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figs/fig1_architecture.pdf}
+\caption{Overview. Adapters turn logs and tickets into canonical events. Blue scores evidence, the Critic argues the innocent side by running ticket, authorisation and scope checks, and a weighted rule produces the verdict. Forensics writes the report that a human approves. Everything is read through a gateway with no write tool.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Inputs and adapters}
+Real systems export logs in many formats. Adapters convert CSV/JSON logs, syslog and Zeek logs into one canonical event schema (time, source, user, action, asset, parameter, old and new value), and convert CSV, JSON or Excel tickets into ticket records. A site file (YAML) describes assets, zones, people and roles, engineering limits and which hosts are engineering workstations. This is what the Critic needs to judge authorisation; without tickets the Critic has nothing to check. Sources with a different layout need a small connector that packs logs, tickets and site file into a benchmark bundle.
+
+\subsection{Agents}
+\textbf{Blue} gathers evidence through six read-only tools and assigns each piece a signed weight. \textbf{The Critic} has no tools of its own; it proposes innocent alternatives (planned maintenance, legitimate remote work, scheduled scan) and asks Blue to run the corresponding checks. \textbf{Forensics} assembles an evidence-linked timeline and an ATT\&CK mapping, each line citing its evidence. An orchestrator plans the investigation. A Red agent used only for testing probes the simulator with a 62-technique playbook and cannot see which weaknesses are open.
+
+\subsection{Verdict rule}
+Confidence is $c=\sigma\big((b+\sum_i w_i)/T\big)$ with $b=-1.0$ and $T=2.5$; the alert is an incident when $c\ge 0.6$. Positive weights favour attack, negative weights an innocent explanation. The weights are hand-set judgement calls, not learned; a learned variant did worse and is reported as a negative result in the repository. Table~\ref{tab:critic} lists the Critic's main checks. As a worked example, take the 72 to 74\,\textdegree{}C setpoint change. Blue alone scores the bare command 0.55, just under the incident line. If the engineer holds an approved ticket covering the tank and the value is within its limit, the Critic's negative evidence brings the score to 0.08 and the alert is cleared. If there is no ticket, the user is not authorised and the value exceeds the engineering limit, the score rises to 0.94 and the alert is flagged (Table~\ref{tab:example}).
+
+\begin{table}[t]
+\caption{The Critic's main checks and default weights}
+\label{tab:critic}
+\centering\small
+\begin{tabular}{p{4.3cm}r}
+\toprule
+Evidence & Weight \\
+\midrule
+Approved ticket covers the asset now & $-3.0$ \\
+Actor holds that ticket & $-3.0$ \\
+Value within approved limit & $-0.5$ \\
+No ticket at all & $+1.2$ \\
+Ticket held by someone else & $+2.0$ \\
+Actor not authorised for the asset & $+1.5$ \\
+Value beyond approved limit (credit voided) & $+1.0$ \\
+Ticket signature invalid & $+1.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{The same command under three sets of surrounding facts}
+\label{tab:example}
+\centering\small
+\begin{tabular}{p{4.6cm}cc}
+\toprule
+Surrounding facts & Score & Outcome \\
+\midrule
+Command only (no Critic evidence) & 0.55 & undecided \\
+Ticket held, value within limit & 0.08 & cleared \\
+No ticket, unauthorised, beyond limit & 0.94 & flagged \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Engine versions}
+The Critic evolved through versions v0 to v7, each kept in the code so that every number can be regenerated. Early versions fixed failures found on development sets (preferring the acting user's ticket, ignoring self-approved tickets, treating unlisted parameters as out of scope). Version~5 added four switchable upgrades (revert detection, foothold signs, MFA, logic-download source host). Version~6 added a safety-bypass rule (a bypass needs a valid safety-interlock ticket held by the actor) and a role rule (authorisation by role alone does not excuse an unticketed change by anyone but a routine operator); both were found by policy-conformance fuzzing, and each is needed because role alone would break legitimate safety work. Version~7 adds reading of third-party detector alerts.
+
+\subsection{Safety, audit and the optional AI helper}
+There is no write tool in the code base, and a test enforces this. Per-agent allow-lists, a sandbox scope and a full audit log apply to every call. The audit log is hash-chained, with the chain head signed with ML-DSA-65 (FIPS~204) \cite{fips204}, and tickets can be signed by their issuer; unsigned or edited tickets are discarded and add tampering evidence under the ``require'' policy. An optional AI helper reads free-text work orders into structured limits, flags borderline cases for review and writes a plain-language explanation; it never changes a verdict. All investigations run through one LangGraph workflow, so the helper can be switched on or off without changing the engine. A live monitor watches a plant's logs and sends HMAC-signed alerts \cite{rfc2104} to the owner through a webhook.
+
+%% ------------------------------------------------------------------
+\section{Evaluation Setup}\label{sec:eval}
+\subsection{Simulated plant}
+\emph{Kaveri} simulates a bottling line on the Purdue model (levels 0 to 4) with real Modbus/TCP, 11 breach points that can each be switched vulnerable or patched, and 11 accounts with roles, MFA and sessions. Benign and malicious scenarios are paired so they look alike on the wire. A real OpenPLC v3 controller \cite{alves18} can replace the built-in controller. Scenarios run through the plant's own entry points; evidence is exported to files, and ground truth is kept separate and never reaches the engine.
+
+\subsection{Scenario sets and the freezing protocol}
+Table~\ref{tab:sets} lists the sets; the FZ sets are generated from a written policy in the spirit of property-based testing \cite{claessen00}. We hash each set and log what was seen before each run. A result is \emph{clean} for an engine version only if the set was frozen before that version was scored; if we changed the engine after seeing a set's failures, that set's score for the new version is \emph{post hoc}.
+
+\begin{table}[t]
+\caption{Scenario sets (cases = families $\times$ seeds)}
+\label{tab:sets}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrl}
+\toprule
+Set & Written to test & Cases & Role \\
+\midrule
+1 & first families (32) & 160 & development \\
+H, H2 & new families, held out & 120, 80 & clean (early) \\
+H3, H4 & v4, v5 upgrades & 80, 80 & development \\
+H5 & 24 families, v5 probes & 120 & clean (v6, v7) \\
+FZ1, FZ2 & from a written policy & 300, 300 & dev.; clean \\
+HD, MT & alerts; messy tickets & 40, 8 & targeted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Systems and metrics}
+\textbf{A} is a rule-based detector (what a typical monitoring rule set gives). \textbf{C} is the same agents without the Critic. \textbf{D} is agents with the Critic. \textbf{E} is one language model given the same events, tickets and accounts with no agents (gpt-4.1-mini in the recent runs, a deliberately cheap model; gpt-oss-120b in an earlier run). We report accuracy, F1 score, recall, false-alarm rate (the share of harmless cases flagged), precision, Wilson 95\% intervals \cite{wilson27}, and exact McNemar tests \cite{mcnemar47} on paired cases with Holm correction. Attack is the positive class, and F1 is the harmonic mean of precision and recall, so it summarises the precision/recall trade-off in one number.
+
+%% ------------------------------------------------------------------
+\section{Results}\label{sec:results}
+\subsection{What the Critic buys and costs}
+Figure~\ref{fig:pooled} pools the two sets that were clean for the engine they were scored with (H under v1 and H2 under v2: 200 cases, 40 families). Against the same agents without the Critic, false alarms fall from 37\% to 15\% and precision rises from 71\% to 83\%, but recall falls from 90\% to 75\%. Overall accuracy moves from 76\% to 80\%, which is not significant; F1, computed from the stored per-case results, is 73\% for A and 79\% for both C and D, so on these pooled sets the Critic trades recall for precision without a gain in F1 (37 cases only D right, 30 only C right, $p=0.46$). By class the pattern is clear: on harmless cases D is right where C is wrong 27 times and the reverse 5 times ($p=0.0001$); on attacks D wins 10 and loses 25 ($p=0.017$). The Critic clears approved maintenance and also clears some real attacks. Both rule-based and no-Critic systems are clearly worse on false alarms than D (D vs.\ A: 60 against 25, $p=0.0002$). Figure~\ref{fig:workload} shows the effect on an analyst: of every 100 alerts the rule detector would raise, 51 still reach a person (43 false ones become 9), while 14 real attacks per 100 are cleared by mistake.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\columnwidth]{figs/fig2_pooled.pdf}
+\caption{Pooled clean held-out sets H and H2 (200 cases): accuracy, F1 score and false-alarm rate. The y-axis is the percentage of cases; false alarms are better when lower. The Critic cuts false alarms; F1 is unchanged against the no-Critic agents.}
+\label{fig:pooled}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\columnwidth]{figs/fig6_workload.pdf}
+\caption{Alerts reaching a human per 100 rule-detector alerts (same clean cases). Bottom axis: alerts per 100; left axis: system.}
+\label{fig:workload}
+\end{figure}
+
+\subsection{How accuracy grew, and where to trust it}
+Figure~\ref{fig:versions} plots D's accuracy for engine versions v2, v6 and v7 on every set. Early versions score about 99--100\% on the sets they were developed on (1 and H) but only 50--75\% on fresh sets (H3 to H5, FZ1, FZ2), and each fix perfected the set it came from while the next unseen set exposed new gaps; for instance v4 scored 81\% on its own source set and 62\% on a fresh one. Version~6 reaches 100\% on H5 and FZ2, and v7 does so too while also recovering the HD set. The honest reading is limited to ringed points: v7 is clean only on H5 and FZ2. H5 was written by the same authors as the upgrades and its families probe each upgrade; FZ2 is generated from our own written policy (nine rules, P1--P9). Both results therefore show consistency with our design, not accuracy on unseen real attacks. An ablation on FZ2 shows both v6 rules are needed (accuracy 100\% with both, 95\% without the role rule, 85\% without the safety rule, 89\% with both off).
+
+\begin{table*}[t]
+\caption{Accuracy / recall / false alarms (\%) of D by engine version on every set, with the baselines under v7. Bold = clean for that engine.}
+\label{tab:matrix}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Set (cases) & A rules & C no Critic & D v2 & D v6 & D v7 \\
+\midrule
+1 (160) & 66/100/69 & 78/94/38 & 99/99/0 & 99/99/0 & 99/99/0 \\
+H (120) & 62/100/75 & 73/92/45 & 100/100/0 & 100/100/0 & 100/100/0 \\
+H2 (80) & 62/100/75 & 81/88/25 & \textbf{75/75/25} & 94/100/12 & 94/100/12 \\
+H3 (80) & 69/100/62 & 69/88/50 & \textbf{50/25/25} & 94/100/12 & 94/100/12 \\
+H4 (80) & 62/100/75 & 75/88/38 & \textbf{62/50/25} & 88/100/25 & 88/100/25 \\
+H5 (120) & 58/100/83 & 79/100/42 & \textbf{67/50/17} & \textbf{100/100/0} & \textbf{100/100/0} \\
+FZ1 (300) & 65/100/100 & 63/69/48 & \textbf{70/54/0} & 100/99/0 & 100/99/0 \\
+FZ2 (300) & 62/100/100 & 65/71/44 & \textbf{74/58/0} & \textbf{100/100/0} & \textbf{100/100/0} \\
+HD (40) & 50/100/100 & 62/75/50 & \textbf{80/60/0} & \textbf{80/60/0} & 100/100/0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig4_versions.pdf}
+\caption{Accuracy of the full system (D) for three engine versions on every scenario set. Ringed markers are clean tests for that version. Unringed points are sets the version was developed on, so they flatter it.}
+\label{fig:versions}
+\end{figure*}
+
+\subsection{Against a rule detector and a single language model}
+Table~\ref{tab:systems} and Fig.~\ref{fig:systems} compare all systems on the two clean sets for v7, on the same stored cases with ground truth read afterwards. The Critic engine scores 100\% on both; running it through the LangGraph workflow with the AI helper off or on gives identical answers case for case. The single language model, given the same records, is right on 50\% of cases; it catches 1 of 12 attacks on H5 and 24\% of the attacks on FZ2, using about 313\,000 tokens (roughly 1\,000 per alert and 2.2\,s each) where the engine needs none and about a millisecond. On FZ2 the split is 150 cases where only the engine is right against none where only the model is ($p\approx10^{-45}$). A caveat is that the model is a small non-reasoning one; a stronger model, or one prompted with our evidence checks, may do better (in an earlier run on 32 cases a stronger model given our checks tied D at 75\%). Our result is therefore about cost and reliability on these records, not a general ranking of language models. This agrees in direction with the miss rates reported for model-based triage in IT settings \cite{tsegai26b}, but the data, models and tasks differ, so we do not compare numbers.
+
+\begin{table*}[t]
+\caption{Clean sets, engine v7, one seed: accuracy / F1 / recall / false alarms (\%)}
+\label{tab:systems}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+System & H5 (24 cases) & FZ2 (300 cases) \\
+\midrule
+A rule-based detector & 58 / 71 / 100 / 83 & 62 / 76 / 100 / 100 \\
+C agents, no Critic & 79 / 83 / 100 / 42 & 65 / 71 / 71 / 44 \\
+D agents + Critic & 100 / 100 / 100 / 0 & 100 / 100 / 100 / 0 \\
+LangGraph, AI helper off & 100 / 100 / 100 / 0 & 100 / 100 / 100 / 0 \\
+LangGraph, AI helper on & 100 / 100 / 100 / 0 & 100 / 100 / 100 / 0 \\
+Single LLM, same records & 50 / 14 / 8 / 8 & 50 / 37 / 24 / 8 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig3_systems.pdf}
+\caption{Each system on the two clean sets (engine v7). Left panel, left y-axis: accuracy. Right panel, right-hand plot: F1 score. Both y-axes are percentages and the x-axis lists the systems.}
+\label{fig:systems}
+\end{figure*}
+
+\subsection{Robustness}
+Figure~\ref{fig:robust} (left) damages tickets on purpose. Missing or late tickets push false alarms up until D is back near the no-Critic level (accuracy 78\% when every ticket is gone, against 77\% for agents without the Critic); a ticket held by the wrong person is in between; dropping the approved values costs little; and blanket tickets cut recall from 94\% to 78\% because attackers hide behind them. When every evidence weight is scaled randomly between 50\% and 150\% and the threshold varied (100 draws), D still beats C in 100, 99 and 63 of 100 draws on sets 1, H and H2, so the idea survives sloppy weights but is close to a coin flip on the hardest set. Figure~\ref{fig:robust} (right) tests forgery: with 175 attack cases each carrying a forged ticket, recall falls from 94\% to 33\% without signature checking, returns to 94\% with signed tickets under the ``require'' policy (and with a ticket signed by an attacker's own key under ``warn''), and falls to 33\% again if the issuer's signing key is stolen, which is a key-management problem the Critic cannot solve.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig5_robust.pdf}
+\caption{Left panel (a), left y-axis: false-alarm rate of D as tickets are damaged, against the no-Critic agents (dashed line). Right panel (b), left y-axis of that panel: attack recall when attack cases carry forged tickets.}
+\label{fig:robust}
+\end{figure*}
+
+\subsection{External data}
+Table~\ref{tab:external} shows runs on data we did not write. On HyGrid-ICS (43 labelled episodes of Zeek logs) A, C and D tie at 93\% accuracy, 90\% recall and no false alarms; the dataset has no tickets and its normal traffic is pure polling, so this shows that our Zeek reader and pipeline work on real logs, not that the Critic helps. On the CybICS testbed (12 recorded windows, \emph{synthetic} maintenance tickets that we wrote) the Critic with engine v2 removed the maintenance false alarm that A and C raised (false alarms 0\% against 20\%) but was fooled by an attack staged inside a ticketed window and under-weighted lone scan alerts (recall 43\%). After engine v3 taught Blue to read detector alerts, D scored 100\% on the same 12 windows; that is a post-hoc fix of the failures seen there and not evidence of accuracy. On one HAI 21.03 file, a simple statistical detector found all five attack segments but with only 1--2\% point precision, which illustrates the alert-flood problem; HAI has only sensor data, so it cannot test the Critic.
+
+\begin{table}[t]
+\caption{External data: accuracy / recall / false alarms (\%)}
+\label{tab:external}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Source (cases) & A rules & C no Critic & D + Critic \\
+\midrule
+HyGrid-ICS, no tickets (43) & 93/90/0 & 93/90/0 & 93/90/0 \\
+CybICS, engine v2 (12) & 92/100/20 & 67/57/20 & 67/43/0 \\
+CybICS, engine v3, post hoc (12) & 92/100/20 & 83/86/20 & 100/100/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The AI helper}
+On a small targeted set of messy free-text work orders (MT, 8 cases), reading tickets with the helper raised the Critic from 50\% to 100\% accuracy; the set is too small to generalise. In grounded plain-language summaries and ``ask why'' answers, a check of 60 cases found no invented numbers, and 18 prompt-injection attempts did not change a verdict. An optional language-model judge was measured and did not help, so it is off. With the helper off no API call is made, which a test verifies. In a live test against the plant's logs an approved change was cleared quietly in about 8\,s and an attack produced a signed message in 8--12\,s; a teammate also ran the signed webhook against a real n8n workflow server with the unsigned, stale and tampered messages rejected.
+
+%% ------------------------------------------------------------------
+\section{Failure Analysis}\label{sec:fail}
+We included some failures on purpose and confirmed them: a changed parameter the ticket does not list, a self-approved ticket, stolen credentials used inside a valid window, a ticket stretched across aliased assets, a tampered ticket, and a revert above the ticket's target value. The first three were fixed in v2 (unlisted parameters are out of scope, self-approved and outside-network tickets do not vouch). Unexpected failures found on held-out sets were whole-second timestamp truncation at window edges (set H, fixed in v2), checking the wrong asset for a scan alert (set H2), a ticket for documentation that was wrongly accepted for another asset (fixed in v3), and, in the CybICS run, an attack hidden inside a ticketed maintenance window and lone scan alerts that Blue under-weighted. Blocked attempts carry little evidence, so a patched breach point that is probed but never entered is the hardest class to call. Each of these fixes is a post-hoc change, which is why every set is labelled by what the engine had seen.
+
+\section{Mapping to Standards}\label{sec:standards}
+Our nine policy rules say what a safe change looks like. Table~\ref{tab:map} maps them to ATT\&CK for ICS techniques, which the code attaches to its evidence, and to the control areas of IEC~62443 and NIST~SP~800-82. NISTIR 8219 lists detection of unauthorised configuration changes among the capabilities of behavioural monitoring \cite{mccarthy18}, which is the same family of checks. The technique mapping comes from the code; the control areas are our own reading, written without access to the full IEC text, and should be checked before being relied on. The system checks events against these rules after the fact; it does not enforce them.
+
+\begin{table}[t]
+\caption{Policy rules and the frameworks they relate to}
+\label{tab:map}
+\centering\small
+\begin{tabular}{p{2.55cm}p{1.9cm}p{2.7cm}}
+\toprule
+Rule checked & ATT\&CK for ICS & Control area (our reading) \\
+\midrule
+Ticket covers asset and time; action within its change type; value within limit & Modify Parameter, Modify Program & Change control and authorisation \\
+Actor holds the ticket; no self-approval & Valid Accounts & Identification, separation of duties \\
+Remote sessions use MFA & Remote Services & Remote-access authentication \\
+Logic comes from an engineering workstation & Modify Program & Zone and boundary protection \\
+No default credentials or odd scripts & Valid Accounts, Scripting & Credential hygiene \\
+Safety bypass only by key, under a safety ticket & Loss of Safety & Functional safety (outside 62443 itself) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Discussion and Limitations}\label{sec:limits}
+\textbf{Simulated, self-written data.} We wrote every scenario, hand-tuned the weights, and the simulator logs exactly the fields the engine reads. Real logs are messier, and tickets are assumed to exist in machine-readable form. Staged freezing reduces but does not remove this bias; a set written by someone outside the team is the strongest missing step. The 100\% results on H5 and FZ2 must not be read as accuracy on real attacks. \textbf{Trade-off.} The Critic cuts false alarms by clearing approved work and also clears some real attacks (recall 90\% to 75\% on the pooled clean sets), and it is only as good as the paperwork: missing, late or blanket tickets erode it, and an attacker hiding inside an approved window can succeed. \textbf{Small samples.} Family-level tests have 16 to 40 families and are underpowered; CybICS has 12 windows, MT 8. \textbf{Baselines.} The language-model baseline is one cheap model on one provider; a stronger model might do better. We did not run a commercial or open-source OT detector, because none can consume our ticket-based bundles; a head-to-head remains open. \textbf{Evidence read.} We opened every cited source, but at different depths. The arXiv entries (including the language-model papers) were read as abstract pages. The surveys \cite{mitchell14,lamberts23,umer22} and the NIST report \cite{mccarthy18} were read as abstracts or first pages, and only the configuration-change statement of the NIST report was located in its text. Older articles \cite{julisch03,langner11,goh16,alves18,claessen00,mcnemar47,wilson27} were checked against their bibliographic records, so we state no more about them than their titles say. The standards \cite{nist82,iec62443} were not read in full. Their summaries here are paraphrases limited to what those pages state, and several of the language-model papers are preprints. \textbf{No live plant.} Status is ``validated on a simulated range, public data and one third-party testbed, ready for a pilot''. Real n8n delivery was tested on one machine and one version.
+
+\section{Conclusion}
+Checking the change ticket, the person and the approved value removes most false alarms that come from approved maintenance, and does so cheaply, deterministically and with a cited trail. The price is some missed attacks, and the benefit is bounded by the integrity and completeness of the ticket data; signing tickets closes the forgery gap but not a stolen key. The numbers are consistency results on simulated and laboratory data. The next steps are a scenario set written by independent experts, a pilot on a plant's historical alerts and tickets, and a head-to-head with an open-source OT detector.
+
+\section*{Reproducibility}
+Code, stored results and the scenario freeze log (hashes, and what was seen before each run) are in the project repository; \texttt{cyberarena bench} regenerates the tables and \texttt{paper/ieee/make\_figs.py} the figures. The suite of 259 tests passes.
+
+\section*{Acknowledgment}
+The simulated plant originates from a teammate's earlier KPI-main project; the CybICS testbed and the HAI and HyGrid-ICS datasets are the work of their authors.
+
+\begin{thebibliography}{99}
+\bibitem{alahmadi22} B.~A. Alahmadi, L.~Axon, and I.~Martinovic, ``99\% false positives: A qualitative study of SOC analysts' perspectives on security alarms,'' in \emph{Proc. 31st USENIX Security Symp.}, Boston, MA, USA, 2022, pp. 2783--2800.
+\bibitem{arp22} D.~Arp \emph{et al.}, ``Dos and don'ts of machine learning in computer security,'' in \emph{Proc. 31st USENIX Security Symp.}, 2022; arXiv:2010.09470.
+\bibitem{shin20} H.-K. Shin, W.~Lee, J.-H. Yun, and H.~Kim, ``HAI 1.0: HIL-based augmented ICS security dataset,'' in \emph{Proc. 13th USENIX Workshop Cyber Security Experimentation and Test (CSET)}, 2020.
+\bibitem{tsegai26a} S.~A. Tsegai and P.~Gao, ``Benchmarking LLM agents for SOC alert triage: Performance and failure modes,'' arXiv:2612.08243, Dec.\ 2026 (NeurIPS 2026 Workshop on Agents in the Wild).
+\bibitem{tsegai26b} S.~A. Tsegai, A.~Kantchelian, D.~Yao, and P.~Gao, ``From investigation failures to reliable SOC agents: Understanding and improving LLM-based alert triage,'' arXiv:2610.10608, Oct.\ 2026 (preprint).
+\bibitem{wei25} B.~Wei \emph{et al.}, ``CORTEX: Collaborative LLM agents for high-stakes alert triage,'' arXiv:2510.00311, Sep.\ 2025.
+\bibitem{nist82} K.~Stouffer \emph{et al.}, ``Guide to operational technology (OT) security,'' NIST Special Publication 800-82, Rev.~3, Sep.\ 2023. [Online]. Available: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+\bibitem{attack-ics} The MITRE Corporation, ``ATT\&CK for ICS matrix,'' v20. [Online]. Available: https://attack.mitre.org/matrices/ics/ (accessed Dec.\ 2026).
+\bibitem{iec62443} International Society of Automation, ``The ISA/IEC 62443 series of standards.'' [Online]. Available: https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards (accessed Dec.\ 2026).
+\bibitem{cybics} ``CybICS: Understanding industrial cybersecurity,'' open-source testbed, GitHub repository mniedermaier/CybICS, MIT licence (accessed Dec.\ 2026).
+\bibitem{hygrid} Polat and Yolcu, ``HyGrid-ICS,'' dataset, Zenodo, doi:10.5281/zenodo.23250890, v1.1.1, CC BY 4.0.
+\bibitem{mitchell14} R.~Mitchell and I.-R. Chen, ``A survey of intrusion detection techniques for cyber-physical systems,'' \emph{ACM Comput. Surv.}, vol.~46, no.~4, pp.~1--29, 2014, doi:10.1145/2542049.
+\bibitem{umer22} M.~A. Umer, K.~N. Junejo, M.~T. Jilani, and A.~P. Mathur, ``Machine learning for intrusion detection in industrial control systems: Applications, challenges, and recommendations,'' \emph{Int. J. Critical Infrastructure Protection}, art.~100516, 2022; arXiv:2202.11917.
+\bibitem{lamberts23} O.~Lamberts \emph{et al.}, ``SoK: Evaluations in industrial intrusion detection research,'' \emph{J. Systems Research}, vol.~3, no.~1, 2023; arXiv:2311.02929.
+\bibitem{mccarthy18} J.~McCarthy \emph{et al.}, ``Securing manufacturing industrial control systems: Behavioral anomaly detection,'' NIST Interagency Report 8219, Nov.\ 2018.
+\bibitem{woo26} E.~Woo, Y.~Kim, W.~Heo, and D.~Shin, ``System-aware contextual digital twin for ICS anomaly diagnosis,'' arXiv:2604.24051, Apr.\ 2026 (preprint).
+\bibitem{julisch03} K.~Julisch, ``Clustering intrusion detection alarms to support root cause analysis,'' \emph{ACM Trans. Inf. Syst. Secur.}, vol.~6, no.~4, pp.~443--471, 2003.
+\bibitem{langner11} R.~Langner, ``Stuxnet: Dissecting a cyberwarfare weapon,'' \emph{IEEE Security \& Privacy}, vol.~9, no.~3, pp.~49--51, May 2011, doi:10.1109/MSP.2011.67.
+\bibitem{goh16} J.~Goh, S.~Adepu, K.~N. Junejo, and A.~Mathur, ``A dataset to support research in the design of secure water treatment systems,'' in \emph{Critical Information Infrastructures Security (CRITIS)}, LNCS, 2017, pp.~88--99, doi:10.1007/978-3-319-71368-7\_8.
+\bibitem{alves18} T.~Alves and T.~Morris, ``OpenPLC: An IEC 61131--3 compliant open source industrial controller for cyber security research,'' \emph{Computers \& Security}, vol.~78, pp.~364--379, 2018, doi:10.1016/j.cose.2018.07.007.
+\bibitem{huang24} J.~Huang \emph{et al.}, ``Large language models cannot self-correct reasoning yet,'' in \emph{Proc. ICLR}, 2024; arXiv:2310.01798.
+\bibitem{gou24} Z.~Gou \emph{et al.}, ``CRITIC: Large language models can self-correct with tool-interactive critiquing,'' in \emph{Proc. ICLR}, 2024; arXiv:2305.11738.
+\bibitem{du23} Y.~Du, S.~Li, A.~Torralba, J.~B. Tenenbaum, and I.~Mordatch, ``Improving factuality and reasoning in language models through multiagent debate,'' arXiv:2305.14325, 2023.
+\bibitem{yao23} S.~Yao \emph{et al.}, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. ICLR}, 2023; arXiv:2210.03629.
+\bibitem{zheng23} L.~Zheng \emph{et al.}, ``Judging LLM-as-a-judge with MT-Bench and Chatbot Arena,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2023; arXiv:2306.05685.
+\bibitem{claessen00} K.~Claessen and J.~Hughes, ``QuickCheck: A lightweight tool for random testing of Haskell programs,'' in \emph{Proc. 5th ACM SIGPLAN Int. Conf. Functional Programming (ICFP)}, 2000, pp.~268--279.
+\bibitem{mcnemar47} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, pp.~153--157, 1947.
+\bibitem{wilson27} E.~B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Statist. Assoc.}, vol.~22, no.~158, pp.~209--212, 1927.
+\bibitem{rfc2104} H.~Krawczyk, M.~Bellare, and R.~Canetti, ``HMAC: Keyed-hashing for message authentication,'' RFC 2104, Feb.\ 1997.
+\bibitem{fips204} National Institute of Standards and Technology, ``Module-lattice-based digital signature standard,'' FIPS 204, Aug.\ 2024, doi:10.6028/NIST.FIPS.204.
+\end{thebibliography}
+\end{document}
